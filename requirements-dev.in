@@ -1,0 +1,12 @@
+pytest
+pytest-cov
+requests
+playwright
+pytest-playwright
+pandas
+numpy
+scipy
+matplotlib
+ruff
+bandit
+pip-audit

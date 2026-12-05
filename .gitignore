@@ -1,0 +1,63 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache and bytecode
+__pycache__/
+*.py[cod]
+
+# Testing and analysis artefacts
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Local evidence and logs
+evidence/
+*.log
+
+# Playwright artefacts
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Local IDE configuration
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Virtual machine files
+*.vdi
+*.vbox
+*.vmdk
+*.iso
