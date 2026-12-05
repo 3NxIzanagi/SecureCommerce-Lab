@@ -1,0 +1,429 @@
+{
+  "seed_version": 1,
+  "users": [
+    {
+      "id": 1,
+      "username": "alice",
+      "email": "alice@example.test",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 2,
+      "username": "bob",
+      "email": "bob@example.test",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 3,
+      "username": "charlie",
+      "email": "charlie@example.test",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 4,
+      "username": "testuser",
+      "email": "testuser@example.test",
+      "created_at": "2026-12-01T00:00:00Z"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Wireless Mouse",
+      "description": "Wireless Mouse for everyday computing.",
+      "category": "Accessories",
+      "price_vnd": 250000
+    },
+    {
+      "id": 2,
+      "name": "Mechanical Keyboard",
+      "description": "Mechanical Keyboard for everyday computing.",
+      "category": "Keyboards",
+      "price_vnd": 850000
+    },
+    {
+      "id": 3,
+      "name": "USB-C Hub",
+      "description": "USB-C Hub for everyday computing.",
+      "category": "Accessories",
+      "price_vnd": 450000
+    },
+    {
+      "id": 4,
+      "name": "Gaming Headset",
+      "description": "Gaming Headset for everyday computing.",
+      "category": "Audio",
+      "price_vnd": 690000
+    },
+    {
+      "id": 5,
+      "name": "24-inch Monitor",
+      "description": "24-inch Monitor for everyday computing.",
+      "category": "Displays",
+      "price_vnd": 2490000
+    },
+    {
+      "id": 6,
+      "name": "Portable SSD 1TB",
+      "description": "Portable SSD 1TB for everyday computing.",
+      "category": "Storage",
+      "price_vnd": 1850000
+    },
+    {
+      "id": 7,
+      "name": "Webcam 1080p",
+      "description": "Webcam 1080p for everyday computing.",
+      "category": "Accessories",
+      "price_vnd": 590000
+    },
+    {
+      "id": 8,
+      "name": "Bluetooth Speaker",
+      "description": "Bluetooth Speaker for everyday computing.",
+      "category": "Audio",
+      "price_vnd": 750000
+    },
+    {
+      "id": 9,
+      "name": "Laptop Stand",
+      "description": "Laptop Stand for everyday computing.",
+      "category": "Accessories",
+      "price_vnd": 320000
+    },
+    {
+      "id": 10,
+      "name": "USB Flash Drive 64GB",
+      "description": "USB Flash Drive 64GB for everyday computing.",
+      "category": "Storage",
+      "price_vnd": 180000
+    },
+    {
+      "id": 11,
+      "name": "Wireless Keyboard",
+      "description": "Wireless Keyboard for everyday computing.",
+      "category": "Keyboards",
+      "price_vnd": 490000
+    },
+    {
+      "id": 12,
+      "name": "Monitor Arm",
+      "description": "Monitor Arm for everyday computing.",
+      "category": "Displays",
+      "price_vnd": 890000
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "user_id": 1,
+      "product_id": 1,
+      "rating": 3,
+      "content": "Excellent quality and reliable performance.",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 2,
+      "user_id": 1,
+      "product_id": 2,
+      "rating": 4,
+      "content": "Good value for the price.",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 3,
+      "user_id": 1,
+      "product_id": 3,
+      "rating": 5,
+      "content": "Works as expected.",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 4,
+      "user_id": 1,
+      "product_id": 4,
+      "rating": 3,
+      "content": "Satisfied with the overall experience.",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 5,
+      "user_id": 2,
+      "product_id": 4,
+      "rating": 3,
+      "content": "Excellent quality and reliable performance.",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 6,
+      "user_id": 2,
+      "product_id": 5,
+      "rating": 4,
+      "content": "Good value for the price.",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 7,
+      "user_id": 2,
+      "product_id": 6,
+      "rating": 5,
+      "content": "Works as expected.",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 8,
+      "user_id": 2,
+      "product_id": 7,
+      "rating": 3,
+      "content": "Satisfied with the overall experience.",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 9,
+      "user_id": 3,
+      "product_id": 7,
+      "rating": 3,
+      "content": "Excellent quality and reliable performance.",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 10,
+      "user_id": 3,
+      "product_id": 8,
+      "rating": 4,
+      "content": "Good value for the price.",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 11,
+      "user_id": 3,
+      "product_id": 9,
+      "rating": 5,
+      "content": "Works as expected.",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 12,
+      "user_id": 3,
+      "product_id": 10,
+      "rating": 3,
+      "content": "Satisfied with the overall experience.",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 13,
+      "user_id": 4,
+      "product_id": 10,
+      "rating": 3,
+      "content": "Excellent quality and reliable performance.",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 14,
+      "user_id": 4,
+      "product_id": 11,
+      "rating": 4,
+      "content": "Good value for the price.",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 15,
+      "user_id": 4,
+      "product_id": 12,
+      "rating": 5,
+      "content": "Works as expected.",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 16,
+      "user_id": 4,
+      "product_id": 1,
+      "rating": 3,
+      "content": "Satisfied with the overall experience.",
+      "created_at": "2026-12-01T00:00:00Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1001,
+      "user_id": 1,
+      "product_id": 1,
+      "quantity": 1,
+      "unit_price_vnd": 250000,
+      "status": "placed",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 1002,
+      "user_id": 1,
+      "product_id": 2,
+      "quantity": 2,
+      "unit_price_vnd": 850000,
+      "status": "shipped",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 1003,
+      "user_id": 1,
+      "product_id": 3,
+      "quantity": 3,
+      "unit_price_vnd": 450000,
+      "status": "delivered",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 1004,
+      "user_id": 2,
+      "product_id": 4,
+      "quantity": 1,
+      "unit_price_vnd": 690000,
+      "status": "placed",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 1005,
+      "user_id": 2,
+      "product_id": 5,
+      "quantity": 2,
+      "unit_price_vnd": 2490000,
+      "status": "shipped",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 1006,
+      "user_id": 2,
+      "product_id": 6,
+      "quantity": 3,
+      "unit_price_vnd": 1850000,
+      "status": "delivered",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 1007,
+      "user_id": 3,
+      "product_id": 7,
+      "quantity": 1,
+      "unit_price_vnd": 590000,
+      "status": "placed",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 1008,
+      "user_id": 3,
+      "product_id": 8,
+      "quantity": 2,
+      "unit_price_vnd": 750000,
+      "status": "shipped",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 1009,
+      "user_id": 3,
+      "product_id": 9,
+      "quantity": 3,
+      "unit_price_vnd": 320000,
+      "status": "delivered",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 1010,
+      "user_id": 4,
+      "product_id": 10,
+      "quantity": 1,
+      "unit_price_vnd": 180000,
+      "status": "placed",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 1011,
+      "user_id": 4,
+      "product_id": 11,
+      "quantity": 2,
+      "unit_price_vnd": 490000,
+      "status": "shipped",
+      "created_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": 1012,
+      "user_id": 4,
+      "product_id": 12,
+      "quantity": 3,
+      "unit_price_vnd": 890000,
+      "status": "delivered",
+      "created_at": "2026-12-01T00:00:00Z"
+    }
+  ],
+  "shipments": [
+    {
+      "id": 1,
+      "order_id": 1001,
+      "tracking_code": "SCL-1001",
+      "status": "pending"
+    },
+    {
+      "id": 2,
+      "order_id": 1002,
+      "tracking_code": "SCL-1002",
+      "status": "in_transit"
+    },
+    {
+      "id": 3,
+      "order_id": 1003,
+      "tracking_code": "SCL-1003",
+      "status": "delivered"
+    },
+    {
+      "id": 4,
+      "order_id": 1004,
+      "tracking_code": "SCL-1004",
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "order_id": 1005,
+      "tracking_code": "SCL-1005",
+      "status": "in_transit"
+    },
+    {
+      "id": 6,
+      "order_id": 1006,
+      "tracking_code": "SCL-1006",
+      "status": "delivered"
+    },
+    {
+      "id": 7,
+      "order_id": 1007,
+      "tracking_code": "SCL-1007",
+      "status": "pending"
+    },
+    {
+      "id": 8,
+      "order_id": 1008,
+      "tracking_code": "SCL-1008",
+      "status": "in_transit"
+    },
+    {
+      "id": 9,
+      "order_id": 1009,
+      "tracking_code": "SCL-1009",
+      "status": "delivered"
+    },
+    {
+      "id": 10,
+      "order_id": 1010,
+      "tracking_code": "SCL-1010",
+      "status": "pending"
+    },
+    {
+      "id": 11,
+      "order_id": 1011,
+      "tracking_code": "SCL-1011",
+      "status": "in_transit"
+    },
+    {
+      "id": 12,
+      "order_id": 1012,
+      "tracking_code": "SCL-1012",
+      "status": "delivered"
+    }
+  ]
+}
