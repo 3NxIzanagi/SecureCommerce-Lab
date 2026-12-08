@@ -32,11 +32,13 @@ def application_pair(tmp_path):
             db.executescript(SCHEMA_PATH.read_text())
             db.commit()
 
-        instances[variant] = factory({
-            "TESTING": True,
-            "SECRET_KEY": secrets.token_hex(32),
-            "DATABASE_PATH": path,
-        })
+        instances[variant] = factory(
+            {
+                "TESTING": True,
+                "SECRET_KEY": secrets.token_hex(32),
+                "DATABASE_PATH": path,
+            }
+        )
 
     return instances
 
@@ -58,9 +60,11 @@ def test_default_database_assignment(monkeypatch):
             raising=False,
         )
 
-        app = factory({
-            "SECRET_KEY": secrets.token_hex(32),
-        })
+        app = factory(
+            {
+                "SECRET_KEY": secrets.token_hex(32),
+            }
+        )
 
         assert app.config["DATABASE_PATH"] == DATABASE_PATHS[variant]
 
@@ -73,10 +77,7 @@ def test_configuration_isolation(application_pair):
 
     assert vuln.config["DATABASE_PATH"] != secure.config["DATABASE_PATH"]
     assert vuln.secret_key != secure.secret_key
-    assert (
-        vuln.config["SESSION_COOKIE_NAME"]
-        != secure.config["SESSION_COOKIE_NAME"]
-    )
+    assert vuln.config["SESSION_COOKIE_NAME"] != secure.config["SESSION_COOKIE_NAME"]
 
 
 def test_shared_template(application_pair):
@@ -93,9 +94,7 @@ def test_shared_static_assets(application_pair):
     """AFT-05: Shared CSS is accessible."""
 
     for app in application_pair.values():
-        response = app.test_client().get(
-            "/static/css/foundation.css"
-        )
+        response = app.test_client().get("/static/css/foundation.css")
 
         assert response.status_code == 200
         assert response.mimetype == "text/css"
@@ -121,9 +120,7 @@ def test_health_failure(application_pair, tmp_path):
         response = app.test_client().get("/health")
 
         assert response.status_code == 503
-        assert response.get_json() == {
-            "status": "unavailable"
-        }
+        assert response.get_json() == {"status": "unavailable"}
 
 
 def test_missing_secret_key(monkeypatch):
@@ -139,9 +136,7 @@ def test_missing_secret_key(monkeypatch):
             factory()
 
 
-def test_factory_does_not_bind_socket(
-    application_pair, monkeypatch
-):
+def test_factory_does_not_bind_socket(application_pair, monkeypatch):
     """AFT-08: Factory creation does not start a listener."""
 
     def reject_bind(*args, **kwargs):

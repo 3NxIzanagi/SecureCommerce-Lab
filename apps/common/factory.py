@@ -24,9 +24,7 @@ def get_db():
     """Return one database connection per application context."""
 
     if "db" not in g:
-        g.db = connect_database(
-            current_app.config["DATABASE_PATH"]
-        )
+        g.db = connect_database(current_app.config["DATABASE_PATH"])
 
     return g.db
 
@@ -64,19 +62,15 @@ def create_base_app(
     key = app.config.get("SECRET_KEY")
 
     if not isinstance(key, (str, bytes)) or len(key) < 32:
-        raise RuntimeError(
-            "A strong application secret key is required."
-        )
+        raise RuntimeError("A strong application secret key is required.")
 
     # Prefer variant-specific templates when available.
-    app.jinja_loader = ChoiceLoader([
-        FileSystemLoader(
-            str(Path(app.root_path) / "templates")
-        ),
-        FileSystemLoader(
-            str(COMMON_DIR / "templates")
-        ),
-    ])
+    app.jinja_loader = ChoiceLoader(
+        [
+            FileSystemLoader(str(Path(app.root_path) / "templates")),
+            FileSystemLoader(str(COMMON_DIR / "templates")),
+        ]
+    )
 
     # Release database connections automatically.
     app.teardown_appcontext(close_db)
@@ -94,13 +88,10 @@ def create_base_app(
         try:
             db = get_db()
 
-            version = db.execute(
-                "PRAGMA user_version"
-            ).fetchone()[0]
+            version = db.execute("PRAGMA user_version").fetchone()[0]
 
             rows = db.execute(
-                "SELECT name FROM sqlite_master "
-                "WHERE type = 'table'"
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
             ).fetchall()
 
             tables = {row["name"] for row in rows}

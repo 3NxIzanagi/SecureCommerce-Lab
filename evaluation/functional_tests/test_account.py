@@ -40,18 +40,14 @@ def account_app(request, tmp_path):
                 (
                     1,
                     "customerone",
-                    generate_password_hash(
-                        "Synthetic-Test-Password!"
-                    ),
+                    generate_password_hash("Synthetic-Test-Password!"),
                     "one@example.test",
                     "2026-12-01T00:00:00Z",
                 ),
                 (
                     2,
                     "customertwo",
-                    generate_password_hash(
-                        "Synthetic-Test-Password!"
-                    ),
+                    generate_password_hash("Synthetic-Test-Password!"),
                     "two@example.test",
                     "2026-12-01T00:00:00Z",
                 ),
@@ -60,11 +56,13 @@ def account_app(request, tmp_path):
 
         db.commit()
 
-    return FACTORIES[variant]({
-        "TESTING": True,
-        "SECRET_KEY": secrets.token_hex(32),
-        "DATABASE_PATH": path,
-    })
+    return FACTORIES[variant](
+        {
+            "TESTING": True,
+            "SECRET_KEY": secrets.token_hex(32),
+            "DATABASE_PATH": path,
+        }
+    )
 
 
 def authenticated_client(app, user_id=1):
@@ -98,25 +96,15 @@ def get_token(client):
 def get_users(app):
     """Inspect customer state independently."""
 
-    with closing(
-        sqlite3.connect(app.config["DATABASE_PATH"])
-    ) as db:
-        return db.execute(
-            "SELECT * FROM users ORDER BY id"
-        ).fetchall()
+    with closing(sqlite3.connect(app.config["DATABASE_PATH"])) as db:
+        return db.execute("SELECT * FROM users ORDER BY id").fetchall()
 
 
 def get_emails(app):
     """Return current email addresses."""
 
-    with closing(
-        sqlite3.connect(app.config["DATABASE_PATH"])
-    ) as db:
-        return dict(
-            db.execute(
-                "SELECT id, email FROM users ORDER BY id"
-            ).fetchall()
-        )
+    with closing(sqlite3.connect(app.config["DATABASE_PATH"])) as db:
+        return dict(db.execute("SELECT id, email FROM users ORDER BY id").fetchall())
 
 
 def test_anonymous_account_access(account_app):

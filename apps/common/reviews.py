@@ -53,17 +53,12 @@ def submit_review(product_id):
     if rating not in {"1", "2", "3", "4", "5"}:
         abort(400)
 
-    if not (
-        1 <= len(content) <= MAX_REVIEW_LENGTH
-        and content.strip()
-    ):
+    if not (1 <= len(content) <= MAX_REVIEW_LENGTH and content.strip()):
         abort(400)
 
     customer = current_customer()
 
-    timestamp = datetime.now(UTC).isoformat(
-        timespec="seconds"
-    ).replace("+00:00", "Z")
+    timestamp = datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
 
     with db:
         db.execute(

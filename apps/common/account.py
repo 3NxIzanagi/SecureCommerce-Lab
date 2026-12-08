@@ -22,13 +22,9 @@ account = Blueprint("account", __name__)
 
 MAX_EMAIL_LENGTH = 254
 
-LOCAL_PART_PATTERN = re.compile(
-    r"[A-Za-z0-9._+-]+"
-)
+LOCAL_PART_PATTERN = re.compile(r"[A-Za-z0-9._+-]+")
 
-DOMAIN_LABEL_PATTERN = re.compile(
-    r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
-)
+DOMAIN_LABEL_PATTERN = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?")
 
 
 def valid_email(email):
@@ -48,11 +44,7 @@ def valid_email(email):
     if not LOCAL_PART_PATTERN.fullmatch(local_part):
         return False
 
-    if (
-        local_part.startswith(".")
-        or local_part.endswith(".")
-        or ".." in local_part
-    ):
+    if local_part.startswith(".") or local_part.endswith(".") or ".." in local_part:
         return False
 
     labels = domain.split(".")
@@ -60,10 +52,7 @@ def valid_email(email):
     if len(labels) < 2:
         return False
 
-    return all(
-        DOMAIN_LABEL_PATTERN.fullmatch(label)
-        for label in labels
-    )
+    return all(DOMAIN_LABEL_PATTERN.fullmatch(label) for label in labels)
 
 
 @account.route("/account", methods=["GET", "POST"])
@@ -116,10 +105,7 @@ def settings():
             )
 
     except sqlite3.IntegrityError as error:
-        if (
-            error.sqlite_errorcode
-            == sqlite3.SQLITE_CONSTRAINT_UNIQUE
-        ):
+        if error.sqlite_errorcode == sqlite3.SQLITE_CONSTRAINT_UNIQUE:
             abort(409, description="Email is already in use.")
 
         abort(500)

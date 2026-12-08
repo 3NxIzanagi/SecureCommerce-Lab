@@ -27,9 +27,7 @@ def order_app(request, tmp_path):
     with closing(sqlite3.connect(path)) as db:
         db.executescript(SCHEMA_PATH.read_text())
 
-        password_hash = generate_password_hash(
-            "Synthetic-Test-Password!"
-        )
+        password_hash = generate_password_hash("Synthetic-Test-Password!")
 
         db.executemany(
             """
@@ -41,12 +39,16 @@ def order_app(request, tmp_path):
             """,
             [
                 (
-                    1, "customerone", password_hash,
+                    1,
+                    "customerone",
+                    password_hash,
                     "one@example.test",
                     "2026-12-01T00:00:00Z",
                 ),
                 (
-                    2, "customertwo", password_hash,
+                    2,
+                    "customertwo",
+                    password_hash,
                     "two@example.test",
                     "2026-12-01T00:00:00Z",
                 ),
@@ -62,9 +64,11 @@ def order_app(request, tmp_path):
             VALUES (?, ?, ?, ?, ?)
             """,
             (
-                1, "Wireless Mouse",
+                1,
+                "Wireless Mouse",
                 "Compact pointing device",
-                250000, "Peripherals",
+                250000,
+                "Peripherals",
             ),
         )
 
@@ -79,12 +83,22 @@ def order_app(request, tmp_path):
             """,
             [
                 (
-                    1001, 1, 1, 1, 250000,
-                    "placed", "2026-12-01T00:00:00Z",
+                    1001,
+                    1,
+                    1,
+                    1,
+                    250000,
+                    "placed",
+                    "2026-12-01T00:00:00Z",
                 ),
                 (
-                    1002, 2, 1, 2, 250000,
-                    "placed", "2026-12-01T00:00:00Z",
+                    1002,
+                    2,
+                    1,
+                    2,
+                    250000,
+                    "placed",
+                    "2026-12-01T00:00:00Z",
                 ),
             ],
         )
@@ -104,11 +118,13 @@ def order_app(request, tmp_path):
 
         db.commit()
 
-    return FACTORIES[variant]({
-        "TESTING": True,
-        "SECRET_KEY": secrets.token_hex(32),
-        "DATABASE_PATH": path,
-    })
+    return FACTORIES[variant](
+        {
+            "TESTING": True,
+            "SECRET_KEY": secrets.token_hex(32),
+            "DATABASE_PATH": path,
+        }
+    )
 
 
 def customer_client(app, customer_id=1):
@@ -125,18 +141,12 @@ def customer_client(app, customer_id=1):
 def database_records(app):
     """Read transaction state independently of HTTP responses."""
 
-    with closing(
-        sqlite3.connect(app.config["DATABASE_PATH"])
-    ) as db:
+    with closing(sqlite3.connect(app.config["DATABASE_PATH"])) as db:
         db.row_factory = sqlite3.Row
 
-        orders = db.execute(
-            "SELECT * FROM orders ORDER BY id"
-        ).fetchall()
+        orders = db.execute("SELECT * FROM orders ORDER BY id").fetchall()
 
-        shipments = db.execute(
-            "SELECT * FROM shipments ORDER BY order_id"
-        ).fetchall()
+        shipments = db.execute("SELECT * FROM shipments ORDER BY order_id").fetchall()
 
         return orders, shipments
 
@@ -202,9 +212,7 @@ def test_valid_order_placement(order_app):
     assert shipment["tracking_code"] == f"SCL-{order['id']}"
     assert shipment["status"] == "pending"
 
-    assert response.headers["Location"] == (
-        f"/orders/{order['id']}"
-    )
+    assert response.headers["Location"] == (f"/orders/{order['id']}")
 
     detail = client.get(response.headers["Location"])
 
@@ -359,11 +367,7 @@ def test_quantity_boundaries(order_app):
 def test_order_transaction_rollback(order_app):
     """ORD-11: Shipment failure rolls back order insertion."""
 
-    with closing(
-        sqlite3.connect(
-            order_app.config["DATABASE_PATH"]
-        )
-    ) as db:
+    with closing(sqlite3.connect(order_app.config["DATABASE_PATH"])) as db:
         db.execute(
             """
             CREATE TRIGGER test_shipment_failure

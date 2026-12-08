@@ -71,7 +71,9 @@ def review_app(request, tmp_path):
             VALUES (?, ?, ?, ?, ?)
             """,
             (
-                1, 1, 5,
+                1,
+                1,
+                5,
                 "Existing synthetic review.",
                 "2026-12-01T00:00:00Z",
             ),
@@ -79,11 +81,13 @@ def review_app(request, tmp_path):
 
         db.commit()
 
-    return FACTORIES[variant]({
-        "TESTING": True,
-        "SECRET_KEY": secrets.token_hex(32),
-        "DATABASE_PATH": path,
-    })
+    return FACTORIES[variant](
+        {
+            "TESTING": True,
+            "SECRET_KEY": secrets.token_hex(32),
+            "DATABASE_PATH": path,
+        }
+    )
 
 
 def authenticated_client(app):
@@ -100,14 +104,10 @@ def authenticated_client(app):
 def fetch_reviews(app):
     """Inspect stored review data independently."""
 
-    with closing(
-        sqlite3.connect(app.config["DATABASE_PATH"])
-    ) as db:
+    with closing(sqlite3.connect(app.config["DATABASE_PATH"])) as db:
         db.row_factory = sqlite3.Row
 
-        return db.execute(
-            "SELECT * FROM reviews ORDER BY id"
-        ).fetchall()
+        return db.execute("SELECT * FROM reviews ORDER BY id").fetchall()
 
 
 def test_public_review_display(review_app):
@@ -146,9 +146,7 @@ def test_valid_review_submission(review_app):
     assert records[-1]["rating"] == 4
     assert records[-1]["content"] == "Useful computer accessory."
 
-    timestamp = datetime.fromisoformat(
-        records[-1]["created_at"]
-    )
+    timestamp = datetime.fromisoformat(records[-1]["created_at"])
 
     assert timestamp.tzinfo is not None
     assert timestamp.year != 2000

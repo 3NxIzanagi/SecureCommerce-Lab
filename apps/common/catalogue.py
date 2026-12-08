@@ -18,9 +18,7 @@ PRODUCT_COLUMNS = """
 def list_products(db):
     """Retrieve the product catalogue."""
 
-    return db.execute(
-        f"SELECT {PRODUCT_COLUMNS} FROM products ORDER BY id"
-    ).fetchall()
+    return db.execute(f"SELECT {PRODUCT_COLUMNS} FROM products ORDER BY id").fetchall()
 
 
 def create_catalogue_blueprint(search_products):
@@ -50,9 +48,7 @@ def create_catalogue_blueprint(search_products):
 
         try:
             products = (
-                search_products(get_db(), query)
-                if query
-                else list_products(get_db())
+                search_products(get_db(), query) if query else list_products(get_db())
             )
         except sqlite3.Error:
             return render_template(
@@ -70,14 +66,18 @@ def create_catalogue_blueprint(search_products):
 
     @catalogue.get("/products/<int:product_id>")
     def detail(product_id):
-        product = get_db().execute(
-            f"""
+        product = (
+            get_db()
+            .execute(
+                f"""
             SELECT {PRODUCT_COLUMNS}
             FROM products
             WHERE id = ?
             """,
-            (product_id,),
-        ).fetchone()
+                (product_id,),
+            )
+            .fetchone()
+        )
 
         if product is None:
             abort(404)

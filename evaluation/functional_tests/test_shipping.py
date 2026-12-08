@@ -27,9 +27,7 @@ def shipping_app(request, tmp_path):
     with closing(sqlite3.connect(path)) as db:
         db.executescript(SCHEMA_PATH.read_text())
 
-        password_hash = generate_password_hash(
-            "Synthetic-Test-Password!"
-        )
+        password_hash = generate_password_hash("Synthetic-Test-Password!")
 
         db.executemany(
             """
@@ -41,12 +39,16 @@ def shipping_app(request, tmp_path):
             """,
             [
                 (
-                    1, "customerone", password_hash,
+                    1,
+                    "customerone",
+                    password_hash,
                     "one@example.test",
                     "2026-12-01T00:00:00Z",
                 ),
                 (
-                    2, "customertwo", password_hash,
+                    2,
+                    "customertwo",
+                    password_hash,
                     "two@example.test",
                     "2026-12-01T00:00:00Z",
                 ),
@@ -62,9 +64,11 @@ def shipping_app(request, tmp_path):
             VALUES (?, ?, ?, ?, ?)
             """,
             (
-                1, "Wireless Mouse",
+                1,
+                "Wireless Mouse",
                 "Compact pointing device",
-                250000, "Peripherals",
+                250000,
+                "Peripherals",
             ),
         )
 
@@ -79,12 +83,22 @@ def shipping_app(request, tmp_path):
             """,
             [
                 (
-                    1001, 1, 1, 2, 250000,
-                    "shipped", "2026-12-01T00:00:00Z",
+                    1001,
+                    1,
+                    1,
+                    2,
+                    250000,
+                    "shipped",
+                    "2026-12-01T00:00:00Z",
                 ),
                 (
-                    1002, 2, 1, 1, 250000,
-                    "placed", "2026-12-01T00:00:00Z",
+                    1002,
+                    2,
+                    1,
+                    1,
+                    250000,
+                    "placed",
+                    "2026-12-01T00:00:00Z",
                 ),
             ],
         )
@@ -104,11 +118,13 @@ def shipping_app(request, tmp_path):
 
         db.commit()
 
-    return FACTORIES[variant]({
-        "TESTING": True,
-        "SECRET_KEY": secrets.token_hex(32),
-        "DATABASE_PATH": path,
-    })
+    return FACTORIES[variant](
+        {
+            "TESTING": True,
+            "SECRET_KEY": secrets.token_hex(32),
+            "DATABASE_PATH": path,
+        }
+    )
 
 
 def customer_client(app, customer_id=1):
@@ -134,16 +150,10 @@ def lookup(client, tracking_code):
 def database_state(app):
     """Inspect order and shipment state independently."""
 
-    with closing(
-        sqlite3.connect(app.config["DATABASE_PATH"])
-    ) as db:
+    with closing(sqlite3.connect(app.config["DATABASE_PATH"])) as db:
         return (
-            db.execute(
-                "SELECT * FROM orders ORDER BY id"
-            ).fetchall(),
-            db.execute(
-                "SELECT * FROM shipments ORDER BY id"
-            ).fetchall(),
+            db.execute("SELECT * FROM orders ORDER BY id").fetchall(),
+            db.execute("SELECT * FROM shipments ORDER BY id").fetchall(),
         )
 
 
@@ -204,9 +214,7 @@ def test_nonexistent_shipment(shipping_app):
 
     client = customer_client(shipping_app)
 
-    assert lookup(
-        client, "SCL-99999"
-    ).status_code == 404
+    assert lookup(client, "SCL-99999").status_code == 404
 
 
 def test_invalid_tracking_format(shipping_app):
@@ -238,13 +246,9 @@ def test_tracking_length_boundaries(shipping_app):
     assert len(valid_length) == 32
     assert len(invalid_length) == 33
 
-    assert lookup(
-        client, valid_length
-    ).status_code == 404
+    assert lookup(client, valid_length).status_code == 404
 
-    assert lookup(
-        client, invalid_length
-    ).status_code == 400
+    assert lookup(client, invalid_length).status_code == 400
 
 
 def test_shipping_requires_get(shipping_app):
@@ -289,9 +293,7 @@ def test_new_order_shipment_integration(shipping_app):
 
     assert response.status_code == 303
 
-    order_id = int(
-        response.headers["Location"].rsplit("/", 1)[-1]
-    )
+    order_id = int(response.headers["Location"].rsplit("/", 1)[-1])
 
     tracking_code = f"SCL-{order_id}"
 

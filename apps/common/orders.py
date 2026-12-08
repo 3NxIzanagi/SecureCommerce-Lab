@@ -33,11 +33,7 @@ ORDER_DETAIL_SQL = """
 def parse_product_id(value):
     """Validate an SQLite-compatible positive identifier."""
 
-    if not (
-        value.isascii()
-        and value.isdecimal()
-        and 1 <= len(value) <= 19
-    ):
+    if not (value.isascii() and value.isdecimal() and 1 <= len(value) <= 19):
         abort(400)
 
     identifier = int(value)
@@ -52,8 +48,7 @@ def list_customer_orders(db, customer_id):
     """Retrieve only the authenticated customer's orders."""
 
     return db.execute(
-        ORDER_DETAIL_SQL
-        + " WHERE o.user_id = ? ORDER BY o.id DESC",
+        ORDER_DETAIL_SQL + " WHERE o.user_id = ? ORDER BY o.id DESC",
         (customer_id,),
     ).fetchall()
 
@@ -62,8 +57,7 @@ def get_owned_order(db, order_id, customer_id):
     """Retrieve an order within the customer's ownership scope."""
 
     return db.execute(
-        ORDER_DETAIL_SQL
-        + " WHERE o.id = ? AND o.user_id = ?",
+        ORDER_DETAIL_SQL + " WHERE o.id = ? AND o.user_id = ?",
         (order_id, customer_id),
     ).fetchone()
 
@@ -76,9 +70,7 @@ def create_orders_blueprint():
     @orders.post("/orders")
     @login_required
     def place_order():
-        product_id = parse_product_id(
-            request.form.get("product_id", "")
-        )
+        product_id = parse_product_id(request.form.get("product_id", ""))
 
         quantity = request.form.get("quantity", "")
 
@@ -89,9 +81,9 @@ def create_orders_blueprint():
         customer = current_customer()
         db = get_db()
 
-        timestamp = datetime.now(UTC).isoformat(
-            timespec="seconds"
-        ).replace("+00:00", "Z")
+        timestamp = (
+            datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
+        )
 
         try:
             with db:

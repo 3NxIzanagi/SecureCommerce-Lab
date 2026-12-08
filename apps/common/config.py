@@ -22,9 +22,7 @@ def build_config(variant: str) -> dict:
                 str(DATABASE_PATHS[variant]),
             )
         ),
-        "SECRET_KEY": os.environ.get(
-            f"{prefix}_SECRET_KEY"
-        ),
+        "SECRET_KEY": os.environ.get(f"{prefix}_SECRET_KEY"),
         "SESSION_COOKIE_NAME": f"scl_{variant}_session",
         "DEBUG": False,
         "TESTING": False,

@@ -49,11 +49,13 @@ def auth_app(request, tmp_path):
 
         db.commit()
 
-    return FACTORIES[variant]({
-        "TESTING": True,
-        "SECRET_KEY": secrets.token_hex(32),
-        "DATABASE_PATH": path,
-    })
+    return FACTORIES[variant](
+        {
+            "TESTING": True,
+            "SECRET_KEY": secrets.token_hex(32),
+            "DATABASE_PATH": path,
+        }
+    )
 
 
 def sign_in(client):

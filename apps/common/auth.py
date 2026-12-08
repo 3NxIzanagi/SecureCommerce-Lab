@@ -24,9 +24,7 @@ auth = Blueprint("auth", __name__)
 MAX_PASSWORD_LENGTH = 256
 
 # A dummy hash reduces timing differences for unknown users.
-DUMMY_PASSWORD_HASH = generate_password_hash(
-    secrets.token_hex(32)
-)
+DUMMY_PASSWORD_HASH = generate_password_hash(secrets.token_hex(32))
 
 
 def current_customer():
@@ -37,14 +35,18 @@ def current_customer():
         user_id = session.get("user_id")
 
         if user_id is not None:
-            g.customer = get_db().execute(
-                """
+            g.customer = (
+                get_db()
+                .execute(
+                    """
                 SELECT id, username, email
                 FROM users
                 WHERE id = ?
                 """,
-                (user_id,),
-            ).fetchone()
+                    (user_id,),
+                )
+                .fetchone()
+            )
 
             if g.customer is None:
                 session.clear()
@@ -78,28 +80,27 @@ def login():
     username = request.form.get("username", "").strip()
     password = request.form.get("password", "")
 
-    if not (
-        3 <= len(username) <= 32
-        and 1 <= len(password) <= MAX_PASSWORD_LENGTH
-    ):
+    if not (3 <= len(username) <= 32 and 1 <= len(password) <= MAX_PASSWORD_LENGTH):
         return render_template(
             "login.html",
             error="Invalid login input.",
         ), 400
 
-    customer = get_db().execute(
-        """
+    customer = (
+        get_db()
+        .execute(
+            """
         SELECT id, username, password_hash
         FROM users
         WHERE username = ?
         """,
-        (username,),
-    ).fetchone()
+            (username,),
+        )
+        .fetchone()
+    )
 
     stored_hash = (
-        customer["password_hash"]
-        if customer is not None
-        else DUMMY_PASSWORD_HASH
+        customer["password_hash"] if customer is not None else DUMMY_PASSWORD_HASH
     )
 
     password_valid = check_password_hash(

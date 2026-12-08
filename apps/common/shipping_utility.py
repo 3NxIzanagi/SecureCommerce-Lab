@@ -4,9 +4,7 @@ import re
 
 MAX_TRACKING_LENGTH = 32
 
-TRACKING_PATTERN = re.compile(
-    r"SCL-[0-9]+"
-)
+TRACKING_PATTERN = re.compile(r"SCL-[0-9]+")
 
 
 def valid_tracking_code(value: str) -> bool:

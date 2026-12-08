@@ -24,8 +24,6 @@ def create_app(config: dict | None = None):
     app.register_blueprint(shipping)
     app.register_blueprint(reviews)
     app.register_blueprint(create_orders_blueprint())
-    app.register_blueprint(
-        create_catalogue_blueprint(search_products)
-    )
+    app.register_blueprint(create_catalogue_blueprint(search_products))
 
     return app

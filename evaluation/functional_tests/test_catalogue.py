@@ -23,19 +23,25 @@ def catalogue_app(request, tmp_path):
 
     products = [
         (
-            1, "Wireless Mouse",
+            1,
+            "Wireless Mouse",
             "Compact pointing device",
-            250000, "Peripherals",
+            250000,
+            "Peripherals",
         ),
         (
-            2, "USB-C Hub",
+            2,
+            "USB-C Hub",
             "Multiport adapter",
-            450000, "Connectivity",
+            450000,
+            "Connectivity",
         ),
         (
-            3, "Keyboard 100%_Size",
+            3,
+            "Keyboard 100%_Size",
             "Full-size mechanical keyboard",
-            850000, "Peripherals",
+            850000,
+            "Peripherals",
         ),
     ]
 
@@ -54,11 +60,13 @@ def catalogue_app(request, tmp_path):
 
         db.commit()
 
-    return FACTORIES[variant]({
-        "TESTING": True,
-        "SECRET_KEY": secrets.token_hex(32),
-        "DATABASE_PATH": path,
-    })
+    return FACTORIES[variant](
+        {
+            "TESTING": True,
+            "SECRET_KEY": secrets.token_hex(32),
+            "DATABASE_PATH": path,
+        }
+    )
 
 
 def search(client, query):
@@ -161,9 +169,7 @@ def test_search_length_limit(catalogue_app):
 def test_product_detail(catalogue_app):
     """CAT-08: Existing product details are accessible."""
 
-    response = catalogue_app.test_client().get(
-        "/products/1"
-    )
+    response = catalogue_app.test_client().get("/products/1")
 
     assert response.status_code == 200
     assert b"Wireless Mouse" in response.data
@@ -173,9 +179,7 @@ def test_product_detail(catalogue_app):
 def test_missing_product(catalogue_app):
     """CAT-09: Unknown products return HTTP 404."""
 
-    response = catalogue_app.test_client().get(
-        "/products/99999"
-    )
+    response = catalogue_app.test_client().get("/products/99999")
 
     assert response.status_code == 404
 
