@@ -1,0 +1,20 @@
+[Unit]
+Description=SecureCommerce Lab - Runtime Network Guard
+After=ufw.service nftables.service
+Before=scl-vulnerable.service scl-secured.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=root
+Group=root
+
+ExecStart=/usr/sbin/nft -f /etc/scl-lab/scl-runtime-guard.nft
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+CapabilityBoundingSet=CAP_NET_ADMIN
+UMask=0077

@@ -1,0 +1,18 @@
+add table inet scl_runtime_guard
+delete table inet scl_runtime_guard
+
+# SecureCommerce Lab runtime network guard.
+# Applies equally to both experimental variants.
+
+table inet scl_runtime_guard {
+    chain runtime_output {
+        type filter hook output priority -10;
+        policy accept;
+
+        # Permit replies to legitimate local HTTP requests.
+        meta skuid { 994, 995 } oifname "lo" ip saddr 127.0.0.1 ip daddr 127.0.0.1 tcp sport 5000 ct direction reply ct state established counter accept
+
+        # Deny all other socket-owned runtime traffic.
+        meta skuid { 994, 995 } counter drop
+    }
+}
