@@ -21,6 +21,7 @@
                     Products
                 </a>
     {% if session.get("user_id") %}
+        <a href="{{ url_for('orders.history') }}">My orders</a>
         <form method="POST"
               action="{{ url_for('auth.logout') }}">
             {% if csrf_token is defined %}

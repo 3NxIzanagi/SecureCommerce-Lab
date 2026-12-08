@@ -1,0 +1,42 @@
+<section class="review-form-card">
+    <h2>Purchase this product</h2>
+
+    {% if customer %}
+        <form method="POST"
+              action="{{ url_for('orders.place_order') }}">
+
+            {% if csrf_token is defined %}
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+            {% endif %}
+
+            <input type="hidden"
+                   name="product_id"
+                   value="{{ product.id }}">
+
+            <label for="quantity">Quantity</label>
+
+            <select id="quantity" name="quantity" required>
+                {% for number in range(1, 11) %}
+                    <option value="{{ number }}">
+                        {{ number }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button class="button-primary" type="submit">
+                Place order
+            </button>
+        </form>
+
+        <p class="muted">
+            Simulated purchase. No payment is collected.
+        </p>
+    {% else %}
+        <p>
+            <a href="{{ url_for('auth.login') }}">Sign in</a>
+            to purchase this product.
+        </p>
+    {% endif %}
+</section>

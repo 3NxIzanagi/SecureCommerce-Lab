@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Order #{{ order.id }} | SecureCommerce Lab</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/foundation.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <strong>SecureCommerce Lab</strong>
+
+            <a href="{{ url_for('orders.history') }}">
+                My orders
+            </a>
+        </div>
+    </header>
+
+    <main class="container catalogue">
+        <p class="eyebrow">ORDER DETAILS</p>
+
+        <h1>Order #{{ order.id }}</h1>
+
+        <article class="order-card"
+                 data-order-id="{{ order.id }}">
+            <div class="order-header">
+                <h2>{{ order.product_name }}</h2>
+
+                <span class="order-status">
+                    {{ order.status }}
+                </span>
+            </div>
+
+            <dl class="order-information">
+                <dt>Quantity</dt>
+                <dd>{{ order.quantity }}</dd>
+
+                <dt>Unit price</dt>
+                <dd>
+                    {{ "{:,}".format(order.unit_price_vnd) }} VND
+                </dd>
+
+                <dt>Total price</dt>
+                <dd>
+                    {{ "{:,}".format(order.total_price_vnd) }} VND
+                </dd>
+
+                <dt>Created at</dt>
+                <dd>{{ order.created_at }}</dd>
+            </dl>
+        </article>
+
+        <article class="order-card">
+            <h2>Shipment information</h2>
+
+            <dl class="order-information">
+                <dt>Tracking code</dt>
+                <dd>{{ order.tracking_code or "Unavailable" }}</dd>
+
+                <dt>Shipment status</dt>
+                <dd>{{ order.shipment_status or "Unavailable" }}</dd>
+            </dl>
+        </article>
+    </main>
+
+    <footer class="container">
+        SecureCommerce Lab | Academic Research Project
+    </footer>
+</body>
+</html>
