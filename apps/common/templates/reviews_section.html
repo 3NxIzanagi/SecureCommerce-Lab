@@ -1,0 +1,74 @@
+<section class="review-section">
+    <h2>Customer reviews</h2>
+
+    <p class="muted">
+        {{ reviews | length }} customer review(s)
+    </p>
+
+    {% for review in reviews %}
+        <article class="review-card">
+            <div class="review-header">
+                <strong>{{ review.username }}</strong>
+
+                <span class="review-rating">
+                    {{ review.rating }}/5
+                </span>
+            </div>
+
+            {% include "review_content.html" %}
+
+            <p class="muted">
+                {{ review.created_at }}
+            </p>
+        </article>
+    {% else %}
+        <p>No customer reviews yet.</p>
+    {% endfor %}
+
+    <div class="review-form-card">
+        <h2>Write a review</h2>
+
+        {% if customer %}
+            <form method="POST"
+                  action="{{ url_for(
+                      'reviews.submit_review',
+                      product_id=product.id
+                  ) }}">
+
+                {% if csrf_token is defined %}
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+                {% endif %}
+
+                <label for="rating">Rating</label>
+
+                <select id="rating" name="rating" required>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Good</option>
+                    <option value="3">3 - Average</option>
+                    <option value="2">2 - Poor</option>
+                    <option value="1">1 - Very poor</option>
+                </select>
+
+                <label for="content">Your review</label>
+
+                <textarea id="content"
+                          name="content"
+                          rows="5"
+                          maxlength="2000"
+                          required></textarea>
+
+                <button class="button-primary" type="submit">
+                    Submit review
+                </button>
+            </form>
+        {% else %}
+            <p>
+                Please
+                <a href="{{ url_for('auth.login') }}">sign in</a>
+                to submit a review.
+            </p>
+        {% endif %}
+    </div>
+</section>

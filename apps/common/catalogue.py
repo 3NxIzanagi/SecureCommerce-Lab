@@ -4,7 +4,9 @@ import sqlite3
 
 from flask import Blueprint, abort, render_template, request
 
+from apps.common.auth import current_customer
 from apps.common.factory import get_db
+from apps.common.reviews import list_reviews
 
 MAX_SEARCH_LENGTH = 120
 
@@ -83,6 +85,8 @@ def create_catalogue_blueprint(search_products):
         return render_template(
             "product_detail.html",
             product=product,
+            reviews=list_reviews(get_db(), product_id),
+            customer=current_customer(),
         )
 
     return catalogue

@@ -3,6 +3,7 @@
 from apps.common.auth import auth
 from apps.common.catalogue import create_catalogue_blueprint
 from apps.common.factory import create_base_app
+from apps.common.reviews import reviews
 from apps.secured.catalogue import search_products
 
 
@@ -16,6 +17,7 @@ def create_app(config: dict | None = None):
     )
 
     app.register_blueprint(auth)
+    app.register_blueprint(reviews)
     app.register_blueprint(
         create_catalogue_blueprint(search_products)
     )
