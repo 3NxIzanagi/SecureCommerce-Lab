@@ -305,3 +305,48 @@ def test_new_order_shipment_integration(shipping_app):
 
     assert marker.encode() in response.data
     assert b"pending" in response.data
+
+
+def test_bounded_command_interpretation(shipping_app):
+    """SHP-11: Characterise bounded command interpretation."""
+
+    client = customer_client(shipping_app)
+    before = database_state(shipping_app)
+
+    variant = shipping_app.config["APP_VARIANT"]
+    assert variant in {"vulnerable", "secured"}
+
+    header = "X-SCL-Simulated-Command"
+
+    legitimate = lookup(client, "SCL-1001")
+
+    assert legitimate.status_code == 200
+    assert header not in legitimate.headers
+
+    response = lookup(client, "SCL-1001;SCL_MARKER")
+
+    if variant == "vulnerable":
+        assert response.status_code == 200
+        assert response.headers.get(header) == "SCL_V03_MARKER"
+    else:
+        assert response.status_code == 400
+        assert header not in response.headers
+
+    unowned = lookup(client, "SCL-1002;SCL_MARKER")
+
+    expected = 404 if variant == "vulnerable" else 400
+
+    assert unowned.status_code == expected
+    assert header not in unowned.headers
+
+    unknown = lookup(client, "SCL-99999;SCL_MARKER")
+
+    assert unknown.status_code == expected
+    assert header not in unknown.headers
+
+    invalid = lookup(client, "SCL-1001;OTHER")
+
+    assert invalid.status_code == 400
+    assert header not in invalid.headers
+
+    assert database_state(shipping_app) == before

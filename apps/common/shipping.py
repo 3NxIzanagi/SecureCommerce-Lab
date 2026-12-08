@@ -3,6 +3,7 @@
 from flask import (
     Blueprint,
     abort,
+    current_app,
     make_response,
     render_template,
     request,
@@ -57,8 +58,19 @@ def lookup():
 
         return response
 
-    if not valid_tracking_code(tracking_code):
+    resolver = current_app.extensions.get("scl_tracking_resolver")
+
+    if resolver is None:
+        resolved = (
+            (tracking_code, False) if valid_tracking_code(tracking_code) else None
+        )
+    else:
+        resolved = resolver(tracking_code)
+
+    if resolved is None:
         abort(400, description="Invalid tracking identifier.")
+
+    tracking_code, simulated_marker = resolved
 
     customer = current_customer()
 
@@ -80,5 +92,8 @@ def lookup():
     )
 
     response.headers["Cache-Control"] = "no-store"
+
+    if simulated_marker:
+        response.headers["X-SCL-Simulated-Command"] = "SCL_V03_MARKER"
 
     return response

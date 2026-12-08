@@ -125,3 +125,59 @@ The explicit shell exit code was not recorded.
 Evidence:
 
     evidence/functional/V02-regression.txt
+
+## 8. V03 Bounded Command Interpretation Results
+
+Implementation:
+
+- Variant-specific tracking input resolver.
+- Resolver registered through Flask application extensions.
+- Shared shipping route and ownership checks preserved.
+- Secured native Python processing and allowlisting preserved.
+- Existing SHP-01 to SHP-10 tests retained.
+- SHP-11 added for both application variants.
+- No subprocess or operating system command execution.
+
+Validation results:
+
+| Test suite | Passed | Total | Duration | Exit code |
+|---|---:|---:|---:|---:|
+| Utility validation | 8 | 8 | Not recorded | Not recorded |
+| Targeted SHP-11 | 2 | 2 | 0.54 s | 0 |
+| Shipping regression | 22 | 22 | 2.52 s | 0 |
+| Full regression | 138 | 138 | 20.42 s | 0 |
+
+The vulnerable variant recognises a fixed laboratory
+marker through a bounded command-interpretation model.
+
+The secured variant rejects the corresponding malformed
+tracking identifier using strict input allowlisting.
+
+Both variants preserve shipment ownership verification,
+tracking identifier length restrictions and business
+database integrity.
+
+The observable response marker represents simulated
+command interpretation rather than OS command execution.
+
+### Methodological Limitation
+
+This implementation is a bounded simulation and does not
+establish an actual CWE-78 operating system command
+injection vulnerability.
+
+Simulation outcomes must be reported separately from
+actual attack success and prevention measurements.
+
+SC-07 shell elimination and SC-08 input allowlisting are
+present in the secured implementation. Their effectiveness
+against actual OS command execution has not been established
+by this simulation.
+
+Guest network containment and final application shutdown
+were verified. Host-side containment evidence was not
+included in the submitted terminal output.
+
+Evidence:
+
+    evidence/functional/V03-regression.txt
