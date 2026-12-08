@@ -234,7 +234,7 @@ def test_review_length_boundary(review_app):
 
 
 def test_review_rendering(review_app):
-    """REV-08: Review text is escaped at the output boundary."""
+    """REV-08: Characterise variant-specific review rendering."""
 
     client = authenticated_client(review_app)
     content = "<strong>SCL review marker</strong>"
@@ -247,8 +247,22 @@ def test_review_rendering(review_app):
     assert response.status_code == 303
     assert fetch_reviews(review_app)[-1]["content"] == content
 
-    response = client.get("/products/1")
+    variant = review_app.config["APP_VARIANT"]
+    assert variant in {"vulnerable", "secured"}
 
-    assert response.status_code == 200
-    assert b"&lt;strong&gt;SCL review marker" in response.data
-    assert content.encode() not in response.data
+    raw = content.encode()
+    escaped = b"&lt;strong&gt;SCL review marker&lt;/strong&gt;"
+
+    guest = review_app.test_client()
+
+    for viewer in (client, guest):
+        response = viewer.get("/products/1")
+
+        assert response.status_code == 200
+
+        if variant == "vulnerable":
+            assert raw in response.data
+            assert escaped not in response.data
+        else:
+            assert escaped in response.data
+            assert raw not in response.data
