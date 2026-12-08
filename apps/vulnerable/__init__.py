@@ -6,6 +6,7 @@ from apps.common.catalogue import create_catalogue_blueprint
 from apps.common.factory import create_base_app
 from apps.common.orders import create_orders_blueprint
 from apps.common.reviews import reviews
+from apps.common.shipping import shipping
 from apps.vulnerable.catalogue import search_products
 
 
@@ -20,6 +21,7 @@ def create_app(config: dict | None = None):
 
     app.register_blueprint(auth)
     app.register_blueprint(account)
+    app.register_blueprint(shipping)
     app.register_blueprint(reviews)
     app.register_blueprint(create_orders_blueprint())
     app.register_blueprint(

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Track Shipment | SecureCommerce Lab</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/foundation.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <strong>SecureCommerce Lab</strong>
+
+            <nav>
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('orders.history') }}">
+                    My orders
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container catalogue">
+        <p class="eyebrow">ORDER FULFILMENT</p>
+
+        <h1>Track your shipment</h1>
+
+        <section class="review-form-card">
+            <form class="search-form"
+                  method="GET"
+                  action="{{ url_for('shipping.lookup') }}">
+
+                <input type="text"
+                       name="tracking_code"
+                       aria-label="Tracking code"
+                       placeholder="Example: SCL-1001"
+                       maxlength="32"
+                       pattern="SCL-[0-9]+"
+                       value="{{ tracking_code }}"
+                       required>
+
+                <button class="button-primary" type="submit">
+                    Track shipment
+                </button>
+            </form>
+
+            <p class="muted">
+                Enter the tracking code associated
+                with one of your orders.
+            </p>
+        </section>
+
+        {% if shipment %}
+            <article class="order-card"
+                     data-tracking-code="{{ shipment.tracking_code }}">
+
+                <div class="order-header">
+                    <h2>Shipment information</h2>
+
+                    <span class="order-status">
+                        {{ shipment.shipment_status }}
+                    </span>
+                </div>
+
+                <dl class="order-information">
+                    <dt>Tracking code</dt>
+                    <dd>{{ shipment.tracking_code }}</dd>
+
+                    <dt>Order</dt>
+                    <dd>
+                        <a href="{{ url_for(
+                            'orders.detail',
+                            order_id=shipment.order_id
+                        ) }}">
+                            #{{ shipment.order_id }}
+                        </a>
+                    </dd>
+
+                    <dt>Product</dt>
+                    <dd>{{ shipment.product_name }}</dd>
+
+                    <dt>Quantity</dt>
+                    <dd>{{ shipment.quantity }}</dd>
+
+                    <dt>Order status</dt>
+                    <dd>{{ shipment.order_status }}</dd>
+
+                    <dt>Shipment status</dt>
+                    <dd>{{ shipment.shipment_status }}</dd>
+                </dl>
+            </article>
+        {% endif %}
+
+        <p class="muted">
+            Simulated shipment tracking.
+            No external logistics service is connected.
+        </p>
+    </main>
+
+    <footer class="container">
+        SecureCommerce Lab | Academic Research Project
+    </footer>
+</body>
+</html>

@@ -58,7 +58,18 @@
 
             <dl class="order-information">
                 <dt>Tracking code</dt>
-                <dd>{{ order.tracking_code or "Unavailable" }}</dd>
+                <dd>
+                    {% if order.tracking_code %}
+                        <a href="{{ url_for(
+                            'shipping.lookup',
+                            tracking_code=order.tracking_code
+                        ) }}">
+                            {{ order.tracking_code }}
+                        </a>
+                    {% else %}
+                        Unavailable
+                    {% endif %}
+                </dd>
 
                 <dt>Shipment status</dt>
                 <dd>{{ order.shipment_status or "Unavailable" }}</dd>
