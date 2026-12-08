@@ -15,7 +15,28 @@
     <header class="site-header">
         <div class="container">
             <strong>SecureCommerce Lab</strong>
-            <span>Computer Accessories</span>
+
+<nav>
+    {% if session.get("user_id") %}
+        <form method="POST"
+              action="{{ url_for('auth.logout') }}">
+            {% if csrf_token is defined %}
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+            {% endif %}
+            <button class="button-primary" type="submit">
+                Sign out
+            </button>
+        </form>
+    {% else %}
+        <a class="button-primary"
+           href="{{ url_for('auth.login') }}">
+            Sign in
+        </a>
+    {% endif %}
+</nav>
+
         </div>
     </header>
 

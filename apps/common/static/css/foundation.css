@@ -64,3 +64,74 @@ footer {
     color: #64748b;
     font-size: 13px;
 }
+
+/* Customer authentication */
+
+.auth-card {
+    max-width: 440px;
+    margin: 50px auto;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.auth-card h1 {
+    margin: 8px 0;
+    font-size: 32px;
+}
+
+.auth-card label {
+    display: block;
+    margin: 18px 0 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.auth-card input:not([type="hidden"]) {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.button-primary {
+    display: inline-block;
+    background: #2563eb;
+    color: #ffffff;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.auth-card .button-primary {
+    width: 100%;
+    margin-top: 24px;
+}
+
+.button-primary:hover {
+    background: #1d4ed8;
+}
+
+.muted {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.error-message {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.lab-notice {
+    margin-top: 24px;
+    font-size: 12px;
+}
