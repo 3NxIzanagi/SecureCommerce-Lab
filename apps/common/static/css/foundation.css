@@ -306,3 +306,22 @@ footer {
     margin: 0;
     overflow-wrap: anywhere;
 }
+
+/* Customer account management */
+
+.account-card {
+    max-width: 700px;
+}
+
+.review-form-card input[type="email"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.review-form-card input[type="email"]:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}

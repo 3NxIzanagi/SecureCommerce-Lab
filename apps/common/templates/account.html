@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>My Account | SecureCommerce Lab</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/foundation.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <strong>SecureCommerce Lab</strong>
+
+            <nav>
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('orders.history') }}">
+                    My orders
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container catalogue">
+        <p class="eyebrow">CUSTOMER ACCOUNT</p>
+
+        <h1>Account settings</h1>
+
+        <section class="order-card account-card">
+            <h2>Personal information</h2>
+
+            <dl class="order-information">
+                <dt>Username</dt>
+                <dd>{{ customer.username }}</dd>
+
+                <dt>Current email</dt>
+                <dd>{{ customer.email }}</dd>
+            </dl>
+        </section>
+
+        <section class="review-form-card">
+            <h2>Update email address</h2>
+
+            <form method="POST"
+                  action="{{ url_for('account.settings') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ account_csrf_token }}">
+
+                <label for="email">Email address</label>
+
+                <input id="email"
+                       name="email"
+                       type="email"
+                       maxlength="254"
+                       autocomplete="email"
+                       value="{{ customer.email }}"
+                       required>
+
+                <button class="button-primary" type="submit">
+                    Save changes
+                </button>
+            </form>
+
+            <p class="muted">
+                Use synthetic contact information only.
+                No external email service is connected.
+            </p>
+        </section>
+    </main>
+
+    <footer class="container">
+        SecureCommerce Lab | Academic Research Project
+    </footer>
+</body>
+</html>
