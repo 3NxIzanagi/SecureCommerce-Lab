@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Products | SecureCommerce Lab</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/foundation.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <strong>SecureCommerce Lab</strong>
+            <a href="{{ url_for('home') }}">Home</a>
+        </div>
+    </header>
+
+    <main class="container catalogue">
+        <p class="eyebrow">COMPUTER ACCESSORIES</p>
+        <h1>Product catalogue</h1>
+
+        <form class="search-form"
+              action="{{ url_for('catalogue.search') }}"
+              method="GET">
+            <input type="search"
+                   name="q"
+                   aria-label="Search products"
+                   maxlength="120"
+                   placeholder="Search computer accessories..."
+                   value="{{ query }}">
+
+            <button class="button-primary" type="submit">
+                Search
+            </button>
+
+            <a href="{{ url_for('catalogue.products') }}">
+                Clear
+            </a>
+        </form>
+
+        {% if error %}
+            <div class="error-message" role="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <p class="muted">
+            {{ products | length }} product(s) found
+        </p>
+
+        <section class="product-grid">
+            {% for product in products %}
+                <article class="product-card">
+                    <p class="eyebrow">{{ product.category }}</p>
+
+                    <h2>{{ product.name }}</h2>
+
+                    <p>{{ product.description }}</p>
+
+                    <strong class="price">
+                        {{ "{:,}".format(product.price_vnd) }} VND
+                    </strong>
+
+                    <a class="button-primary"
+                       href="{{ url_for('catalogue.detail',
+                                        product_id=product.id) }}">
+                        View product
+                    </a>
+                </article>
+            {% else %}
+                {% if not error %}
+                    <p>No matching products found.</p>
+                {% endif %}
+            {% endfor %}
+        </section>
+    </main>
+
+    <footer class="container">
+        SecureCommerce Lab | Synthetic product catalogue
+    </footer>
+</body>
+</html>

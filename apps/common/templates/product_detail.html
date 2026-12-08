@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} | SecureCommerce Lab</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/foundation.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <strong>SecureCommerce Lab</strong>
+            <a href="{{ url_for('home') }}">Home</a>
+        </div>
+    </header>
+
+    <main class="container catalogue">
+        <p>
+            <a href="{{ url_for('catalogue.products') }}">
+                Back to products
+            </a>
+        </p>
+
+        <article class="product-detail">
+            <p class="eyebrow">{{ product.category }}</p>
+            <h1>{{ product.name }}</h1>
+            <p>{{ product.description }}</p>
+
+            <strong class="price">
+                {{ "{:,}".format(product.price_vnd) }} VND
+            </strong>
+        </article>
+    </main>
+
+    <footer class="container">
+        SecureCommerce Lab | Academic Research Project
+    </footer>
+</body>
+</html>

@@ -17,6 +17,9 @@
             <strong>SecureCommerce Lab</strong>
 
 <nav>
+                <a href="{{ url_for('catalogue.products') }}">
+                    Products
+                </a>
     {% if session.get("user_id") %}
         <form method="POST"
               action="{{ url_for('auth.logout') }}">
