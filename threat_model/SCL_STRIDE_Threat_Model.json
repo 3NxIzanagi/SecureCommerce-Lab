@@ -1,0 +1,3415 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "SecureCommerce Lab",
+    "owner": "John Hoang",
+    "description": "SecureCommerce Lab (SCL) is an academic security research testbed representing a hypothetical small-to-medium enterprise operating an online computer accessories retail business. The business scenario assumes limited security personnel and resources while requiring reliable customer authentication, product discovery, customer reviews, order processing, account management and shipment tracking.\n\nThe project investigates six web application vulnerability categories and their potential consequences for customer privacy, transaction integrity, operational continuity and customer trust.\n\nThe proposed solution combines layered security controls with an Automated Defense Evaluation Framework (ADEF) to assess attack prevention, legitimate functionality, performance overhead and individual defense layer contributions.\n\nSTRIDE threat modelling is used to identify business-relevant threats, protected assets, trust boundaries, mitigation strategies and residual risks. All experiments use synthetic data within an isolated local Ubuntu virtual machine.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "SCL Level-1 Data Flow Diagram",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": -390.0000000000032,
+              "y": 296.0000000000043
+            },
+            "size": {
+              "width": 1120,
+              "height": 570
+            },
+            "attrs": {
+              "label": {
+                "text": "B01 - Application Runtime Boundary"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "55e5c780-99f1-4a0e-9859-2f8a866c1f6d",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "B01 - Application Runtime Boundary",
+              "description": "Separates the application runtime from external browser interactions and the trusted evaluation environment. Each application version operates under its own dedicated unprivileged account with independent database and log directories.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "45206018-0c6d-44c5-b3db-47e740a8b60e",
+                "0b504235-4136-4efc-849f-b1e6e32ed024",
+                "5879fd4f-53bc-44d5-b2f7-dabd3cfe2e57",
+                "7079eeb4-ceb0-4ee0-b5ed-19be344b9909",
+                "455563b0-2326-438f-9174-ea8563f17710",
+                "7dd453f1-9236-4816-b93c-03bb13cbf90e",
+                "46144bd2-6de1-42bb-81dc-a2fba0bdb07d",
+                "732419e8-2f2e-439f-9f2f-c686c9439f97",
+                "659f1091-f6ba-4e1a-b083-4065b8adf1b4"
+              ],
+              "containedElements": [
+                "2dc8cb10-379e-4ad9-8403-59d7a77b8683",
+                "3e5365ab-af1b-40e2-83fc-0734d7c69aff",
+                "00077a5e-72fd-4702-b86f-75ebb579fbdd",
+                "1b9e7f19-8a04-4b32-9528-f918c7dc1ae6",
+                "36c6765d-fdfd-4771-a9c8-0b2057d87923",
+                "fb848066-a465-4ff3-bcd2-d0f4e180f0e1",
+                "c8cf5733-4e14-447d-8a58-63b1e55469ba",
+                "4653a427-33f3-4e18-8fc9-682f5fc93b04",
+                "cca02e2c-c35b-4173-98c9-54035de5a661",
+                "e8726951-8db7-4153-8c84-1e7627cab4c0"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": -660,
+              "y": 550
+            },
+            "size": {
+              "width": 200,
+              "height": 120
+            },
+            "attrs": {
+              "label": {
+                "text": "B02 - Trusted Evaluation Boundary"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "11f1c238-1989-4184-9e6c-2302b201afde",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "B02 - Trusted Evaluation Boundary",
+              "description": "Separates trusted security evaluation and experimental evidence from application-controlled runtime state. Application processes must not have write access to independently collected experimental results.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "eaecbdb0-a4aa-4ab4-8fa6-508df415fad1"
+              ],
+              "containedElements": [
+                "549cef7f-8241-4163-9aa2-a982a63f185f"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": -390.0000000000032,
+              "y": 885
+            },
+            "size": {
+              "width": 1120,
+              "height": 130
+            },
+            "attrs": {
+              "label": {
+                "text": "B03 - Auxiliary Web Origin Boundary"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "73462eed-95f4-42cd-a41d-9b5242d04357",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "B03 - Auxiliary Web Origin Boundary",
+              "description": "Represents a distinct local web origin used for authorised cross-origin security evaluation. It models a browser-origin trust distinction rather than operating system or network isolation.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "742c5caf-1a63-4bcc-b6cd-15f1d1150313",
+                "f5bd00be-9e3e-4d56-9863-cac4996246ee",
+                "732419e8-2f2e-439f-9f2f-c686c9439f97",
+                "659f1091-f6ba-4e1a-b083-4065b8adf1b4"
+              ],
+              "containedElements": [
+                "ab7a0751-a0ab-46c8-af5e-21e24188e12e",
+                "b0f2f31b-3b14-46a7-9918-c1149656319a"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": -610.0000000000006,
+              "y": 403
+            },
+            "size": {
+              "width": 130,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "E01\nCustomer Browser"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 0,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "bea8db2c-222a-45e2-b63e-107b69fb7a51"
+                },
+                {
+                  "group": "right",
+                  "id": "411e971f-d379-4590-b6e0-38dbc56c287e"
+                },
+                {
+                  "group": "bottom",
+                  "id": "6ca2caba-4541-40f0-a479-f9d59df0be68"
+                },
+                {
+                  "group": "left",
+                  "id": "376a709a-4953-46d5-b57c-7ffffebc5db0"
+                }
+              ]
+            },
+            "id": "ec41b23a-8a17-4f7c-b977-6e9fcbf96aa7",
+            "data": {
+              "type": "tm.Actor",
+              "name": "E01\nCustomer Browser",
+              "description": "Represents guest and authenticated synthetic customers interacting with the e-commerce application through a local web browser.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": -610.0000000000006,
+              "y": 580
+            },
+            "size": {
+              "width": 130,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "E02\nAuxiliary \nWeb Origin"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "bea8db2c-222a-45e2-b63e-107b69fb7a51"
+                },
+                {
+                  "group": "right",
+                  "id": "411e971f-d379-4590-b6e0-38dbc56c287e"
+                },
+                {
+                  "group": "bottom",
+                  "id": "6ca2caba-4541-40f0-a479-f9d59df0be68"
+                },
+                {
+                  "group": "left",
+                  "id": "376a709a-4953-46d5-b57c-7ffffebc5db0"
+                }
+              ]
+            },
+            "id": "549cef7f-8241-4163-9aa2-a982a63f185f",
+            "data": {
+              "type": "tm.Actor",
+              "name": "E02\nAuxiliary \nWeb Origin",
+              "description": "Represents a controlled local auxiliary web origin used exclusively for authorised cross-origin security evaluation. It interacts with the application indirectly through the customer browser.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": -610.0000000000006,
+              "y": 920
+            },
+            "size": {
+              "width": 130,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "E03\nTest Operator"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "bea8db2c-222a-45e2-b63e-107b69fb7a51"
+                },
+                {
+                  "group": "right",
+                  "id": "411e971f-d379-4590-b6e0-38dbc56c287e"
+                },
+                {
+                  "group": "bottom",
+                  "id": "6ca2caba-4541-40f0-a479-f9d59df0be68"
+                },
+                {
+                  "group": "left",
+                  "id": "376a709a-4953-46d5-b57c-7ffffebc5db0"
+                }
+              ]
+            },
+            "id": "93e44286-33b8-4a9d-8189-e66d5a84abfc",
+            "data": {
+              "type": "tm.Actor",
+              "name": "E03\nTest Operator",
+              "description": "Represents the authorised researcher responsible for configuring, initiating and reviewing controlled security experiments through ADEF.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": -360,
+              "y": 570
+            },
+            "size": {
+              "width": 90,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "P08\nFlask\nHTTP\nInterface"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 3,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "0bf9a9ce-1372-4349-a47c-c21db220e4b8"
+                },
+                {
+                  "group": "right",
+                  "id": "35b14a09-0cc7-42d3-96d0-1b6015484818"
+                },
+                {
+                  "group": "bottom",
+                  "id": "1541b0a2-f2ba-40b6-95d4-a3c6e6ba0cd6"
+                },
+                {
+                  "group": "left",
+                  "id": "704fe110-6050-41e4-a762-8c8ae54b9ede"
+                }
+              ]
+            },
+            "id": "2dc8cb10-379e-4ad9-8403-59d7a77b8683",
+            "data": {
+              "type": "tm.Process",
+              "name": "P08\nFlask\nHTTP\nInterface",
+              "description": "Receives local HTTP requests, dispatches requests to application handlers, coordinates request processing and returns HTTP responses. Both application versions expose equivalent route contracts.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "849d0f58-6c43-4d83-834a-e4e143bba34a",
+                  "title": "T09 - Customer Session Impersonation",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "Compromised session cookies, exposed signing keys or inadequate session lifecycle management may allow unauthorised users to impersonate authenticated customers. This could expose purchase histories, enable unauthorised account changes and reduce customer confidence in the retailer.",
+                  "mitigation": "Use strong independent session signing keys, distinct cookie names, appropriate session expiration and secure session lifecycle management. Configure HttpOnly and suitable SameSite cookie policies. Production deployment would additionally require HTTPS and Secure cookies. Signed Flask session cookies must not contain confidential information because signing does not provide encryption.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": "8/25 (L=2, I=4)"
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 2,
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": -130,
+              "y": 373
+            },
+            "size": {
+              "width": 100,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "P01\nAuthentication\n&\nSession"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 4,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "0bf9a9ce-1372-4349-a47c-c21db220e4b8"
+                },
+                {
+                  "group": "right",
+                  "id": "35b14a09-0cc7-42d3-96d0-1b6015484818"
+                },
+                {
+                  "group": "bottom",
+                  "id": "1541b0a2-f2ba-40b6-95d4-a3c6e6ba0cd6"
+                },
+                {
+                  "group": "left",
+                  "id": "704fe110-6050-41e4-a762-8c8ae54b9ede"
+                }
+              ]
+            },
+            "id": "3e5365ab-af1b-40e2-83fc-0734d7c69aff",
+            "data": {
+              "type": "tm.Process",
+              "name": "P01\nAuthentication\n&\nSession",
+              "description": "Validates synthetic customer credentials, verifies password hashes, manages authenticated sessions and applies authentication security policies. Associated with FR-01 and V06.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "c55b1625-fd7f-4b59-8b3d-b1c16a9fed79",
+                  "title": "T06 - Customer Account Impersonation through Password Guessing",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Insufficient restrictions on repeated authentication attempts may allow unauthorised users to guess customer passwords. Successful account impersonation could expose purchase histories, permit unauthorised account modifications and increase customer support and recovery costs for the retailer.",
+                  "mitigation": "Apply authentication rate limiting, secure password hashing, consistent authentication error messages and security event logging. Evaluate resistance to repeated authentication attempts while measuring legitimate login functionality and the risk of denying access to genuine customers.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": "16/25 (L=4, I=4)"
+                },
+                {
+                  "id": "ec1a0118-a566-4a93-b3ea-8252a71c3a18",
+                  "title": "T08 - Authentication Resource Exhaustion",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Denial of service",
+                  "description": "Excessive authentication requests may consume computational resources through repeated password hash verification. A resource-constrained online retailer could experience increased response latency or temporary service disruption, preventing legitimate customers from accessing their accounts and completing purchases.",
+                  "mitigation": "Apply authentication rate limiting before expensive credential verification where practical. Use appropriate request limits and evaluate legitimate authentication latency. Balance resource protection against the risk of incorrectly restricting genuine customers. Large-scale distributed denial-of-service protection remains outside the laboratory scope.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": "12/25 (L=3, I=4)"
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 3,
+                "tampering": 1,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 2,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": -130,
+              "y": 565
+            },
+            "size": {
+              "width": 100,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "P03\nReview\nManagement"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "0bf9a9ce-1372-4349-a47c-c21db220e4b8"
+                },
+                {
+                  "group": "right",
+                  "id": "35b14a09-0cc7-42d3-96d0-1b6015484818"
+                },
+                {
+                  "group": "bottom",
+                  "id": "1541b0a2-f2ba-40b6-95d4-a3c6e6ba0cd6"
+                },
+                {
+                  "group": "left",
+                  "id": "704fe110-6050-41e4-a762-8c8ae54b9ede"
+                }
+              ]
+            },
+            "id": "00077a5e-72fd-4702-b86f-75ebb579fbdd",
+            "data": {
+              "type": "tm.Process",
+              "name": "P03\nReview\nManagement",
+              "description": "Processes customer review submissions, stores review content and retrieves reviews for browser rendering. Associated with FR-03 and V02.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "609191a5-c779-45de-8031-89b240474b43",
+                  "title": "T02 - Malicious Content Injection in Product Reviews",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Untrusted review content may be stored and subsequently rendered without appropriate output encoding. Malicious content could execute in another customer's browser, manipulate the shopping interface and undermine the reliability of product reviews that customers depend on when making purchasing decisions.",
+                  "mitigation": "Apply context-appropriate output encoding and safe Jinja2 template rendering. Enforce review input constraints and a restrictive Content Security Policy as a supporting layer. Verify that untrusted content remains inert while legitimate reviews are displayed correctly.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": "16/25 (L=4, I=4)"
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 3,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": -18,
+              "y": 373
+            },
+            "size": {
+              "width": 210,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "P02\nProduct\nCatalogue\n& Search"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 6,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "0bf9a9ce-1372-4349-a47c-c21db220e4b8"
+                },
+                {
+                  "group": "right",
+                  "id": "35b14a09-0cc7-42d3-96d0-1b6015484818"
+                },
+                {
+                  "group": "bottom",
+                  "id": "1541b0a2-f2ba-40b6-95d4-a3c6e6ba0cd6"
+                },
+                {
+                  "group": "left",
+                  "id": "704fe110-6050-41e4-a762-8c8ae54b9ede"
+                }
+              ]
+            },
+            "id": "1b9e7f19-8a04-4b32-9528-f918c7dc1ae6",
+            "data": {
+              "type": "tm.Process",
+              "name": "P02\nProduct\nCatalogue\n& Search",
+              "description": "Retrieves product catalogue records, processes customer search input and returns matching product information. Associated with FR-02 and V01.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "0795d917-da38-4e1b-9db3-87202b50db51",
+                  "title": "T01 - Unauthorised Customer Data Disclosure through SQL Injection",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Information disclosure",
+                  "description": "Unsafe SQL query construction in the product search function may allow untrusted customer input to alter database query behaviour. As customer and catalogue records reside within the same application database, unauthorised disclosure could compromise customer privacy, damage retailer credibility and increase incident response costs for a resource-constrained SME.",
+                  "mitigation": "Use parameterised SQLite queries to separate SQL instructions from customer input. Apply appropriate input constraints and generic error handling. Verify that unauthorised data disclosure is prevented while legitimate product searches remain functional.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": "20/25 (L=4, I=5)"
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 3,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": -18,
+              "y": 565
+            },
+            "size": {
+              "width": 210,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "P04\nOrder\nManagement"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 7,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "0bf9a9ce-1372-4349-a47c-c21db220e4b8"
+                },
+                {
+                  "group": "right",
+                  "id": "35b14a09-0cc7-42d3-96d0-1b6015484818"
+                },
+                {
+                  "group": "bottom",
+                  "id": "1541b0a2-f2ba-40b6-95d4-a3c6e6ba0cd6"
+                },
+                {
+                  "group": "left",
+                  "id": "704fe110-6050-41e4-a762-8c8ae54b9ede"
+                }
+              ]
+            },
+            "id": "36c6765d-fdfd-4771-a9c8-0b2057d87923",
+            "data": {
+              "type": "tm.Process",
+              "name": "P04\nOrder\nManagement",
+              "description": "Processes order placement, calculates prices using trusted product records, retrieves order history and enforces resource ownership policies. Associated with FR-04, FR-05 and V05.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "9e4254f9-e135-4f12-8987-e5b4b3ea58e7",
+                  "title": "T05 - Unauthorised Access to Other Customers' Orders",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "The application may retrieve an order using its identifier without verifying ownership against the authenticated customer. Unauthorised access to another customer's purchase history or shipment information could violate customer privacy, expose commercial transaction details and reduce trust in the retailer.",
+                  "mitigation": "Enforce server-side resource ownership checks using the authenticated session identity. Restrict database retrieval to authorised customer records and apply consistent access denial responses. Verify cross-account access prevention and successful retrieval of legitimately owned orders.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": "16/25 (L=4, I=4)"
+                },
+                {
+                  "id": "f1b834a0-66ec-4f67-b746-078381bcbb52",
+                  "title": "T07 - Insufficient Accountability for Customer Order Transactions",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "Insufficient transaction logging may prevent the retailer from reconstructing customer order activities when disputes arise. Customers may deny placing particular orders, while the business may lack reliable evidence to investigate transaction disputes. This could increase customer support costs and weaken accountability.",
+                  "mitigation": "Record authenticated customer identifiers, order identifiers, timestamps and transaction outcomes in structured logs. Restrict unauthorised log access and correlate order records with relevant security events. Recognise that ordinary application logging supports accountability but does not guarantee cryptographic non-repudiation.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": "9/25 (L=3, I=3)"
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 0,
+                "repudiation": 3,
+                "informationDisclosure": 3,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": -130,
+              "y": 756
+            },
+            "size": {
+              "width": 100,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "P05\nAccount\nManagement"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 8,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "0bf9a9ce-1372-4349-a47c-c21db220e4b8"
+                },
+                {
+                  "group": "right",
+                  "id": "35b14a09-0cc7-42d3-96d0-1b6015484818"
+                },
+                {
+                  "group": "bottom",
+                  "id": "1541b0a2-f2ba-40b6-95d4-a3c6e6ba0cd6"
+                },
+                {
+                  "group": "left",
+                  "id": "704fe110-6050-41e4-a762-8c8ae54b9ede"
+                }
+              ]
+            },
+            "id": "fb848066-a465-4ff3-bcd2-d0f4e180f0e1",
+            "data": {
+              "type": "tm.Process",
+              "name": "P05\nAccount\nManagement",
+              "description": "Retrieves customer account information and processes authenticated email updates under the applicable request integrity policies. Associated with FR-06 and V04.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "a4be3c81-bf54-4fa4-beeb-cc6185a46a42",
+                  "title": "T04 - Unauthorised Customer Email Modification through CSRF",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "An authenticated customer may be induced to submit an unintended account update when the application does not verify request authenticity. Unauthorised modification of customer email addresses could compromise account integrity, disrupt customer communications and increase customer support workload.",
+                  "mitigation": "Enforce server-side CSRF token validation for state-changing requests. Restrict account modifications to appropriate HTTP methods and apply suitable session cookie policies. Verify that unintended account updates are rejected while legitimate authenticated updates succeed.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": "9/25 (L=3, I=3)"
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 3,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 37,
+              "y": 756
+            },
+            "size": {
+              "width": 100,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "P06\nShipping\nLookup"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 9,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "0bf9a9ce-1372-4349-a47c-c21db220e4b8"
+                },
+                {
+                  "group": "right",
+                  "id": "35b14a09-0cc7-42d3-96d0-1b6015484818"
+                },
+                {
+                  "group": "bottom",
+                  "id": "1541b0a2-f2ba-40b6-95d4-a3c6e6ba0cd6"
+                },
+                {
+                  "group": "left",
+                  "id": "704fe110-6050-41e4-a762-8c8ae54b9ede"
+                }
+              ]
+            },
+            "id": "c8cf5733-4e14-447d-8a58-63b1e55469ba",
+            "data": {
+              "type": "tm.Process",
+              "name": "P06\nShipping\nLookup",
+              "description": "Processes synthetic tracking identifiers, verifies shipment ownership and retrieves shipping status through local functionality. Associated with FR-07 and V03.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": -350,
+              "y": 900
+            },
+            "size": {
+              "width": 100,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "P09\nADEF\nEvaluation\nEngine"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 10,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "0bf9a9ce-1372-4349-a47c-c21db220e4b8"
+                },
+                {
+                  "group": "right",
+                  "id": "35b14a09-0cc7-42d3-96d0-1b6015484818"
+                },
+                {
+                  "group": "bottom",
+                  "id": "1541b0a2-f2ba-40b6-95d4-a3c6e6ba0cd6"
+                },
+                {
+                  "group": "left",
+                  "id": "704fe110-6050-41e4-a762-8c8ae54b9ede"
+                }
+              ]
+            },
+            "id": "ab7a0751-a0ab-46c8-af5e-21e24188e12e",
+            "data": {
+              "type": "tm.Process",
+              "name": "P09\nADEF\nEvaluation\nEngine",
+              "description": "Coordinates automated security testing, functional regression testing, performance benchmarking, defense layer ablation and report generation. Collects experimental observations independently of application-generated logs.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F02 - Auxiliary Web Content",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "11f1c238-1989-4184-9e6c-2302b201afde"
+              ]
+            },
+            "labels": [
+              "F02 - Auxiliary Web Content"
+            ],
+            "id": "eaecbdb0-a4aa-4ab4-8fa6-508df415fad1",
+            "source": {
+              "cell": "ec41b23a-8a17-4f7c-b977-6e9fcbf96aa7",
+              "port": "6ca2caba-4541-40f0-a479-f9d59df0be68"
+            },
+            "target": {
+              "cell": "549cef7f-8241-4163-9aa2-a982a63f185f",
+              "port": "bea8db2c-222a-45e2-b63e-107b69fb7a51"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F03\nExperiment\nManagement",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "73462eed-95f4-42cd-a41d-9b5242d04357"
+              ]
+            },
+            "labels": [
+              "F03\nExperiment\nManagement"
+            ],
+            "id": "742c5caf-1a63-4bcc-b6cd-15f1d1150313",
+            "source": {
+              "cell": "93e44286-33b8-4a9d-8189-e66d5a84abfc",
+              "port": "411e971f-d379-4590-b6e0-38dbc56c287e"
+            },
+            "target": {
+              "cell": "ab7a0751-a0ab-46c8-af5e-21e24188e12e",
+              "port": "704fe110-6050-41e4-a762-8c8ae54b9ede"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F06\nReview\nOperations",
+              "description": "Transfers authenticated identity, product identifiers, review content, ratings and review retrieval results.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "F06\nReview\nOperations"
+            ],
+            "id": "e20f54d9-f246-4638-a416-cba374e255e5",
+            "source": {
+              "cell": "2dc8cb10-379e-4ad9-8403-59d7a77b8683",
+              "port": "35b14a09-0cc7-42d3-96d0-1b6015484818"
+            },
+            "target": {
+              "cell": "00077a5e-72fd-4702-b86f-75ebb579fbdd",
+              "port": "704fe110-6050-41e4-a762-8c8ae54b9ede"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F09\nShipment\nRequests",
+              "description": "Transfers authenticated identity, tracking identifiers, shipment ownership decisions and shipping status results.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "F09\nShipment\nRequests"
+            ],
+            "id": "6c1095d7-e1e9-44d5-a9f2-f0ffddcc21c3",
+            "source": {
+              "cell": "2dc8cb10-379e-4ad9-8403-59d7a77b8683",
+              "port": "704fe110-6050-41e4-a762-8c8ae54b9ede"
+            },
+            "target": {
+              "cell": "c8cf5733-4e14-447d-8a58-63b1e55469ba",
+              "port": "1541b0a2-f2ba-40b6-95d4-a3c6e6ba0cd6"
+            },
+            "vertices": [
+              {
+                "x": -320,
+                "y": 760
+              },
+              {
+                "x": -270,
+                "y": 840
+              },
+              {
+                "x": -120,
+                "y": 880
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F10 Authentication Data",
+              "description": "Retrieves synthetic user identities and stored password hashes for credential verification. Database operation: Read.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "SQLite / Python sqlite3",
+              "threats": [],
+              "trustBoundaryIds": [
+                "55e5c780-99f1-4a0e-9859-2f8a866c1f6d"
+              ]
+            },
+            "labels": [
+              "F10 Authentication Data"
+            ],
+            "id": "45206018-0c6d-44c5-b3db-47e740a8b60e",
+            "source": {
+              "x": -80,
+              "y": 370
+            },
+            "target": {
+              "cell": "cca02e2c-c35b-4173-98c9-54035de5a661",
+              "port": "99fbfb5f-443f-4a6f-800b-36591fac0f73"
+            },
+            "vertices": [
+              {
+                "x": 10,
+                "y": 350
+              },
+              {
+                "x": 170,
+                "y": 350
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F11\nProduct\nData",
+              "description": "Transfers product catalogue queries, search criteria and matching database records. Database operation: Read.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "SQLite / Python sqlite3",
+              "threats": [],
+              "trustBoundaryIds": [
+                "55e5c780-99f1-4a0e-9859-2f8a866c1f6d"
+              ]
+            },
+            "labels": [
+              "F11\nProduct\nData"
+            ],
+            "id": "0b504235-4136-4efc-849f-b1e6e32ed024",
+            "source": {
+              "x": 140,
+              "y": 420
+            },
+            "target": {
+              "cell": "cca02e2c-c35b-4173-98c9-54035de5a661",
+              "port": "82eba5b7-d6d1-433e-a7b0-53d267e3827d"
+            },
+            "vertices": [
+              {
+                "x": 200,
+                "y": 420
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F12 Review Data",
+              "description": "Inserts customer reviews and retrieves stored review content, ratings and associated identifiers. Database operations: Read and Write.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "SQLite / Python sqlite3",
+              "threats": [],
+              "trustBoundaryIds": [
+                "55e5c780-99f1-4a0e-9859-2f8a866c1f6d"
+              ]
+            },
+            "labels": [
+              "F12 Review Data"
+            ],
+            "id": "5879fd4f-53bc-44d5-b2f7-dabd3cfe2e57",
+            "source": {
+              "x": -80,
+              "y": 560
+            },
+            "target": {
+              "cell": "cca02e2c-c35b-4173-98c9-54035de5a661",
+              "port": "f884aadd-4bbb-4e50-8f93-670e0f183735"
+            },
+            "vertices": [
+              {
+                "x": 160,
+                "y": 510
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F13 Order Data",
+              "description": "Retrieves product prices and ownership information, creates order and shipment records, and retrieves customer order details. Database operations: Read and Write.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "SQLite / Python sqlite3",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "F13 Order Data"
+            ],
+            "id": "d2974254-c643-4588-a4cb-bb25b9c32c37",
+            "source": {
+              "cell": "36c6765d-fdfd-4771-a9c8-0b2057d87923",
+              "port": "0bf9a9ce-1372-4349-a47c-c21db220e4b8"
+            },
+            "target": {
+              "cell": "cca02e2c-c35b-4173-98c9-54035de5a661",
+              "port": "f884aadd-4bbb-4e50-8f93-670e0f183735"
+            },
+            "vertices": [
+              {
+                "x": 240,
+                "y": 530
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F14 Customer Account Data",
+              "description": "Retrieves customer account information and persists authorised email updates. Database operations: Read and Write.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "SQLite / Python sqlite3",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "F14 Customer Account Data"
+            ],
+            "id": "cbaa93c9-0d76-4aa5-a3cc-2be920468ea1",
+            "source": {
+              "cell": "fb848066-a465-4ff3-bcd2-d0f4e180f0e1",
+              "port": "0bf9a9ce-1372-4349-a47c-c21db220e4b8"
+            },
+            "target": {
+              "cell": "cca02e2c-c35b-4173-98c9-54035de5a661",
+              "port": "96c26a38-8f9b-45e5-99ab-905ea550ff75"
+            },
+            "vertices": [
+              {
+                "x": 150,
+                "y": 670
+              },
+              {
+                "x": 350,
+                "y": 560
+              },
+              {
+                "x": 430,
+                "y": 500
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F16\nLocal\nShipping\nProcessing",
+              "description": "Transfers synthetic tracking information to local shipping processing functionality and returns the resulting shipping status. The implementation boundary differs between the vulnerable and secured application versions.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "55e5c780-99f1-4a0e-9859-2f8a866c1f6d"
+              ]
+            },
+            "labels": [
+              "F16\nLocal\nShipping\nProcessing"
+            ],
+            "id": "7079eeb4-ceb0-4ee0-b5ed-19be344b9909",
+            "source": {
+              "x": 140,
+              "y": 810
+            },
+            "target": {
+              "cell": "4653a427-33f3-4e18-8fc9-682f5fc93b04",
+              "port": "704fe110-6050-41e4-a762-8c8ae54b9ede"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F17 Security Event Logging",
+              "description": "Transfers structured application security events, authentication outcomes, access decisions and application errors to the runtime log store. Authentication secrets must not be recorded.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "55e5c780-99f1-4a0e-9859-2f8a866c1f6d"
+              ]
+            },
+            "labels": [
+              "F17 Security Event Logging"
+            ],
+            "id": "455563b0-2326-438f-9174-ea8563f17710",
+            "source": {
+              "x": -360,
+              "y": 620
+            },
+            "target": {
+              "cell": "e8726951-8db7-4153-8c84-1e7627cab4c0",
+              "port": "96c26a38-8f9b-45e5-99ab-905ea550ff75"
+            },
+            "vertices": [
+              {
+                "x": -340,
+                "y": 850
+              },
+              {
+                "x": 100,
+                "y": 920
+              },
+              {
+                "x": 460,
+                "y": 860
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F15 Shipment Data",
+              "description": "Retrieves shipment tracking records, shipping status and associated order ownership information. Database operation: Read.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "SQLite / Python sqlite3",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "F15 Shipment Data"
+            ],
+            "id": "f8f25c66-99ac-4dfc-8c29-c6d8ef169641",
+            "source": {
+              "cell": "c8cf5733-4e14-447d-8a58-63b1e55469ba",
+              "port": "0bf9a9ce-1372-4349-a47c-c21db220e4b8"
+            },
+            "target": {
+              "cell": "cca02e2c-c35b-4173-98c9-54035de5a661",
+              "port": "96c26a38-8f9b-45e5-99ab-905ea550ff75"
+            },
+            "vertices": [
+              {
+                "x": 550,
+                "y": 500
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F01\nCustomer\nHTTP\nTraffic",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "769ea609-3e14-4fe4-a9dd-a394974cdcb6",
+                  "title": "T12 - Exposure of Sensitive Data through Unencrypted HTTP",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "Unencrypted HTTP does not provide transport-level confidentiality. An actor with sufficient access to observe local traffic could obtain sensitive request data or authentication material. In a production e-commerce deployment, unencrypted customer traffic would introduce significant privacy and account security risks.",
+                  "mitigation": "Restrict laboratory HTTP traffic to the loopback interface, maintain offline experimental containment and use synthetic customer data. Production deployment must enforce HTTPS with appropriate TLS configuration and secure cookie policies. Transport encryption is not implemented in the current laboratory scope and remains a documented limitation.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": "4/25 (L=1, I=4)"
+                }
+              ],
+              "trustBoundaryIds": [
+                "55e5c780-99f1-4a0e-9859-2f8a866c1f6d"
+              ],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 2,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "F01\nCustomer\nHTTP\nTraffic"
+            ],
+            "id": "7dd453f1-9236-4816-b93c-03bb13cbf90e",
+            "source": {
+              "cell": "ec41b23a-8a17-4f7c-b977-6e9fcbf96aa7",
+              "port": "411e971f-d379-4590-b6e0-38dbc56c287e"
+            },
+            "target": {
+              "cell": "2dc8cb10-379e-4ad9-8403-59d7a77b8683",
+              "port": "704fe110-6050-41e4-a762-8c8ae54b9ede"
+            },
+            "vertices": [
+              {
+                "x": -430,
+                "y": 500
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F05\nCatalogue\nQueries",
+              "description": "Transfers product identifiers, search parameters, catalogue records and matching product results.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "F05\nCatalogue\nQueries"
+            ],
+            "id": "006cfaa8-f8be-47b3-bf62-6400f32d7330",
+            "source": {
+              "cell": "2dc8cb10-379e-4ad9-8403-59d7a77b8683",
+              "port": "0bf9a9ce-1372-4349-a47c-c21db220e4b8"
+            },
+            "target": {
+              "cell": "1b9e7f19-8a04-4b32-9528-f918c7dc1ae6",
+              "port": "1541b0a2-f2ba-40b6-95d4-a3c6e6ba0cd6"
+            },
+            "vertices": [
+              {
+                "x": -250,
+                "y": 520
+              },
+              {
+                "x": -30,
+                "y": 520
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F04\nAuthentication\nRequests",
+              "description": "Transfers submitted credentials, authentication decisions, session context and login or logout results.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "F04\nAuthentication\nRequests"
+            ],
+            "id": "e90a62bf-203c-4479-b8d9-f36b6bf2605c",
+            "source": {
+              "cell": "2dc8cb10-379e-4ad9-8403-59d7a77b8683",
+              "port": "0bf9a9ce-1372-4349-a47c-c21db220e4b8"
+            },
+            "target": {
+              "cell": "3e5365ab-af1b-40e2-83fc-0734d7c69aff",
+              "port": "704fe110-6050-41e4-a762-8c8ae54b9ede"
+            },
+            "vertices": [
+              {
+                "x": -280,
+                "y": 460
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F08\nAccount\nOperations",
+              "description": "Transfers authenticated customer identity, email update requests, request integrity decisions and account information.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "F08\nAccount\nOperations"
+            ],
+            "id": "ebc1ae1e-8733-4ef6-a0af-bded7e597d8e",
+            "source": {
+              "cell": "2dc8cb10-379e-4ad9-8403-59d7a77b8683",
+              "port": "1541b0a2-f2ba-40b6-95d4-a3c6e6ba0cd6"
+            },
+            "target": {
+              "cell": "fb848066-a465-4ff3-bcd2-d0f4e180f0e1",
+              "port": "704fe110-6050-41e4-a762-8c8ae54b9ede"
+            },
+            "vertices": [
+              {
+                "x": -250,
+                "y": 770
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F07\nOrder\nOperations",
+              "description": "Transfers customer identity, product identifiers, quantities, order identifiers, ownership decisions and order results.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "F07\nOrder\nOperations"
+            ],
+            "id": "6d676109-07f3-4a5a-bef9-f3048c9e21d4",
+            "source": {
+              "cell": "2dc8cb10-379e-4ad9-8403-59d7a77b8683",
+              "port": "1541b0a2-f2ba-40b6-95d4-a3c6e6ba0cd6"
+            },
+            "target": {
+              "cell": "36c6765d-fdfd-4771-a9c8-0b2057d87923",
+              "port": "1541b0a2-f2ba-40b6-95d4-a3c6e6ba0cd6"
+            },
+            "vertices": [
+              {
+                "x": -200,
+                "y": 700
+              },
+              {
+                "x": -20,
+                "y": 700
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F18\nAutomated\nHTTP\nEvaluation",
+              "description": "Transfers automated security and functional test requests, HTTP responses and response timing observations.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP",
+              "threats": [],
+              "trustBoundaryIds": [
+                "55e5c780-99f1-4a0e-9859-2f8a866c1f6d"
+              ]
+            },
+            "labels": [
+              "F18\nAutomated\nHTTP\nEvaluation"
+            ],
+            "id": "46144bd2-6de1-42bb-81dc-a2fba0bdb07d",
+            "source": {
+              "x": -300,
+              "y": 900
+            },
+            "target": {
+              "cell": "2dc8cb10-379e-4ad9-8403-59d7a77b8683",
+              "port": "704fe110-6050-41e4-a762-8c8ae54b9ede"
+            },
+            "vertices": [
+              {
+                "x": -450,
+                "y": 780
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F19\nBrowser\nAutomation",
+              "description": "Transfers browser automation instructions and observed browser behaviour for functional and security evaluation.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Playwright",
+              "threats": [],
+              "trustBoundaryIds": [
+                "73462eed-95f4-42cd-a41d-9b5242d04357"
+              ]
+            },
+            "labels": [
+              "F19\nBrowser\nAutomation"
+            ],
+            "id": "f5bd00be-9e3e-4d56-9863-cac4996246ee",
+            "source": {
+              "cell": "ec41b23a-8a17-4f7c-b977-6e9fcbf96aa7",
+              "port": "376a709a-4953-46d5-b57c-7ffffebc5db0"
+            },
+            "target": {
+              "cell": "ab7a0751-a0ab-46c8-af5e-21e24188e12e",
+              "port": "1541b0a2-f2ba-40b6-95d4-a3c6e6ba0cd6"
+            },
+            "vertices": [
+              {
+                "x": -720,
+                "y": 540
+              },
+              {
+                "x": -690,
+                "y": 970
+              },
+              {
+                "x": -400,
+                "y": 1050
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F20 Runtime Log Collection",
+              "description": "Transfers authorised runtime log exports to the evaluation environment for correlation with independent observations. Application-generated records remain untrusted evidence inputs.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Controlled File Export",
+              "threats": [],
+              "trustBoundaryIds": [
+                "55e5c780-99f1-4a0e-9859-2f8a866c1f6d",
+                "73462eed-95f4-42cd-a41d-9b5242d04357"
+              ]
+            },
+            "labels": [
+              "F20 Runtime Log Collection"
+            ],
+            "id": "732419e8-2f2e-439f-9f2f-c686c9439f97",
+            "source": {
+              "cell": "e8726951-8db7-4153-8c84-1e7627cab4c0",
+              "port": "96c26a38-8f9b-45e5-99ab-905ea550ff75"
+            },
+            "target": {
+              "cell": "ab7a0751-a0ab-46c8-af5e-21e24188e12e",
+              "port": "35b14a09-0cc7-42d3-96d0-1b6015484818"
+            },
+            "vertices": [
+              {
+                "x": 490,
+                "y": 750
+              },
+              {
+                "x": 560,
+                "y": 840
+              },
+              {
+                "x": 410,
+                "y": 1020
+              },
+              {
+                "x": 140,
+                "y": 1040
+              },
+              {
+                "x": -80,
+                "y": 1020
+              },
+              {
+                "x": -210,
+                "y": 990
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F22 Experimental Evidence",
+              "description": "Writes and retrieves structured experimental results, measurements, screenshots, ablation observations and generated analytical reports.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Local File I/O",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "F22 Experimental Evidence"
+            ],
+            "id": "7a31fa17-0dc4-4a22-a150-bf28ba76c529",
+            "source": {
+              "cell": "ab7a0751-a0ab-46c8-af5e-21e24188e12e",
+              "port": "35b14a09-0cc7-42d3-96d0-1b6015484818"
+            },
+            "target": {
+              "cell": "b0f2f31b-3b14-46a7-9918-c1149656319a",
+              "port": "82eba5b7-d6d1-433e-a7b0-53d267e3827d"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F21\nDatabase\nState\nVerification",
+              "description": "Transfers controlled database state observations to the evaluation environment for verification of security outcomes and experimental consistency.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Controlled State Export",
+              "threats": [],
+              "trustBoundaryIds": [
+                "55e5c780-99f1-4a0e-9859-2f8a866c1f6d",
+                "73462eed-95f4-42cd-a41d-9b5242d04357"
+              ]
+            },
+            "labels": [
+              "F21\nDatabase\nState\nVerification"
+            ],
+            "id": "659f1091-f6ba-4e1a-b083-4065b8adf1b4",
+            "source": {
+              "cell": "cca02e2c-c35b-4173-98c9-54035de5a661",
+              "port": "96c26a38-8f9b-45e5-99ab-905ea550ff75"
+            },
+            "target": {
+              "cell": "ab7a0751-a0ab-46c8-af5e-21e24188e12e",
+              "port": "1541b0a2-f2ba-40b6-95d4-a3c6e6ba0cd6"
+            },
+            "vertices": [
+              {
+                "x": 660,
+                "y": 470
+              },
+              {
+                "x": 660,
+                "y": 910
+              },
+              {
+                "x": 430,
+                "y": 1100
+              },
+              {
+                "x": 200,
+                "y": 1100
+              },
+              {
+                "x": -90,
+                "y": 1060
+              }
+            ]
+          },
+          {
+            "position": {
+              "x": 309,
+              "y": 756
+            },
+            "size": {
+              "width": 100,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "P07\nLocal\nShipping\nUtility"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 11,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "0bf9a9ce-1372-4349-a47c-c21db220e4b8"
+                },
+                {
+                  "group": "right",
+                  "id": "35b14a09-0cc7-42d3-96d0-1b6015484818"
+                },
+                {
+                  "group": "bottom",
+                  "id": "1541b0a2-f2ba-40b6-95d4-a3c6e6ba0cd6"
+                },
+                {
+                  "group": "left",
+                  "id": "704fe110-6050-41e4-a762-8c8ae54b9ede"
+                }
+              ]
+            },
+            "id": "4653a427-33f3-4e18-8fc9-682f5fc93b04",
+            "data": {
+              "type": "tm.Process",
+              "name": "P07\nLocal\nShipping\nUtility",
+              "description": "Represents the local shipping processing component and its operating system execution boundary where applicable. The secured implementation eliminates unnecessary shell execution. No external shipping services are used.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "27dfe418-f116-43e8-a19f-58601a514780",
+                  "title": "T03 - Unauthorised OS-Level Execution through Shipping Lookup",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "Unsafe handling of shipment tracking input at an operating system execution interface may permit actions beyond the intended shipping lookup functionality. Compromise of application runtime resources could disrupt order fulfilment, damage operational records and create recovery costs that are particularly significant for a small online retailer.",
+                  "mitigation": "Eliminate unnecessary shell execution in the secured implementation and use native Python functionality for shipment processing. Apply strict tracking identifier validation and maintain dedicated unprivileged runtime identities. Verify the absence of unintended execution and preservation of legitimate shipping functionality.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": "15/25 (L=3, I=5)"
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 3
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 309,
+              "y": 393
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "D01\nSQLite\nDatabase"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 15,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "99fbfb5f-443f-4a6f-800b-36591fac0f73"
+                },
+                {
+                  "group": "right",
+                  "id": "96c26a38-8f9b-45e5-99ab-905ea550ff75"
+                },
+                {
+                  "group": "bottom",
+                  "id": "f884aadd-4bbb-4e50-8f93-670e0f183735"
+                },
+                {
+                  "group": "left",
+                  "id": "82eba5b7-d6d1-433e-a7b0-53d267e3827d"
+                }
+              ]
+            },
+            "id": "cca02e2c-c35b-4173-98c9-54035de5a661",
+            "data": {
+              "type": "tm.Store",
+              "name": "D01\nSQLite\nDatabase",
+              "description": "Stores synthetic customer identities, scrypt password hashes, product catalogue records, product reviews, customer orders and shipment records. Each application version maintains an independent database instance with equivalent initial logical data and restricted runtime access.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 294,
+              "y": 676
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "D02\nRuntime\nSecurity\nLogs"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 16,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "99fbfb5f-443f-4a6f-800b-36591fac0f73"
+                },
+                {
+                  "group": "right",
+                  "id": "96c26a38-8f9b-45e5-99ab-905ea550ff75"
+                },
+                {
+                  "group": "bottom",
+                  "id": "f884aadd-4bbb-4e50-8f93-670e0f183735"
+                },
+                {
+                  "group": "left",
+                  "id": "82eba5b7-d6d1-433e-a7b0-53d267e3827d"
+                }
+              ]
+            },
+            "id": "e8726951-8db7-4153-8c84-1e7627cab4c0",
+            "data": {
+              "type": "tm.Store",
+              "name": "D02\nRuntime\nSecurity\nLogs",
+              "description": "Stores application-generated security events, authentication outcomes, access violations, input validation events and application errors. Each runtime maintains independent logs. These records are not independently trusted evidence and must not contain authentication secrets.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isALog": true,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": [
+                {
+                  "id": "0d664a7d-4984-43bd-85cc-0a274895d4c8",
+                  "title": "T10 - Manipulation of Application Security Logs",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "A compromised application runtime or improperly handled log input may result in security events being modified, deleted or misleadingly recorded. The retailer may consequently fail to identify unauthorised activities, delaying incident investigation and increasing recovery costs.",
+                  "mitigation": "Use structured logging, appropriate input handling and restricted filesystem permissions. Maintain separate log directories for both application versions. Correlate runtime logs with independent evaluation observations. A compromised runtime may still manipulate its own writable logs; therefore, runtime logs alone are insufficient as trusted evidence.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": "9/25 (L=3, I=3)"
+                }
+              ],
+              "threatFrequency": {
+                "tampering": 2,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 299,
+              "y": 920
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "D03\nExperimental\nEvidence"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 17,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "99fbfb5f-443f-4a6f-800b-36591fac0f73"
+                },
+                {
+                  "group": "right",
+                  "id": "96c26a38-8f9b-45e5-99ab-905ea550ff75"
+                },
+                {
+                  "group": "bottom",
+                  "id": "f884aadd-4bbb-4e50-8f93-670e0f183735"
+                },
+                {
+                  "group": "left",
+                  "id": "82eba5b7-d6d1-433e-a7b0-53d267e3827d"
+                }
+              ]
+            },
+            "id": "b0f2f31b-3b14-46a7-9918-c1149656319a",
+            "data": {
+              "type": "tm.Store",
+              "name": "D03\nExperimental\nEvidence",
+              "description": "Stores trusted evaluation artefacts collected by ADEF, including security test observations, functional regression results, performance measurements, ablation results, screenshots and generated reports. Write access is restricted to the trusted evaluation environment.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": [
+                {
+                  "id": "80438df3-f32e-4791-b6e1-02a9e2dc6cb0",
+                  "title": "T11 - Manipulation of Security Evaluation Evidence",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "If application-controlled processes can modify experimental results, security failures may be concealed or defensive effectiveness may be incorrectly reported. Unreliable evaluation evidence could lead resource-constrained businesses to prioritise ineffective security controls and make poorly informed security investment decisions.",
+                  "mitigation": "Separate trusted evaluation evidence from application-controlled runtime directories. Restrict application write access, retain structured raw results and record experimental configurations and source code versions. Use SHA-256 manifests to detect subsequent changes against trusted reference checksums and independently verify security outcomes.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": "8/25 (L=2, I=4)"
+                }
+              ],
+              "threatFrequency": {
+                "tampering": 2,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            }
+          }
+        ],
+        "description": "Security-relevant data flows, protected assets, application processes and trust boundaries of SecureCommerce Lab."
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 12
+  }
+}
