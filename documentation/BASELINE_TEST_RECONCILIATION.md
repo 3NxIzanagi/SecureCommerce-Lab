@@ -711,3 +711,242 @@ performance benchmarks.
 
 The deployed application revision remains 900e94c.
 The updated development source has not been deployed.
+
+## 12. Consolidated Regression and Security Control Reconciliation
+
+### 12.1 Reconciliation scope
+
+Date: 2026-12-09
+Reference revision: f1c1525
+
+This section consolidates the functional regression,
+security control traceability and experimental readiness
+reviews performed after the six vulnerability
+implementation milestones.
+
+Completion of these milestones does not establish
+complete security effectiveness.
+
+### 12.2 Final functional test inventory
+
+| Module | Functions | Collected cases |
+|---|---:|---:|
+| Account | 10 | 20 |
+| Application factory | 10 | 10 |
+| Authentication | 14 | 22 |
+| Catalogue | 10 | 20 |
+| Database | 10 | 10 |
+| Orders | 12 | 24 |
+| Reviews | 8 | 16 |
+| Shipping | 11 | 22 |
+| Total | 85 | 144 |
+
+The initial reconciliation baseline contained 136 cases.
+
+The final inventory contains 144 cases, representing
+a net increase of eight cases.
+
+The increase results from two V03 characterization
+cases and six V06 defensive regression cases.
+
+The latest full regression returned 144 passed
+in 21.96 seconds with exit code 0.
+
+A passing regression suite does not establish
+complete source code coverage or attack prevention.
+
+### 12.3 Historical regression evidence
+
+| Milestone | Passed | Duration | Exit code in evidence file |
+|---|---:|---:|---|
+| Post-formatting | 136/136 | 24.62 s | Not recorded |
+| V02 | 136/136 | 22.64 s | Not recorded |
+| V03 | 138/138 | 20.42 s | Not recorded |
+| V04 | 138/138 | 19.91 s | 0 |
+| V05 | 138/138 | 19.70 s | 0 |
+| V06 | 144/144 | 21.96 s | 0 |
+
+All six regression evidence files were inspected.
+
+SHA-256 checksums were calculated for all six files
+during the consolidated evidence audit.
+
+These checksums establish reference values at the
+time of inspection, not proof of historical authenticity.
+
+The V03 exit code is separately documented in
+Section 8 but is absent from its raw regression file.
+
+Historical regression durations are not controlled
+application performance benchmarks.
+
+### 12.4 Primary threat traceability
+
+| Threat | Vulnerability | Primary control | Existing test evidence |
+|---|---|---|---|
+| T01 | V01 | SC-01 | CAT-02 to CAT-06, CAT-10 |
+| T02 | V02 | SC-04 | REV-08 |
+| T03 | V03 | SC-07 | SHP-06, SHP-07, SHP-11 |
+| T04 | V04 | SC-10 | ACC-07 to ACC-09 |
+| T05 | V05 | SC-13 | ORD-06 to ORD-09 |
+| T06 | V06 | SC-16 | AUTH-09 to AUTH-14 |
+
+These mappings identify relevant regression evidence.
+They do not imply complete verification of every
+security property associated with each control.
+
+### 12.5 Security control status
+
+| Control | Classification | Remaining work |
+|---|---|---|
+| SC-01 | Implemented | Security effectiveness evaluation |
+| SC-02 | Verified | Extended legitimate-input coverage |
+| SC-03 | Partial | Database access assurance |
+| SC-04 | Verified | Browser-level verification |
+| SC-05 | Pending | CSP implementation |
+| SC-06 | Framework default | Explicit cookie policy and verification |
+| SC-07 | Verified with limitations | Simulation limitation retained |
+| SC-08 | Verified | Input boundary review |
+| SC-09 | Verified with limitations | Runtime containment assurance |
+| SC-10 | Verified | Browser-level verification |
+| SC-11 | Pending | SameSite policy |
+| SC-12 | Pending | Origin verification |
+| SC-13 | Verified | Consolidated authorization review |
+| SC-14 | Partial | Centralised default-deny policy |
+| SC-15 | Pending | Access violation logging |
+| SC-16 | Verified with limitations | Independent per-IP verification |
+| SC-17 | Pending | Account-based throttling |
+| SC-18 | Pending | Authentication event logging |
+
+Status distribution:
+
+- Verified: 5.
+- Verified with limitations: 3.
+- Implemented: 1.
+- Partial: 2.
+- Framework default, explicitly unverified: 1.
+- Pending: 6.
+
+All eighteen controls have been classified.
+
+Verification refers to the relevant component-level
+evidence rather than comprehensive security assurance.
+
+### 12.6 Supplementary threat reconciliation
+
+| Threat | Current disposition |
+|---|---|
+| T07 | Structured event logging pending |
+| T08 | SC-16 component verified; SC-17 pending |
+| T09 | Independent sessions present; cookie policy review pending |
+| T10 | Runtime isolation present; logging assurance pending |
+| T11 | Evidence checksums calculated; trusted manifest pending |
+| T12 | Local isolation verified at checkpoints; production TLS excluded |
+
+No threat is classified as fully mitigated.
+
+Residual risks must be reassessed after the
+remaining implementation and evaluation phases.
+
+### 12.7 Outstanding limitations register
+
+| ID | Limitation | Disposition |
+|---|---|---|
+| LIM-01 | V03 bounded simulation | Retained by owner decision; lecturer acceptance pending |
+| LIM-02 | V01 legitimate apostrophe limitation | Retain and disclose |
+| LIM-03 | Socket binding enforcement limitation | Compensating network control retained |
+| LIM-04 | Incomplete independent host-side evidence | Verify before runtime testing |
+| LIM-05 | Firewall reboot and continuous integrity assurance | Further review required |
+| LIM-06 | Deployed revision remains 900e94c | Runtime readiness review |
+| LIM-07 | Deployed business workflows not fully verified | Runtime verification pending |
+| LIM-08 | Missing historical exit codes in raw files | Historical limitation retained |
+| LIM-09 | V05 comparative characterization incomplete | Separate evaluation required |
+| LIM-10 | Independent per-IP behavior unverified | Phase 05 verification |
+| LIM-11 | Quantitative security measurements unavailable | Phases 06 and 07 |
+| LIM-12 | Weekly Feedback 2 status unconfirmed | Lecturer feedback pending |
+
+V03 does not establish an actual CWE-78 vulnerability.
+
+Simulated outcomes must remain separate from actual
+attack success and prevention measurements.
+
+The owner confirmed retention of the bounded
+simulation on 2026-12-09.
+
+### 12.8 Data security and session policy limitations
+
+SQLite remains the selected database architecture.
+
+Separate database files and runtime filesystem
+permissions restrict access between variants.
+
+SQLite read-write connection mode does not provide
+table-level database privilege separation.
+
+HttpOnly currently relies on framework defaults
+rather than an explicit application policy.
+
+SameSite and origin verification require further
+implementation and verification.
+
+Production HTTPS and Secure-cookie enforcement
+remain outside the local HTTP experimental scope.
+
+### 12.9 Evaluation framework readiness
+
+The functional regression package contains eight
+test modules with 85 functions and 144 cases.
+
+The following tracked packages currently contain
+initial package structure only:
+
+- evaluation/security_tests
+- evaluation/ablation_tests
+- evaluation/performance_tests
+- evaluation/report_generator
+
+Their substantive implementation remains scheduled
+for the ADEF framework development phase.
+
+No actual attack success or prevention rates,
+false-positive rates or controlled performance
+measurements have been established.
+
+### 12.10 Proposed Phase 05 work packages
+
+| Work package | Scope | Controls |
+|---|---|---|
+| WP-05.01 | HTTP and browser security | SC-05, SC-06 |
+| WP-05.02 | CSRF defense-in-depth | SC-11, SC-12 |
+| WP-05.03 | Centralised authorization | SC-14 |
+| WP-05.04 | Authentication protection | SC-16, SC-17 |
+| WP-05.05 | Structured security logging | SC-15, SC-18 |
+| WP-05.06 | Data and runtime assurance | SC-03, SC-09 |
+| WP-05.07 | Integrated defensive regression | SC-01 to SC-18 |
+
+The proposed work packages consolidate related
+controls without changing the approved research scope.
+
+Final sequencing remains subject to Phase 05
+planning and outstanding lecturer feedback.
+
+### 12.11 Readiness conclusion
+
+The development source and functional regression
+suite are ready for the runtime readiness review.
+
+This conclusion does not authorize unrestricted
+execution or establish complete containment.
+
+Environmental containment must remain active
+throughout all subsequent experiments.
+
+Existing implementation evidence, historical
+failures and methodological limitations must
+be retained.
+
+The current development revision is not the
+currently deployed runtime revision.
+
+Final Phase 04 closure remains conditional on
+runtime readiness verification and evidence review.
