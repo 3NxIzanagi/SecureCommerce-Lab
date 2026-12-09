@@ -260,8 +260,37 @@ def test_same_email_update(account_app):
     assert get_users(account_app) == before
 
 
+def assert_csrf_policy_result(app, response, before):
+    """Verify variant-specific behavior and independent customer state."""
+
+    variant = app.config["APP_VARIANT"]
+
+    assert variant in ("vulnerable", "secured")
+    assert [row[0] for row in before] == [1, 2]
+    assert before[0][3] == "one@example.test"
+
+    if variant == "secured":
+        assert response.status_code == 400
+        assert get_users(app) == before
+        return
+
+    assert response.status_code == 303
+    assert response.headers["Location"] == "/account"
+
+    expected = [
+        (
+            *before[0][:3],
+            "changed@example.test",
+            *before[0][4:],
+        ),
+        before[1],
+    ]
+
+    assert get_users(app) == expected
+
+
 def test_missing_csrf_token(account_app):
-    """ACC-07: Reject requests without a CSRF token."""
+    """ACC-07: Characterize missing-token policy behavior."""
 
     client = authenticated_client(account_app)
 
@@ -272,12 +301,11 @@ def test_missing_csrf_token(account_app):
         data={"email": "changed@example.test"},
     )
 
-    assert response.status_code == 400
-    assert get_users(account_app) == before
+    assert_csrf_policy_result(account_app, response, before)
 
 
 def test_invalid_csrf_token(account_app):
-    """ACC-08: Invalid CSRF tokens cannot modify accounts."""
+    """ACC-08: Characterize invalid-token policy behavior."""
 
     client = authenticated_client(account_app)
 
@@ -293,18 +321,19 @@ def test_invalid_csrf_token(account_app):
         },
     )
 
-    assert response.status_code == 400
-    assert get_users(account_app) == before
+    assert_csrf_policy_result(account_app, response, before)
 
 
 def test_cross_session_token(account_app):
-    """ACC-09: A token must belong to the current session."""
+    """ACC-09: Characterize cross-session token behavior."""
 
     first_client = authenticated_client(account_app)
     second_client = authenticated_client(account_app)
 
-    get_token(first_client)
+    first_token = get_token(first_client)
     second_token = get_token(second_client)
+
+    assert first_token != second_token
 
     before = get_users(account_app)
 
@@ -316,8 +345,7 @@ def test_cross_session_token(account_app):
         },
     )
 
-    assert response.status_code == 400
-    assert get_users(account_app) == before
+    assert_csrf_policy_result(account_app, response, before)
 
 
 def test_read_operations_preserve_state(account_app):

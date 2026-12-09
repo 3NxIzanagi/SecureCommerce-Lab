@@ -18,8 +18,6 @@ from wtforms.validators import ValidationError
 from apps.common.auth import current_customer, login_required
 from apps.common.factory import get_db
 
-account = Blueprint("account", __name__)
-
 MAX_EMAIL_LENGTH = 254
 
 LOCAL_PART_PATTERN = re.compile(r"[A-Za-z0-9._+-]+")
@@ -55,9 +53,32 @@ def valid_email(email):
     return all(DOMAIN_LABEL_PATTERN.fullmatch(label) for label in labels)
 
 
-@account.route("/account", methods=["GET", "POST"])
-@login_required
-def settings():
+def enforce_account_csrf():
+    """Enforce SC-10 for authenticated account updates."""
+
+    try:
+        validate_csrf(
+            request.form.get("csrf_token"),
+            time_limit=3600,
+        )
+    except ValidationError:
+        abort(400, description="Invalid CSRF token.")
+
+
+def create_account_blueprint(*, csrf_policy=enforce_account_csrf):
+    """Create the protected account blueprint."""
+
+    account = Blueprint("account", __name__)
+
+    @account.route("/account", methods=["GET", "POST"])
+    @login_required
+    def settings():
+        return _account_settings(csrf_policy)
+
+    return account
+
+
+def _account_settings(csrf_policy):
     """Display and update the authenticated customer account."""
 
     customer = current_customer()
@@ -75,13 +96,7 @@ def settings():
 
         return response
 
-    try:
-        validate_csrf(
-            request.form.get("csrf_token"),
-            time_limit=3600,
-        )
-    except ValidationError:
-        abort(400, description="Invalid CSRF token.")
+    csrf_policy()
 
     email = request.form.get("email", "").strip()
 

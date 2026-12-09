@@ -181,3 +181,159 @@ included in the submitted terminal output.
 Evidence:
 
     evidence/functional/V03-regression.txt
+
+## 9. V04 CSRF Baseline Differentiation
+
+### 9.1 Scope and traceability
+
+- Vulnerability: V04 - Cross-Site Request Forgery
+- Weakness: CWE-352
+- Threat: T04 - Tampering
+- Target process: P05 - Account
+- Target route: R11 - GET/POST /account
+- Primary control: SC-10 - CSRF Token Validation
+- Supporting controls: SC-11 and SC-12
+- Implementation date: 2026-12-09
+
+### 9.2 Implementation approach
+
+The shared account blueprint was refactored into a
+blueprint factory with explicit CSRF policy binding.
+
+The secured application retains the default CSRF
+enforcement function, including signed token validation
+and a token lifetime of 3600 seconds.
+
+The vulnerable application uses a deliberately
+differentiated policy exclusively for the isolated
+synthetic laboratory baseline.
+
+Policy binding occurs during application creation.
+No public endpoint or HTTP-controlled policy selector
+was introduced.
+
+### 9.3 Preserved application invariants
+
+The following components remain unchanged in scope
+and intended business behavior:
+
+- Account route and endpoint contract.
+- Authentication requirements.
+- Session-derived customer identity.
+- CSRF token generation and account form structure.
+- Email format and duplicate-address validation.
+- Parameterized SQL and transaction handling.
+- Independent application databases.
+- Database schema and synthetic data model.
+- Runtime containment configuration.
+
+### 9.4 Test contract reconciliation
+
+ACC-07, ACC-08 and ACC-09 were reconciled to reflect
+the intended variant-specific CSRF policies.
+
+A shared independent database-state oracle verifies
+the expected HTTP response and complete customer
+records in the users table.
+
+| Test ID | Scenario | Vulnerable | Secured |
+|---|---|---|---|
+| ACC-07 | Missing token | 303; target email changed | 400; users unchanged |
+| ACC-08 | Invalid token | 303; target email changed | 400; users unchanged |
+| ACC-09 | Cross-session token | 303; target email changed | 400; users unchanged |
+
+For the vulnerable baseline, the oracle verifies
+that only the intended synthetic customer email
+changes and that unrelated customer fields and
+records remain unchanged.
+
+For the secured variant, all customer records must
+remain unchanged.
+
+ACC-09 additionally verifies that independently
+created sessions receive different CSRF tokens.
+
+All ten original account test functions were retained.
+AST comparison confirmed that the seven unaffected
+account tests, original fixtures and existing helpers
+were structurally preserved.
+
+### 9.5 Static verification
+
+| Verification | Result |
+|---|---|
+| Repository-wide Ruff lint | PASS |
+| Ruff formatting | 44 files compliant |
+| Modified Python file AST validation | 4/4 PASS |
+| Original account test functions | 10/10 preserved |
+| Unaffected account tests | 7/7 preserved |
+| Git diff whitespace validation | PASS |
+
+### 9.6 Regression verification
+
+Testing date: 2026-12-09.
+
+Testing was conducted using the isolated laboratory
+Mode 03, as confirmed by the operator.
+
+| Test group | Passed | Duration | Exit code |
+|---|---:|---:|---:|
+| Targeted CSRF tests | 6/6 | 1.25 s | 0 |
+| Account regression | 20/20 | 3.34 s | 0 |
+| Full regression | 138/138 | 19.91 s | 0 |
+
+Full test collection: 138 cases.
+Account test collection: 20 cases.
+
+The initial full regression also passed 138 cases
+in 20.47 seconds. It was repeated to capture the
+pytest exit code correctly after a shell syntax error.
+
+Final regression evidence:
+
+- evidence/functional/V04-regression.txt
+- Recorded pytest exit code: 0
+
+Evidence is retained locally and excluded from Git.
+
+### 9.7 Containment verification
+
+Guest-side checks before and after testing confirmed:
+
+- Only the loopback interface was active.
+- IPv4 and IPv6 routing tables were empty.
+- Both application services were inactive.
+- The runtime guard was active.
+- No application listeners remained on ports 5000
+  or 5001.
+
+Host-side operating mode was operator-confirmed.
+Guest-side checks do not independently establish
+every VirtualBox containment setting.
+
+### 9.8 Experimental limitations
+
+These results establish component-level policy
+differentiation and regression behavior using the
+Flask test client and temporary synthetic databases.
+
+They do not independently demonstrate browser-based
+CSRF, deployed runtime behavior, or the combined
+effectiveness of SC-10, SC-11 and SC-12.
+
+The independent database-state oracle covers the
+users table rather than every database table.
+
+SC-11 and SC-12 remain pending for Phase 05.
+
+Browser-based evaluation, actual attack outcome
+classification and quantitative ASR/APR measurements
+remain pending for subsequent evaluation phases.
+
+A passing vulnerable characterization test indicates
+that the intended baseline behavior was observed.
+It does not indicate that an attack was prevented.
+
+The deployed application revision remains 900e94c.
+The updated development source has not been deployed.
+
