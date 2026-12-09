@@ -336,3 +336,181 @@ It does not indicate that an attack was prevented.
 
 The deployed application revision remains 900e94c.
 The updated development source has not been deployed.
+
+## 10. V05 Object-level Authorization Results
+
+### 10.1 Scope and traceability
+
+- Vulnerability: V05 - Insecure Direct Object Reference
+- Weakness: CWE-639
+- Threat: T05 - Information Disclosure
+- Target process: P04 - Order
+- Target route: R10 - Order Detail
+- Primary control: SC-13 - Object-level Authorization
+- Supporting controls: SC-14 and SC-15
+- Implementation date: 2026-12-09
+
+### 10.2 Implementation architecture
+
+The existing order blueprint factory was adapted
+to support explicit order detail policy binding.
+
+The secured application retains the original
+ownership enforcement mechanism as its default
+authorization policy.
+
+Authentication, session-derived customer identity,
+parameterized SQL, identifier validation and shared
+order management behavior were preserved.
+
+Order history authorization and shipment ownership
+verification remain unchanged.
+
+The application factory configuration is established
+during application creation.
+
+### 10.3 Preserved application invariants
+
+AST comparison confirmed structural preservation
+of the following functions:
+
+- parse_product_id()
+- list_customer_orders()
+- get_owned_order()
+- place_order()
+- history()
+
+The shared order function inventory was preserved.
+
+Authentication, account management, shipment
+ownership, database schema and runtime containment
+configuration were not modified.
+
+### 10.4 Order security test reconciliation
+
+ORD-08 was strengthened to verify object-level
+authorization in the secured application using
+two independent synthetic customer cases.
+
+The security assertions verify:
+
+- Legitimate access to customer-owned orders.
+- Rejection of access to unowned orders.
+- Absence of protected order information in
+  rejected responses.
+- Absence of protected tracking information in
+  rejected responses.
+- Preservation of order and shipment records.
+
+The existing independent database-state helper
+was retained.
+
+All twelve original order test functions remain
+present. AST comparison confirmed that all eleven
+unaffected order tests, existing fixtures and
+original helpers were structurally preserved.
+
+The revised ORD-08 cases are both associated with
+the secured application.
+
+### 10.5 Static verification
+
+| Verification | Result |
+|---|---|
+| Repository-wide Ruff lint | PASS |
+| Ruff formatting | 44 files compliant |
+| Modified Python file AST validation | 3/3 PASS |
+| Original order test functions | 12/12 preserved |
+| Unaffected order tests | 11/11 preserved |
+| Git diff whitespace validation | PASS |
+
+### 10.6 Regression verification
+
+Testing date: 2026-12-09.
+
+| Test group | Passed | Duration | Exit code |
+|---|---:|---:|---:|
+| Targeted secured ORD-08 | 2/2 | 0.36 s | 0 |
+| Order regression | 24/24 | 2.55 s | 0 |
+| Full regression | 138/138 | 19.70 s | 0 |
+
+Full test collection: 138 cases.
+Order test collection: 24 cases.
+
+The targeted execution selected both secured
+ORD-08 cases and deselected 22 other order cases.
+
+Regression evidence:
+
+- evidence/functional/V05-regression.txt
+- Recorded pytest exit code: 0
+- Evidence size: 195 bytes
+
+Evidence is retained locally and excluded from Git.
+
+### 10.7 Containment verification
+
+Guest-side checks before and after testing confirmed:
+
+- Only the loopback interface was active.
+- IPv4 and IPv6 routing tables were empty.
+- Both application services were inactive.
+- No application listeners were present on ports
+  5000 or 5001.
+
+The initial runtime guard status command contained
+a service name typographical error.
+
+Subsequent evidence recovery confirmed:
+
+- Runtime guard activation: 2026-12-09 13:02:59 ICT.
+- Successful service execution with exit status 0.
+- No service deactivation recorded in the current
+  boot journal.
+- Active service state during post-execution checks.
+- Expected nftables table and rules present during
+  recovery verification.
+
+The regression evidence file was created at
+13:51:36 ICT and finalized at 13:52:41 ICT.
+
+The service history supports the conclusion that
+the runtime guard service was active during testing.
+
+Continuous firewall rule integrity was not
+independently monitored.
+
+Complete host-side VirtualBox containment evidence
+was not included in the submitted terminal output.
+
+### 10.8 Experimental limitations
+
+The results establish component-level verification
+of secured object-level authorization using the
+Flask test client and temporary synthetic databases.
+
+The revised ORD-08 test inventory contains two
+secured authorization cases rather than one case
+for each application variant.
+
+Consequently, preservation of the total regression
+test count does not establish preservation of
+comparative security coverage.
+
+Vulnerable baseline characterization has not
+been independently verified by ORD-08.
+
+Actual attack outcome classification and
+quantitative ASR/APR measurements remain pending.
+
+The independent database-state oracle covers
+orders and shipments rather than every database
+table.
+
+SC-14 and SC-15 remain pending for Phase 05.
+
+Regression execution durations are not controlled
+performance benchmarks.
+
+The deployed application revision remains 900e94c.
+The updated development source has not been deployed.

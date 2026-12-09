@@ -62,7 +62,7 @@ def get_owned_order(db, order_id, customer_id):
     ).fetchone()
 
 
-def create_orders_blueprint():
+def create_orders_blueprint(*, order_detail_lookup=get_owned_order):
     """Create authenticated order management routes."""
 
     orders = Blueprint("orders", __name__)
@@ -175,7 +175,7 @@ def create_orders_blueprint():
 
         customer = current_customer()
 
-        order = get_owned_order(
+        order = order_detail_lookup(
             get_db(),
             order_id,
             customer["id"],

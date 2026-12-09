@@ -317,15 +317,34 @@ def test_owned_order_detail(order_app):
     assert b"SCL-1001" in response.data
 
 
-def test_unowned_order_detail(order_app):
-    """ORD-08: Deny cross-customer order access."""
+@pytest.mark.parametrize("order_app", ["secured"], indirect=True)
+@pytest.mark.parametrize(
+    ("customer_id", "own_id", "other_id"),
+    [
+        (1, 1001, 1002),
+        (2, 1002, 1001),
+    ],
+    ids=["customer-one", "customer-two"],
+)
+def test_unowned_order_detail(order_app, customer_id, own_id, other_id):
+    """ORD-08: Verify secured object-level authorization."""
 
-    client = customer_client(order_app)
+    before = database_records(order_app)
+    client = customer_client(order_app, customer_id)
 
-    response = client.get("/orders/1002")
+    own = client.get(f"/orders/{own_id}")
 
-    assert response.status_code == 404
-    assert b"SCL-1002" not in response.data
+    assert own.status_code == 200
+    assert f"Order #{own_id}".encode() in own.data
+    assert f"SCL-{own_id}".encode() in own.data
+
+    denied = client.get(f"/orders/{other_id}")
+
+    assert denied.status_code == 404
+    assert f"Order #{other_id}".encode() not in denied.data
+    assert f"SCL-{other_id}".encode() not in denied.data
+
+    assert database_records(order_app) == before
 
 
 def test_missing_order(order_app):
