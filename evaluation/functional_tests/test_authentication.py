@@ -2,9 +2,12 @@
 
 import secrets
 import sqlite3
+import time
 from contextlib import closing
+from types import SimpleNamespace
 
 import pytest
+from limits.storage import memory as memory_storage
 from werkzeug.security import generate_password_hash
 
 from apps.common.database import SCHEMA_PATH
@@ -182,6 +185,119 @@ def test_stale_session(auth_app):
 
     assert response.status_code == 303
     assert response.headers["Location"] == "/login"
+
+    with client.session_transaction() as state:
+        assert "user_id" not in state
+
+
+LOGIN_POST_LIMIT = 10
+
+
+def consume_login_quota(client):
+    """Exercise the admission policy with empty synthetic forms."""
+    for _ in range(LOGIN_POST_LIMIT):
+        response = client.post("/login", data={})
+        assert response.status_code == 400
+
+
+@pytest.mark.parametrize("auth_app", ["secured"], indirect=True)
+def test_login_rate_limit_enforcement(auth_app):
+    """AUTH-09: Enforce the secured login admission policy."""
+
+    client = auth_app.test_client()
+    consume_login_quota(client)
+
+    response = client.post("/login", data={})
+
+    assert response.status_code == 429
+    assert response.headers["X-RateLimit-Limit"] == "10"
+    assert response.headers["X-RateLimit-Remaining"] == "0"
+    assert "Retry-After" in response.headers
+
+
+@pytest.mark.parametrize("auth_app", ["secured"], indirect=True)
+def test_legitimate_login_within_policy(auth_app):
+    """AUTH-10: Preserve legitimate authentication."""
+
+    client = auth_app.test_client()
+
+    assert client.post("/login", data={}).status_code == 400
+    assert sign_in(client).status_code == 303
+
+    with client.session_transaction() as state:
+        assert state["user_id"] == 1
+
+
+@pytest.mark.parametrize("auth_app", ["secured"], indirect=True)
+def test_limiter_instance_isolation(auth_app):
+    """AUTH-11: Keep limiter state independent per application."""
+
+    first = auth_app.test_client()
+    consume_login_quota(first)
+
+    assert first.post("/login", data={}).status_code == 429
+
+    independent_app = create_secured(
+        {
+            "TESTING": True,
+            "SECRET_KEY": secrets.token_hex(32),
+            "DATABASE_PATH": auth_app.config["DATABASE_PATH"],
+        }
+    )
+
+    second = independent_app.test_client()
+
+    assert sign_in(second).status_code == 303
+
+
+@pytest.mark.parametrize("auth_app", ["secured"], indirect=True)
+def test_login_rate_limit_recovery(auth_app, monkeypatch):
+    """AUTH-12: Restore admission after the fixed window expires."""
+
+    now = time.time()
+
+    monkeypatch.setattr(
+        memory_storage,
+        "time",
+        SimpleNamespace(time=lambda: now),
+    )
+
+    client = auth_app.test_client()
+    consume_login_quota(client)
+
+    assert client.post("/login", data={}).status_code == 429
+
+    now += 61
+
+    assert sign_in(client).status_code == 303
+
+
+@pytest.mark.parametrize("auth_app", ["secured"], indirect=True)
+def test_login_get_availability(auth_app):
+    """AUTH-13: Preserve login page and health availability."""
+
+    client = auth_app.test_client()
+    consume_login_quota(client)
+
+    assert client.post("/login", data={}).status_code == 429
+
+    response = client.get("/login")
+
+    assert response.status_code == 200
+    assert b"Sign in" in response.data
+    assert client.get("/health").status_code == 200
+
+
+@pytest.mark.parametrize("auth_app", ["secured"], indirect=True)
+def test_limited_login_preserves_unauthenticated_state(auth_app):
+    """AUTH-14: Restricted submissions must not create sessions."""
+
+    client = auth_app.test_client()
+    consume_login_quota(client)
+
+    response = sign_in(client)
+
+    assert response.status_code == 429
 
     with client.session_transaction() as state:
         assert "user_id" not in state

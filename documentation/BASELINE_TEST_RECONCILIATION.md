@@ -514,3 +514,200 @@ performance benchmarks.
 
 The deployed application revision remains 900e94c.
 The updated development source has not been deployed.
+
+## 11. V06 Authentication Rate-limiting Results
+
+### 11.1 Scope and traceability
+
+- Vulnerability: V06 - Brute-force Authentication
+- Weakness: CWE-307
+- STRIDE category: Spoofing
+- Threat: T06
+- Related threat: T08 - Resource Exhaustion
+- Target process: P01 - Authentication
+- Target route: R02 - Login
+- Primary control: SC-16 - IP-based Rate Limiting
+- Supporting controls: SC-17 and SC-18
+- Implementation date: 2026-12-09
+
+### 11.2 Implementation architecture
+
+Flask-Limiter was integrated into the secured
+application factory without modifying the shared
+authentication implementation.
+
+The implementation follows the previously
+documented laboratory configuration.
+
+| Parameter | Configuration |
+|---|---|
+| Login POST limit | 10 requests per minute per IP |
+| Rate-limiting strategy | Fixed window |
+| Storage | Local memory |
+| Client identity | Flask remote address |
+| Global default limits | None |
+| Rate-limit response | HTTP 429 |
+| Response headers | Enabled |
+| Permanent account lockout | Disabled |
+| Flask-Limiter version | 4.1.1 |
+| limits version | 5.8.0 |
+
+The selected threshold is a laboratory design
+decision rather than a mandatory OWASP value.
+
+Limiter instances are initialized independently
+during secured application creation.
+
+No additional dependencies or database schema
+changes were required.
+
+### 11.3 Preserved application invariants
+
+The following shared mechanisms were preserved:
+
+- Password hashing and verification.
+- Parameterized authentication queries.
+- Dummy password hash handling.
+- Username and password length validation.
+- Generic authentication failure responses.
+- Session creation and clearing.
+- Stale session handling.
+- Logout behavior.
+- Independent application signing keys.
+
+The vulnerable application factory and shared
+authentication source were not modified.
+
+### 11.4 Defensive test expansion
+
+Six secured authentication tests were added.
+
+| Test ID | Verification objective |
+|---|---|
+| AUTH-09 | Rate-limit enforcement and response headers |
+| AUTH-10 | Legitimate authentication within policy |
+| AUTH-11 | Application-instance state isolation |
+| AUTH-12 | Controlled fixed-window expiry recovery |
+| AUTH-13 | Login GET and health availability |
+| AUTH-14 | Unauthenticated session-state preservation |
+
+The original eight authentication test functions,
+existing fixtures and helpers were preserved.
+
+The authentication test inventory increased from
+eight to fourteen functions and from sixteen to
+twenty-two collected cases.
+
+The full regression inventory increased from
+138 to 144 collected cases.
+
+The new tests use bounded synthetic forms and
+known synthetic credentials to verify defensive
+policy behavior.
+
+AUTH-12 uses a test-scoped controlled clock
+without modifying the operating system clock.
+
+AUTH-11 uses independent application instances
+and signing keys with a shared synthetic database
+to isolate limiter-state behavior.
+
+### 11.5 Static verification
+
+| Verification | Result |
+|---|---|
+| Repository-wide Ruff lint | PASS |
+| Ruff formatting | 44 files compliant |
+| Python AST validation | PASS |
+| Original authentication functions | 8/8 preserved |
+| New defensive test functions | 6 |
+| Total authentication functions | 14 |
+| Git diff whitespace validation | PASS |
+
+Before documentation, two source and test files
+were modified with 134 insertions and no deletions.
+
+### 11.6 Regression verification
+
+Testing date: 2026-12-09.
+
+| Test group | Passed | Duration | Exit code |
+|---|---:|---:|---:|
+| Targeted V06 defensive regression | 6/6 | 1.14 s | 0 |
+| Authentication regression | 22/22 | 3.36 s | 0 |
+| Full regression | 144/144 | 21.96 s | 0 |
+
+Full test collection: 144 cases.
+Authentication test collection: 22 cases.
+
+All six new defensive tests passed. The targeted
+execution deselected sixteen existing cases.
+
+Controlled expiry recovery was successfully
+verified with limits version 5.8.0.
+
+Regression evidence:
+
+- evidence/functional/V06-regression.txt
+- Recorded pytest exit code: 0
+- Evidence size: 195 bytes
+
+Evidence is retained locally and excluded from Git.
+
+### 11.7 Containment verification
+
+Guest-side checks before and after testing confirmed:
+
+- Only the loopback interface was active.
+- IPv4 and IPv6 routing tables were empty.
+- Both application services were inactive.
+- The runtime guard service was active.
+- No application listeners were present on ports
+  5000 or 5001.
+
+Testing used the in-process Flask test client.
+
+Host-side operating mode was operator-confirmed.
+Complete independent VirtualBox configuration
+evidence was not included in the terminal output.
+
+Continuous firewall rule integrity was not
+independently monitored.
+
+The runtime guard applies to service accounts.
+Its active status does not establish sandboxing
+of the development-user pytest process.
+
+### 11.8 Experimental limitations
+
+These results establish component-level
+verification of SC-16 defensive behavior.
+
+Independent per-IP counter behavior was not
+explicitly verified by the new test suite.
+
+Application-instance state isolation does not
+establish client-address state isolation.
+
+Local-memory storage is unsuitable for distributed
+production deployments without shared coordination.
+
+Fixed-window enforcement does not provide the
+same guarantees as rolling-window enforcement.
+
+Controlled clock recovery verifies expiry logic
+rather than real-world timing accuracy.
+
+SC-17 account-based throttling and SC-18
+authentication event logging remain pending
+for Phase 05.
+
+Actual credential-guessing attack outcomes,
+comparative security effectiveness and quantitative
+ASR/APR measurements have not been established.
+
+Regression execution durations are not controlled
+performance benchmarks.
+
+The deployed application revision remains 900e94c.
+The updated development source has not been deployed.
