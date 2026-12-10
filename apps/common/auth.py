@@ -2,9 +2,11 @@
 
 import secrets
 from functools import wraps
+from hashlib import sha256
 
 from flask import (
     Blueprint,
+    current_app,
     g,
     redirect,
     render_template,
@@ -99,6 +101,30 @@ def login():
         .fetchone()
     )
 
+    throttle = current_app.extensions.get("scl_account_throttle")
+
+    throttle_key = None
+
+    if throttle is not None:
+        if customer is not None:
+            throttle_key = ("account", customer["id"])
+        else:
+            digest = sha256(username.casefold().encode("utf-8")).hexdigest()
+
+            throttle_key = ("unknown", digest)
+
+        remaining = throttle.retry_after(throttle_key)
+
+        if remaining:
+            return (
+                render_template(
+                    "login.html",
+                    error="Authentication temporarily limited.",
+                ),
+                429,
+                {"Retry-After": str(remaining)},
+            )
+
     stored_hash = (
         customer["password_hash"] if customer is not None else DUMMY_PASSWORD_HASH
     )
@@ -109,10 +135,16 @@ def login():
     )
 
     if customer is None or not password_valid:
+        if throttle is not None:
+            throttle.record_failure(throttle_key)
+
         return render_template(
             "login.html",
             error="Invalid username or password.",
         ), 401
+
+    if throttle is not None:
+        throttle.record_success(throttle_key)
 
     # Remove previous session state before authentication.
     session.clear()

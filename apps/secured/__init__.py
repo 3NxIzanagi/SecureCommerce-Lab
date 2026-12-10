@@ -14,6 +14,7 @@ from apps.common.factory import create_base_app
 from apps.common.orders import create_orders_blueprint
 from apps.common.reviews import reviews
 from apps.common.shipping import shipping
+from apps.common.throttling import AccountThrottle
 from apps.secured.catalogue import search_products
 
 CONTENT_SECURITY_POLICY = (
@@ -61,6 +62,8 @@ def create_app(config: dict | None = None):
     app.config["SCL_TRUSTED_ORIGIN"] = "http://127.0.0.1:5000"
 
     app.after_request(apply_browser_security_headers)
+
+    app.extensions["scl_account_throttle"] = AccountThrottle()
 
     app.register_blueprint(auth)
 

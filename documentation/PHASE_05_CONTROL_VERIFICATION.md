@@ -427,3 +427,154 @@ been performed or verified in Task 56.
 
 Environmental containment requirements remain
 unchanged.
+
+## 5. WP-05.04 - Authentication Protection
+
+Task: 57
+Reference revision: a135d4e
+Primary threat: T06
+Related threat: T08
+Vulnerability category: V06
+Controls: SC-16, SC-17
+
+### 5.1. Implementation
+
+SC-17 introduces bounded, temporary account-based
+authentication throttling.
+
+The policy uses independent in-memory state,
+a monotonic clock and synchronised individual
+state operations.
+
+The implementation supports temporary cooldowns,
+automatic recovery, successful authentication
+state reset and idle state expiration.
+
+Permanent account lockout is not implemented.
+
+Existing SC-16 rate limiting, password verification,
+generic credential failure responses and session
+management are retained in the development source.
+
+### 5.2. Source Traceability
+
+| File | Purpose |
+|---|---|
+| apps/common/throttling.py | Bounded account throttling policy |
+| apps/common/auth.py | Authentication lifecycle integration |
+| apps/secured/__init__.py | Independent secured application state |
+| evaluation/security_tests/test_account_throttling.py | Deterministic component verification |
+
+### 5.3. Control Verification Results
+
+| Test ID | Verification objective | Result |
+|---|---|---|
+| THR-01 | Initial state | PASS |
+| THR-02 | Failure threshold | PASS |
+| THR-03 | Cooldown recovery | PASS |
+| THR-04 | Maximum cooldown | PASS |
+| THR-05 | Active cooldown non-extension | PASS |
+| THR-06 | Successful authentication reset | PASS |
+| THR-07 | Independent states | PASS |
+| THR-08 | Instance isolation | PASS |
+| THR-09 | Bounded capacity | PASS |
+| THR-10 | Idle state expiration | PASS |
+
+Ten dedicated component verification cases passed.
+
+The tests use synthetic policy states and a
+deterministic simulated clock.
+
+### 5.4. Regression and Code Quality
+
+| Test suite | Passed | Selected | Deselected | Duration |
+|---|---:|---:|---:|---:|
+| Account throttling | 10 | 10 | 0 | 0.03 s |
+| Combined security verification | 38 | 38 | 0 | 2.58 s |
+| Selected authentication regression | 6 | 6 | 16 | 0.96 s |
+
+All three executions reported successful results.
+
+The targeted test exit status was displayed as
+0q due to an additional character in the echo
+command. This indicates an exit status of zero.
+
+The selected authentication regression verified:
+
+- Login page availability.
+- Valid login.
+- Logout.
+- Logout method restriction.
+- Anonymous logout handling.
+- Stale session handling.
+
+A total of 44 distinct selected verification
+cases passed across the combined security suite
+and selected authentication regression.
+
+The expected combined inventory is 182 cases.
+The full inventory was not executed during Task 57.
+
+Additional verification:
+
+- Ruff linting: PASS.
+- Ruff formatting: 55 files already formatted.
+- Python compilation: PASS.
+- Git whitespace verification: PASS.
+
+Results are transcribed from observed terminal
+output rather than independent raw result files.
+
+Repeated suite executions are not independent
+security observations.
+
+### 5.5. Updated Control Status
+
+| Control | Previous status | Updated status |
+|---|---|---|
+| SC-16 | Verified with limitations | Existing implementation retained |
+| SC-17 | Pending | Component verified with limitations |
+| SC-18 | Pending | Scheduled for Task 58 |
+
+### 5.6. Methodological Limitations
+
+The deterministic tests establish defensive
+state-machine behaviour, not empirical
+authentication attack prevention.
+
+Complete HTTP-level cooldown integration and
+final Retry-After response behaviour have not
+been independently verified.
+
+Independent per-IP limiter behaviour remains
+unverified under LIM-10.
+
+Throttling state is process-local and is lost
+when the application restarts.
+
+Individual state operations are synchronised,
+but the entire concurrent authentication
+lifecycle is not atomic.
+
+Storage saturation may restrict legitimate
+authentication and must be considered in
+residual availability risk assessment.
+
+The full historical functional regression
+suite was not rerun at this checkpoint.
+
+Production distributed state management and
+availability assurance remain outside the
+verified implementation scope.
+
+No empirical ASR or APR measurements are claimed.
+
+### 5.7. Deployment Status
+
+The changes apply to development source only.
+
+Runtime deployment synchronisation has not
+been performed or verified in Task 57.
+
+Environmental containment requirements remain
+unchanged.
