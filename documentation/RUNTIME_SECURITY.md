@@ -250,3 +250,298 @@ SecureCommerce Lab environment using synthetic data.
 
 Application security effectiveness must be evaluated
 separately from infrastructure containment results.
+
+## Secured Runtime Synchronization and Verification
+
+### 1. Scope and revision
+
+Source synchronization reference: 9b5e4d3.
+
+Source synchronization was completed on 2026-12-09.
+Runtime verification was completed on 2026-12-10.
+
+Only the secured application source was synchronized.
+
+The existing runtime virtual environment, database,
+signing key, service configuration, firewall
+configuration and log directories were retained.
+
+The vulnerable runtime was not synchronized.
+Its last recorded deployed revision remains 900e94c.
+
+### 2. Pre-deployment infrastructure verification
+
+| Verification | Result |
+|---|---|
+| Installed configuration checksums | 4/4 matched |
+| Unexpected systemd drop-ins | None observed |
+| Pending systemd daemon reload | None |
+| Dedicated runtime identities | Verified |
+| Live firewall rules | Verified at inspection |
+| Runtime source ownership | PASS |
+| Runtime access permission checks | 5/5 PASS |
+
+Representative installed source checksums matched
+the previous deployment reference, 900e94c.
+
+The corresponding development source checksums
+differed, confirming the deployment revision
+discrepancy for the inspected files.
+
+### 3. Runtime dependency verification
+
+Python version: 3.12.3.
+
+The secured runtime virtual environment does not
+contain the pip module.
+
+Dependency verification was therefore performed
+using installed package metadata rather than pip.
+
+| Verification | Result |
+|---|---|
+| Expected runtime packages | 16 |
+| Installed runtime packages | 16 |
+| Exact version matches | 16/16 |
+| Missing packages | 0 |
+| Unexpected packages | 0 |
+| Base dependency consistency | PASS |
+| Python version compatibility | PASS |
+| Metadata audit exit code | 0 |
+
+No packages were installed or upgraded.
+
+The metadata audit does not independently establish
+package file integrity or optional-extra consistency.
+
+### 4. Secured source synchronization
+
+The deployment used a committed source archive
+and a root-controlled staging directory.
+
+Deployment scope:
+
+- apps/__init__.py
+- apps/common/
+- apps/secured/
+
+No vulnerable application package was included.
+
+The staged source contained 26 regular files.
+
+Full source comparison passed before and after
+installation.
+
+The previous secured source was retained at:
+
+    /opt/scl-lab/.secured-backup.7YDOeC/apps
+
+| Verification | Result |
+|---|---|
+| Source files installed | 26 |
+| Source content differences | 0 |
+| Source owner | root |
+| Source group | scl-secure |
+| Directory permissions | 750 |
+| File permissions | 640 |
+| Synchronization exit code | 0 |
+| Installed source access checks | 3/3 PASS |
+
+The synchronization did not modify the development
+repository.
+
+### 5. Runtime verification session
+
+Date: 2026-12-10.
+Timezone: UTC+07:00.
+
+| Attribute | Recorded value |
+|---|---|
+| Installed source reference | 9b5e4d3 |
+| Main process ID | 6692 |
+| Startup | 21:43:39 |
+| Shutdown | 21:48:54 |
+| Session duration | 315 seconds |
+| Application listener | 127.0.0.1:5000 |
+| Flask debug mode | Disabled |
+
+Only the secured application was started.
+
+The vulnerable application remained inactive
+at the observed checkpoints.
+
+### 6. Process security verification
+
+| Security property | Result |
+|---|---|
+| Runtime UID | 994 |
+| Runtime GID | 981 |
+| Effective capabilities | Empty |
+| Bounding capabilities | Empty |
+| NoNewPrivs | 1 |
+| Seccomp | 2 |
+| Loopback listener | PASS |
+
+The inspected process properties matched the
+previously established secured runtime policy.
+
+### 7. Benign HTTP smoke verification
+
+| Endpoint | HTTP status | Time UTC+07:00 |
+|---|---:|---|
+| /health | 200 | 21:46:02 |
+| /products | 200 | 21:47:59 |
+| / | 200 | 21:48:04 |
+| /login | 200 | 21:48:43 |
+
+All four responses were corroborated by the
+application journal.
+
+The health endpoint returned status ok.
+
+Operator command-entry errors occurred during
+manual verification and were corrected.
+
+The malformed curl URLs did not generate
+application HTTP requests.
+
+No unexpected application exception was observed
+in the submitted runtime journal.
+
+The Flask development-server warning remains
+an acknowledged laboratory limitation.
+
+### 8. Containment verification
+
+Guest-side checks before and after execution
+confirmed:
+
+- Only the loopback interface was active.
+- IPv4 and IPv6 routing tables were empty.
+- Runtime Guard was active.
+- Expected live firewall rules were present.
+- Both application services were inactive
+  outside the verification session.
+- Application listeners were released after shutdown.
+
+Host-side Mode 03 configuration output confirmed:
+
+- NAT adapter cable disconnected.
+- Additional network adapters disabled.
+- Shared Clipboard disabled.
+- Clipboard file transfers disabled.
+- Drag and Drop disabled.
+- No attached USB devices.
+- No shared folders.
+
+The owner confirmed the complete host-side
+containment checklist, including Remote Display.
+
+Remote Display was not independently shown in
+the supplied PowerShell output.
+
+Host-side configuration evidence represents
+observed settings at inspection time rather
+than continuous configuration monitoring.
+
+### 9. Firewall counter observations
+
+| Counter | Before | After |
+|---|---:|---:|
+| Accepted packets | 0 | 18 |
+| Accepted bytes | 0 | 12325 |
+| Dropped packets | 0 | 0 |
+| Dropped bytes | 0 | 0 |
+
+The observed counters are consistent with
+permitted legitimate loopback responses.
+
+No negative network enforcement probes were
+performed during this verification session.
+
+Zero dropped packets does not establish
+complete firewall effectiveness.
+
+### 10. Post-execution integrity
+
+Full source comparison returned exit code 0.
+
+The installed secured source retained 26 files.
+
+The SHA-256 source manifest contained 26 entries.
+
+All 26 entries passed checksum verification
+with exit code 0.
+
+Both application services were inactive after
+shutdown and the Runtime Guard remained active.
+
+### 11. Runtime evidence registry
+
+Evidence directory:
+
+    evidence/environment/secured_runtime_sync/
+
+| Evidence file | Verification |
+|---|---|
+| runtime-journal.txt | Journal reviewed |
+| final-service-state.txt | Expected states confirmed |
+| final-firewall-state.txt | Expected rules observed |
+| secured-source-SHA256SUMS.txt | 26/26 entries verified |
+
+Evidence files were collected on 2026-12-10
+at approximately 21:53 UTC+07:00.
+
+The following SHA-256 values were recorded
+during evidence inspection:
+
+    c553c15d3d36f2898de994e7c00845d0977bc22c2268cd427de20b8fff1ef8cf  final-firewall-state.txt
+    c40fb56f11346705126d69203da33c3a3cadab3339fcb69a37071890be162fc9  final-service-state.txt
+    87dab3a7c2ae1b707c8adac2c6be87422ba141e0f8787ee43911acbed295f901  runtime-journal.txt
+    003c2a297d334928b68ec7bb8ac6452779d7d6cf75003bae5ca7fc92ce5d51fd  secured-source-SHA256SUMS.txt
+
+Raw evidence remains local and excluded from Git.
+
+These reference checksums support subsequent
+integrity verification but do not independently
+establish historical authenticity.
+
+### 12. Residual limitations
+
+This milestone establishes secured source
+synchronization and benign runtime verification.
+
+It does not establish:
+
+- Complete application security effectiveness.
+- Deployed business write-workflow correctness.
+- Actual attack prevention rates.
+- Complete package file integrity.
+- Continuous firewall rule integrity.
+- Independently verified firewall reboot persistence.
+- Complete socket binding restriction enforcement.
+- Production deployment readiness.
+- Equivalent deployed revisions for both variants.
+
+The previously documented socket binding limitation
+and compensating network control remain applicable.
+
+Environmental containment controls must remain
+active throughout subsequent laboratory testing.
+
+### 13. Reconciliation conclusion
+
+The secured runtime contains application source
+exported from revision 9b5e4d3.
+
+Source integrity, dependency metadata, process
+properties and benign runtime availability
+were verified within the documented scope.
+
+The previous source backup has been retained.
+
+This milestone supports Phase 04 closure with
+documented residual limitations.
+
+Security effectiveness and quantitative evaluation
+remain outstanding.
