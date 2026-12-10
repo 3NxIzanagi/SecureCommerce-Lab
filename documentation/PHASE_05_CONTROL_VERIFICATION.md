@@ -756,3 +756,221 @@ been performed or verified in Task 58.
 
 Environmental containment requirements remain
 unchanged.
+
+## 7. WP-05.06 - Data and Runtime Assurance
+
+Task: 59
+Date: 2026-12-11
+Reference revision: d0bdd64
+Primary threats: T01, T03
+Related threat: T10
+Controls: SC-03, SC-09
+
+### 7.1. Implementation
+
+SC-03 introduces explicit SQLite connection hardening
+through three mandatory configuration options:
+
+| Configuration | Required value |
+|---|---|
+| SQLITE_DBCONFIG_DEFENSIVE | True |
+| SQLITE_DBCONFIG_TRUSTED_SCHEMA | False |
+| SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION | False |
+
+The development environment provides Python 3.12.3
+and SQLite 3.45.1.
+
+All three required configuration interfaces were
+confirmed available.
+
+Each application database connection applies
+the required settings and verifies their
+effective values.
+
+Configuration failures close the connection
+and propagate the corresponding error.
+
+Existing database access mode, foreign-key
+enforcement, row factory and busy timeout
+remain unchanged.
+
+The shared connection hardening applies to
+both application variants as a common baseline
+protection.
+
+Database schema and initialisation scripts
+remain unchanged.
+
+SC-09 assurance reconciles existing service
+configuration and filesystem metadata without
+modifying deployment containment controls.
+
+### 7.2. Source Traceability
+
+| File | Purpose |
+|---|---|
+| apps/common/database.py | Mandatory SQLite connection configuration |
+| evaluation/security_tests/test_data_protection.py | Dedicated data protection verification |
+| deployment/systemd/scl-secured.service | Existing least-privilege configuration |
+| documentation/RUNTIME_SECURITY.md | Historical runtime assurance evidence |
+
+The deployment and historical runtime evidence
+files are references rather than modified files
+in this work package.
+
+### 7.3. Control Verification Results
+
+| Test ID | Verification objective | Result |
+|---|---|---|
+| DAT-01 | Defensive configuration readback | PASS |
+| DAT-02 | Trusted schema configuration readback | PASS |
+| DAT-03 | Extension loading configuration readback | PASS |
+| DAT-04 | Missing database creation prevention | PASS |
+| DAT-05 | Existing connection settings | PASS |
+| DAT-06 | Legitimate database read | PASS |
+| DAT-07 | Legitimate committed write | PASS |
+| DAT-08 | Transaction rollback | PASS |
+
+Eight dedicated data protection cases passed.
+
+The verification uses disposable synthetic
+databases rather than deployed runtime data.
+
+The first three test cases verify effective
+configuration values on two independent
+connections per case.
+
+### 7.4. Regression and Code Quality
+
+| Test suite | Passed | Selected | Deselected | Duration | Exit code |
+|---|---:|---:|---:|---:|---:|
+| Data protection verification | 8 | 8 | 0 | 0.16 s | 0 |
+| Combined security verification | 56 | 56 | 0 | 2.87 s | 0 |
+| Database foundation | 10 | 10 | 0 | 7.29 s | 0 |
+| Application foundation | 10 | 10 | 0 | 0.51 s | 0 |
+| Selected secured workflows | 8 | 8 | 60 | 1.23 s | 0 |
+
+A total of 84 distinct selected verification
+cases passed.
+
+The eight targeted data protection cases are
+already included in the combined security suite
+and must not be counted twice.
+
+The expected combined inventory is 200 cases.
+The full inventory was not executed during
+Task 59.
+
+A total of 116 expected inventory cases were
+not executed at this checkpoint.
+
+Additional verification:
+
+- Ruff linting: PASS.
+- Ruff formatting: 58 files already formatted.
+- Python compilation: PASS.
+- Git whitespace verification: PASS.
+
+Results are transcribed from observed terminal
+output rather than independent raw result files.
+
+Repeated executions are not independent
+security observations.
+
+### 7.5. Runtime Configuration Assurance
+
+| Property | Observed result |
+|---|---|
+| Service identity | scl-secure |
+| Service UID | 994 |
+| Service GID | 981 |
+| Runtime directory | root:scl-secure, mode 750 |
+| Source directory | root:scl-secure, mode 750 |
+| Representative database source file | root:scl-secure, mode 640 |
+| Secured database file | scl-secure:scl-secure, mode 600 |
+| Secured data directory | scl-secure:scl-secure, mode 700 |
+| Secured log directory | scl-secure:scl-secure, mode 700 |
+| UMask | 0077 |
+| NoNewPrivileges | yes |
+| ProtectSystem | strict |
+| ProtectHome | yes |
+| PrivateTmp | yes |
+| PrivateDevices | yes |
+| CapabilityBoundingSet | Empty |
+| AmbientCapabilities | Empty |
+| InaccessiblePaths | Four expected restricted paths |
+| Runtime guard dependency | Configured |
+| Application service conflict | Configured |
+| Service drop-ins | None reported |
+| NeedDaemonReload | no |
+| Installed service file comparison | Identical, exit code 0 |
+
+These observations establish configuration
+and representative filesystem metadata assurance.
+
+The application services remained inactive,
+the runtime guard remained active and no SCL
+application listeners were observed.
+
+The external guest interface was down and
+the IPv4 routing table was empty.
+
+### 7.6. Updated Control Status
+
+| Control | Previous status | Updated status |
+|---|---|---|
+| SC-03 | Partial implementation | Verified with limitations |
+| SC-09 | Verified with limitations | Configuration assurance reinforced |
+
+### 7.7. Methodological Limitations
+
+SQLite connection hardening does not provide
+database-user roles or per-table SQL privileges
+equivalent to a client-server DBMS.
+
+Effective configuration readback establishes
+the required connection settings, not empirical
+SQL injection prevention.
+
+Configuration failure cleanup is implemented
+but has not received dedicated failure-injection
+verification.
+
+Filesystem ownership and permission observations
+cover representative paths, not an exhaustive
+independent access-control assessment.
+
+Loaded systemd properties do not independently
+establish complete runtime enforcement.
+
+Historical socket binding enforcement limitations
+remain open under LIM-03.
+
+Complete independent host-side verification
+remains outstanding under LIM-04.
+
+Reboot and continuous firewall integrity
+assurance remain outstanding under LIM-05.
+
+Runtime revision synchronisation remains
+outstanding under LIM-06.
+
+LIM-10 independent per-IP verification is
+unchanged.
+
+No empirical ASR or APR measurements are claimed.
+
+### 7.8. Deployment Status
+
+The SQLite connection changes apply to
+development source only.
+
+Historical secured runtime synchronisation
+was recorded at revision 9b5e4d3.
+
+The current development changes have not
+been synchronised to the deployed runtime
+during Task 59.
+
+Environmental containment requirements remain
+unchanged.

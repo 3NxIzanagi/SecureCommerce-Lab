@@ -33,11 +33,42 @@ def connect_database(
         timeout=5.0,
     )
 
-    connection.row_factory = sqlite3.Row
+    try:
+        connection.row_factory = sqlite3.Row
 
-    # Foreign keys must be enabled for every connection.
-    connection.execute("PRAGMA foreign_keys = ON")
+        # Apply defensive settings to every application connection.
+        required_options = (
+            ("SQLITE_DBCONFIG_DEFENSIVE", True),
+            ("SQLITE_DBCONFIG_TRUSTED_SCHEMA", False),
+            ("SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION", False),
+        )
 
-    connection.execute("PRAGMA busy_timeout = 5000")
+        if not (hasattr(connection, "setconfig") and hasattr(connection, "getconfig")):
+            raise sqlite3.OperationalError(
+                "Required SQLite security configuration unavailable."
+            )
+
+        for name, expected in required_options:
+            option = getattr(sqlite3, name, None)
+
+            if option is None:
+                raise sqlite3.OperationalError(
+                    "Required SQLite security option unavailable."
+                )
+
+            connection.setconfig(option, expected)
+
+            if connection.getconfig(option) != expected:
+                raise sqlite3.OperationalError(
+                    "SQLite security configuration verification failed."
+                )
+
+        # Preserve database integrity and availability settings.
+        connection.execute("PRAGMA foreign_keys = ON")
+        connection.execute("PRAGMA busy_timeout = 5000")
+
+    except Exception:
+        connection.close()
+        raise
 
     return connection
