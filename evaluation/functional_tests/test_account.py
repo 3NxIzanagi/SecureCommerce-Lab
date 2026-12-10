@@ -59,6 +59,7 @@ def account_app(request, tmp_path):
     return FACTORIES[variant](
         {
             "TESTING": True,
+            "SERVER_NAME": "127.0.0.1:5000",
             "SECRET_KEY": secrets.token_hex(32),
             "DATABASE_PATH": path,
         }
@@ -69,6 +70,9 @@ def authenticated_client(app, user_id=1):
     """Establish a synthetic customer session."""
 
     client = app.test_client()
+
+    # Represent the trusted laboratory origin in test requests.
+    client.environ_base["HTTP_ORIGIN"] = "http://127.0.0.1:5000"
 
     with client.session_transaction() as state:
         state["user_id"] = user_id

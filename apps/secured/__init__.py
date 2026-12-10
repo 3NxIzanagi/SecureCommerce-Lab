@@ -1,9 +1,13 @@
 """SecureCommerce Lab secured application."""
 
+from flask import abort, current_app, request
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 
-from apps.common.account import create_account_blueprint
+from apps.common.account import (
+    create_account_blueprint,
+    enforce_account_csrf,
+)
 from apps.common.auth import auth
 from apps.common.catalogue import create_catalogue_blueprint
 from apps.common.factory import create_base_app
@@ -32,6 +36,18 @@ def apply_browser_security_headers(response):
     return response
 
 
+def enforce_secured_account_policy():
+    """Verify the trusted origin and existing CSRF token."""
+
+    trusted_origin = current_app.config["SCL_TRUSTED_ORIGIN"]
+    origin = request.headers.get("Origin")
+
+    if not origin or origin != trusted_origin:
+        abort(400, description="Untrusted request origin.")
+
+    enforce_account_csrf()
+
+
 def create_app(config: dict | None = None):
     """Create the secured application instance."""
 
@@ -40,6 +56,9 @@ def create_app(config: dict | None = None):
         "secured",
         config,
     )
+
+    # Canonical trusted origin for the local laboratory.
+    app.config["SCL_TRUSTED_ORIGIN"] = "http://127.0.0.1:5000"
 
     app.after_request(apply_browser_security_headers)
 
@@ -59,7 +78,11 @@ def create_app(config: dict | None = None):
         methods=["POST"],
     )(app.view_functions["auth.login"])
 
-    app.register_blueprint(create_account_blueprint())
+    app.register_blueprint(
+        create_account_blueprint(
+            csrf_policy=enforce_secured_account_policy,
+        )
+    )
     app.register_blueprint(shipping)
     app.register_blueprint(reviews)
     app.register_blueprint(create_orders_blueprint())

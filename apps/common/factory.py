@@ -61,6 +61,7 @@ def create_base_app(
 
     # Preserve HttpOnly as a shared security invariant.
     app.config["SESSION_COOKIE_HTTPONLY"] = True
+    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
     key = app.config.get("SECRET_KEY")
 
