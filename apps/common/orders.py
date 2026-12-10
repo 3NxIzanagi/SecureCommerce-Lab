@@ -6,6 +6,10 @@ from datetime import UTC, datetime
 from flask import Blueprint, abort, redirect, render_template, request, url_for
 
 from apps.common.auth import current_customer, login_required
+from apps.common.authorization import (
+    require_customer_scope,
+    require_resource,
+)
 from apps.common.factory import get_db
 
 MAX_SQLITE_ID = 2**63 - 1
@@ -47,6 +51,8 @@ def parse_product_id(value):
 def list_customer_orders(db, customer_id):
     """Retrieve only the authenticated customer's orders."""
 
+    customer_id = require_customer_scope(customer_id)
+
     return db.execute(
         ORDER_DETAIL_SQL + " WHERE o.user_id = ? ORDER BY o.id DESC",
         (customer_id,),
@@ -55,6 +61,8 @@ def list_customer_orders(db, customer_id):
 
 def get_owned_order(db, order_id, customer_id):
     """Retrieve an order within the customer's ownership scope."""
+
+    customer_id = require_customer_scope(customer_id)
 
     return db.execute(
         ORDER_DETAIL_SQL + " WHERE o.id = ? AND o.user_id = ?",
@@ -181,8 +189,7 @@ def create_orders_blueprint(*, order_detail_lookup=get_owned_order):
             customer["id"],
         )
 
-        if order is None:
-            abort(404)
+        order = require_resource(order)
 
         return render_template(
             "order_detail.html",

@@ -288,3 +288,142 @@ been performed or verified in Task 55.
 
 Environmental containment requirements remain
 unchanged.
+
+## 4. WP-05.03 - Centralised Authorisation
+
+Task: 56
+Date: 2026-12-10
+Reference revision: 092a372
+Threat: T05
+Vulnerability category: V05
+Control: SC-14
+Primary control retained: SC-13
+
+### 4.1. Implementation
+
+SC-14 introduces a shared customer authorisation
+module for consistent scope validation and
+unavailable-resource handling.
+
+The module contains three functions:
+
+- valid_customer_id
+- require_customer_scope
+- require_resource
+
+Customer scope must match the authenticated
+server-side identity.
+
+Missing, invalid or inconsistent customer scopes
+are rejected with HTTP 404.
+
+Existing ownership-scoped queries remain responsible
+for object-level authorisation.
+
+The shared policy is integrated into order history,
+owned order retrieval and shipment lookup.
+
+Existing authentication decorators, parameterised
+queries and database relationships are retained.
+
+### 4.2. Source Traceability
+
+| File | Purpose |
+|---|---|
+| apps/common/authorization.py | Centralised authorisation policy |
+| apps/common/orders.py | Order retrieval policy integration |
+| apps/common/shipping.py | Shipment retrieval policy integration |
+| evaluation/security_tests/test_authorization.py | Dedicated component verification |
+
+### 4.3. Control Verification Results
+
+| Test ID | Verification objective | Result |
+|---|---|---|
+| AZ-01 | Valid authenticated customer scope | 1/1 PASS |
+| AZ-02 | Default-deny scope decisions | 7/7 PASS |
+| AZ-03 | Available resource preservation | 1/1 PASS |
+| AZ-04 | Unavailable resource handling | 1/1 PASS |
+
+Ten dedicated authorisation verification cases
+were collected and passed.
+
+Component tests use isolated synthetic identities
+and mocked identity retrieval.
+
+### 4.4. Regression and Code Quality
+
+| Test suite | Passed | Selected | Deselected | Duration | Exit code |
+|---|---:|---:|---:|---:|---:|
+| Authorisation verification | 10 | 10 | 0 | 0.16 s | 0 |
+| Combined security verification | 28 | 28 | 0 | 2.53 s | 0 |
+| Selected functional regression | 86 | 86 | 58 | 15.63 s | 0 |
+
+The selected functional regression used the
+pytest expression "not vulnerable".
+
+A total of 114 distinct selected verification
+cases passed across the combined security
+and functional suites.
+
+The full 144-case functional regression suite
+was not rerun at this checkpoint.
+
+The current combined test inventory is 172 cases,
+of which 58 remain unexecuted at this revision.
+
+Additional verification:
+
+- Ruff linting: PASS.
+- Ruff formatting: 53 files already formatted.
+- Python compilation: PASS.
+- Git whitespace verification: PASS.
+
+Results are transcribed from observed terminal
+output rather than independent raw result files.
+
+Repeated suite executions are not independent
+security observations.
+
+### 4.5. Updated Control Status
+
+| Control | Previous status | Updated status |
+|---|---|---|
+| SC-13 | Component verified | Ownership protections retained |
+| SC-14 | Partially implemented | Component verified |
+| SC-15 | Pending | Scheduled for Task 58 |
+
+### 4.6. Methodological Limitations
+
+The centralised policy does not constitute a
+complete application-wide authorisation framework.
+
+The resource availability helper does not
+independently verify object ownership.
+
+Ownership enforcement remains dependent on
+the corresponding scoped database queries.
+
+Mocked identity verification establishes component
+behaviour rather than complete runtime effectiveness.
+
+The functional selection is based on pytest
+test identifiers and is not an independent
+certification of variant coverage.
+
+Deselected tests must not be reported as passed.
+
+No empirical IDOR attack success or prevention
+measurements are claimed.
+
+Structured access violation logging remains
+scheduled for WP-05.05.
+
+### 4.7. Deployment Status
+
+The changes apply to development source only.
+
+Runtime deployment synchronisation has not
+been performed or verified in Task 56.
+
+Environmental containment requirements remain
+unchanged.

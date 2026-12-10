@@ -10,6 +10,10 @@ from flask import (
 )
 
 from apps.common.auth import current_customer, login_required
+from apps.common.authorization import (
+    require_customer_scope,
+    require_resource,
+)
 from apps.common.factory import get_db
 from apps.common.shipping_utility import valid_tracking_code
 
@@ -18,6 +22,8 @@ shipping = Blueprint("shipping", __name__)
 
 def find_owned_shipment(db, tracking_code, customer_id):
     """Retrieve a shipment belonging to the current customer."""
+
+    customer_id = require_customer_scope(customer_id)
 
     return db.execute(
         """
@@ -80,8 +86,7 @@ def lookup():
         customer["id"],
     )
 
-    if shipment is None:
-        abort(404)
+    shipment = require_resource(shipment)
 
     response = make_response(
         render_template(
