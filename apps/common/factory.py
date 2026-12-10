@@ -59,6 +59,9 @@ def create_base_app(
     app.config["APP_VARIANT"] = variant
     app.config["DEBUG"] = False
 
+    # Preserve HttpOnly as a shared security invariant.
+    app.config["SESSION_COOKIE_HTTPONLY"] = True
+
     key = app.config.get("SECRET_KEY")
 
     if not isinstance(key, (str, bytes)) or len(key) < 32:

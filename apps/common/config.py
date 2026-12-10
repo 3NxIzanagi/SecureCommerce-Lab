@@ -24,6 +24,7 @@ def build_config(variant: str) -> dict:
         ),
         "SECRET_KEY": os.environ.get(f"{prefix}_SECRET_KEY"),
         "SESSION_COOKIE_NAME": f"scl_{variant}_session",
+        "SESSION_COOKIE_HTTPONLY": True,
         "DEBUG": False,
         "TESTING": False,
     }

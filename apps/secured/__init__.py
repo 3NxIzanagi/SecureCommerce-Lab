@@ -12,6 +12,25 @@ from apps.common.reviews import reviews
 from apps.common.shipping import shipping
 from apps.secured.catalogue import search_products
 
+CONTENT_SECURITY_POLICY = (
+    "default-src 'self'; "
+    "script-src 'self'; "
+    "style-src 'self'; "
+    "img-src 'self'; "
+    "object-src 'none'; "
+    "base-uri 'none'; "
+    "frame-ancestors 'none'; "
+    "form-action 'self';"
+)
+
+
+def apply_browser_security_headers(response):
+    """Apply the secured application's browser security policy."""
+
+    response.headers["Content-Security-Policy"] = CONTENT_SECURITY_POLICY
+
+    return response
+
 
 def create_app(config: dict | None = None):
     """Create the secured application instance."""
@@ -21,6 +40,8 @@ def create_app(config: dict | None = None):
         "secured",
         config,
     )
+
+    app.after_request(apply_browser_security_headers)
 
     app.register_blueprint(auth)
 
