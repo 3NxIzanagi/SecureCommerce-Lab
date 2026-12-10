@@ -83,8 +83,15 @@ Actual browser behaviour must be verified.
 
 ## 5. OS Command Injection Defense
 
-Primary: eliminate unnecessary shell execution through
-Python-native shipping functionality.
+Primary design principle: eliminate unnecessary shell
+execution through Python-native shipping functionality.
+
+V03 is represented by a bounded simulation.
+Actual OS command execution is absent from both
+laboratory implementations.
+
+The simulation does not establish actual CWE-78
+exploitability or empirical shell-elimination effectiveness.
 
 Supporting controls:
 
@@ -175,19 +182,21 @@ Selected studies:
 - ABL-02: CSRF defense layers.
 - ABL-03: Authentication limiting policies.
 
-Conceptual comparison conditions:
+Conceptual synthetic comparison conditions:
 
-- Full defense.
-- Primary-control condition.
-- Secondary-control condition.
-- Vulnerable baseline.
+- Individual primary-control properties.
+- Individual supporting-control properties.
+- Combined defensive properties.
 
-Final profiles must identify exactly which controls
-are being evaluated.
+Each independent model must identify the controls
+and assumptions represented.
 
-Reduced-defense conditions are restricted to disposable
-local experiments. Ordinary HTTP endpoints must never
-expose experimental security-control switches.
+These comparisons do not establish empirical
+application-level attack prevention.
+
+Application runtime protections remain enabled.
+Ordinary HTTP endpoints must never expose
+experimental security-control switches.
 
 Containment controls must never be ablated.
 
@@ -210,6 +219,10 @@ Security logging alone does not constitute prevention.
 
 Control contributions may interact and are not
 necessarily additive.
+
+Metric definitions, evidence eligibility and
+model-based contribution rules are maintained in
+ADEF_EVALUATION_METHODOLOGY.md.
 
 ## 12. Security Event Logging
 

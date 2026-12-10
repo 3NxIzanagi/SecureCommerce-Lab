@@ -1,8 +1,8 @@
 # SecureCommerce Lab - Threat-Control Traceability Matrix
 
-Version: 1.0
-Date: 2026-12-08
-Status: Design baseline
+Version: 2.0
+Date: 2026-12-10
+Status: Revised operational design baseline; pending final acceptance
 
 ## 1. Business Context
 
@@ -33,10 +33,13 @@ Control definitions are maintained in DEFENSE_IN_DEPTH.md.
 |---|---|---|
 | T01 | No unauthorised data disclosure | Legitimate product search succeeds |
 | T02 | Untrusted content remains inert | Legitimate reviews render correctly |
-| T03 | No unintended OS execution | Shipment lookup succeeds |
+| T03 | Assess defensive behaviour within the bounded simulation scope; actual CWE-78 effectiveness is not established | Shipment lookup succeeds |
 | T04 | No unintended account modification | Legitimate email update succeeds |
 | T05 | Cross-account access denied | Owned orders remain accessible |
 | T06 | Repeated login attempts restricted | Legitimate authentication succeeds |
+
+The validation matrix describes expected security
+and functional outcomes, not completed experimental results.
 
 HTTP status codes alone are insufficient to establish
 security effectiveness.
@@ -48,9 +51,17 @@ security effectiveness.
 | T07 | SC-15, SC-18 (related logging controls) | Structured transaction logging |
 | T08 | SC-16, SC-17 | Bounded requests and resource protection |
 | T09 | SC-06, SC-11 | Independent session keys and lifecycle management |
-| T10 | SC-09, SC-15, SC-18 | Structured logs and independent observations |
-| T11 | SC-09 (related isolation principle) | Evidence separation and SHA-256 manifests |
-| T12 | Environmental containment | Loopback isolation and synthetic data |
+| T10 | SC-09, SC-15, SC-18 | Structured operational logs, restricted access and protected log storage considerations |
+| T12 | Additional production requirement | HTTPS, appropriate TLS configuration and Secure session cookies |
+
+T11 is excluded from the operational threat inventory
+following decision D10. Its historical record remains
+available in STRIDE v1.0. Experimental evidence integrity
+is addressed separately in the ADEF methodology.
+
+T12 represents a production transport security requirement.
+Laboratory loopback isolation and synthetic data reduce
+laboratory exposure but do not provide transport encryption.
 
 Supplementary measures do not introduce additional SC IDs.
 Their implementation and verification status must be
@@ -62,8 +73,10 @@ documented independently.
   expensive external security infrastructure.
 - SC-04: Protects customer-facing review functionality
   while preserving legitimate review content.
-- SC-07: Reduces shipping functionality attack surface
-  by removing unnecessary operating system execution.
+- SC-07: Native Python shipping functionality avoids
+  unnecessary operating system execution interfaces.
+  The bounded simulation does not demonstrate empirical
+  removal of an actual exploitable shell interface.
 - SC-10: Protects customer account integrity but adds
   state-changing request validation requirements.
 - SC-13: Protects transaction privacy but requires
@@ -95,6 +108,18 @@ Both dimensions use a five-point ordinal scale.
 Scores represent design-stage estimates, not measured
 attack probabilities or CVSS scores.
 
+Detailed likelihood and impact definitions, business asset
+priorities and individual threat justifications are recorded
+in OPERATIONAL_RISK_ASSESSMENT.md.
+
+Operational STRIDE prioritisation uses business risk.
+Laboratory containment and residual risk are assessed
+separately.
+
+T12 is reassessed from Low (4/25) to High (12/25)
+under the hypothetical Internet-facing business scenario.
+The revised rating remains a design judgement.
+
 ## 8. Residual Risks and Limitations
 
 - SQLite filesystem permissions do not provide
@@ -107,7 +132,8 @@ attack probabilities or CVSS scores.
 - Origin verification requires a defined handling policy.
 - Account throttling may restrict legitimate customers.
 - Runtime logs may be modified by compromised processes.
-- SHA-256 manifests require trusted reference checksums.
+- Experimental evidence integrity requires trusted reference
+  checksums and is addressed separately in the ADEF methodology.
 - Local HTTP traffic does not provide transport encryption.
 - Production HTTPS and large-scale DDoS protection
   remain outside the laboratory implementation scope.

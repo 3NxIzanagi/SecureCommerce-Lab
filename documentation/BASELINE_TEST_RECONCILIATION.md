@@ -950,3 +950,71 @@ currently deployed runtime revision.
 
 Final Phase 04 closure remains conditional on
 runtime readiness verification and evidence review.
+
+## 13. Weekly Feedback 02 Reconciliation Addendum
+
+Date: 2026-12-10
+Decisions: D10-D14
+Reference: WEEKLY_FEEDBACK_02_RECONCILIATION.md
+
+### 13.1. Historical Record Preservation
+
+Sections 1-12 remain historical checkpoint records.
+Their original observations and limitations are retained.
+
+This addendum records subsequent developments without
+rewriting earlier evidence.
+
+### 13.2. Updated Limitation Dispositions
+
+| ID | Updated disposition |
+|---|---|
+| LIM-01 | Simulation accepted in principle by lecturer; actual CWE-78 limitation retained |
+| LIM-02 | Legitimate apostrophe limitation retained |
+| LIM-03 | Socket binding enforcement limitation retained |
+| LIM-04 | Host-side evidence partially addressed; complete verification still required |
+| LIM-05 | Reboot and continuous firewall assurance remain outstanding |
+| LIM-06 | Secured runtime synchronised to 9b5e4d3; vulnerable deployed revision remains 900e94c |
+| LIM-07 | Full deployed business workflow verification remains outstanding |
+| LIM-08 | Historical missing exit codes retained |
+| LIM-09 | Comparative evidence remains incomplete |
+| LIM-10 | Independent per-IP behaviour remains unverified |
+| LIM-11 | Quantitative empirical security measurements remain unavailable |
+| LIM-12 | Lecturer feedback received and reviewed; feedback receipt issue closed |
+
+Closure of LIM-12 does not establish completion
+of all resulting change requests.
+
+### 13.3. Operational Threat Model
+
+STRIDE v2.0 retains eleven operational threats.
+
+T11 is excluded from the operational threat inventory
+but remains preserved in the historical model.
+
+Experimental evidence integrity remains an ADEF
+methodological requirement.
+
+### 13.4. Evaluation Methodology
+
+ADEF_EVALUATION_METHODOLOGY.md defines the revised
+evidence classification, quantitative metrics,
+model-based contribution studies and reporting rules.
+
+Historical regression results remain unchanged.
+
+The 144/144 functional regression result must not
+be interpreted as empirical attack prevention.
+
+### 13.5. Outstanding Artifact Review
+
+STRIDE v2.0 PNG, SVG and PDF exports were generated.
+
+File formats and checksums were verified through
+terminal evidence.
+
+Direct PNG and PDF content review is deferred at
+the project owner's request.
+
+Formal owner approval of revised risk ratings
+remains outstanding.

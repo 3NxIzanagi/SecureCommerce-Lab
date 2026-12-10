@@ -142,7 +142,7 @@ or modify trusted source code and evaluation evidence.
 |---|---|---|
 | V01 | SQL Injection | Parameterised Queries |
 | V02 | Stored XSS | Context-appropriate Output Encoding |
-| V03 | OS Command Injection | Shell Elimination |
+| V03 | Hypothetical OS Command Injection (bounded simulation) | Shell Elimination as a design principle |
 | V04 | CSRF | CSRF Token Validation |
 | V05 | IDOR | Object-level Authorisation |
 | V06 | Brute-force | Rate Limiting |
@@ -155,42 +155,108 @@ should remain consistent across both application versions.
 
 ## 9. Trust Boundaries
 
-- TB-01: Host and Guest boundary
-- TB-02: Client and Application boundary
-- TB-03: Authentication and Authorisation boundary
-- TB-04: Application and Database boundary
-- TB-05: Application and Operating System boundary
-- TB-06: Evaluation and Evidence boundary
+### 9.1. Operational STRIDE Scope
 
-These conceptual boundaries will be refined in the
-STRIDE threat model.
+Following Weekly Feedback 02 and decision D10,
+the operational STRIDE model focuses on the
+hypothetical SME's business processes, assets
+and operational information flows.
+
+STRIDE v2.0 contains two formal trust boundaries:
+
+| Boundary | Purpose | Contained components |
+|---|---|---|
+| B01 | Application runtime boundary | P01-P08, D01, D02 |
+| B03 | External web origin distinction | E02 |
+
+F01 crosses B01 and represents customer
+communication with the application.
+
+F02 crosses B03 and represents customer browser
+interaction with an external web origin.
+
+The remaining operational data flows are
+internal to the application runtime.
+
+B03 represents browser-origin trust rather
+than operating system or network isolation.
+
+### 9.2. Conceptual Security Interfaces
+
+The following architectural identifiers are
+retained for historical traceability.
+
+| ID | Interface | Classification |
+|---|---|---|
+| TB-01 | Host and Guest | Laboratory containment |
+| TB-02 | Client and Application | Operational; represented by B01 |
+| TB-03 | Authentication and Authorisation | Internal operational security interface |
+| TB-04 | Application and Database | Internal operational security interface |
+| TB-05 | Application and Operating System | Internal operational security interface |
+| TB-06 | Evaluation and Evidence | Experimental integrity |
+
+Internal security interfaces do not imply
+separate runtime identities or independent
+operating system isolation boundaries.
+
+### 9.3. Laboratory and Experimental Scope
+
+Host-guest isolation, experimental evaluation,
+independent evidence collection and runtime
+containment remain mandatory laboratory safeguards.
+
+These safeguards are documented separately
+from the operational STRIDE model.
+
+The exclusion of experimental-only components
+does not remove ADEF or evidence integrity
+requirements from the project.
+
+### 9.4. Production Security Requirements
+
+Production deployment would require HTTPS,
+appropriate TLS configuration and Secure
+session cookies.
+
+Laboratory loopback binding and offline
+containment do not substitute for production
+transport security.
+
+Production TLS implementation remains outside
+the current laboratory implementation scope.
 
 ## 10. Automated Evaluation Framework
 
 The Automated Defense-in-Depth Evaluation Framework
 (ADEF) consists of five modules:
 
-1. Automated Security Testing
+1. Automated Security Verification
 2. Functional Regression Testing
 3. Performance Benchmarking
-4. Defense Layer Ablation
+4. Model-based Defense-Layer Contribution Analysis
 5. Automated Report Generation
 
-The evaluation workflow:
+The evaluation workflow is defined by evidence type:
 
-1. Prepare controlled initial state.
-2. Start the selected application.
-3. Execute the selected experimental scenario.
-4. Record outcomes and measurements.
-5. Stop the application.
-6. Repeat under equivalent conditions.
-7. Analyse and report the observed differences.
+1. Identify the verification objective and evidence type.
+2. Prepare controlled initial state or synthetic fixtures.
+3. Evaluate defensive properties or legitimate workflows.
+4. Record observations, classifications and measurements.
+5. Preserve evidence and document limitations.
+6. Compare equivalent observations where applicable.
+7. Generate traceable evaluation reports.
 
-Security testing and defense ablation are restricted
-to authorised local experiments.
+Model-based defense-layer analysis is separate from
+application runtime verification.
 
-Ablation configurations must not be exposed through
-normal application endpoints.
+Application runtime protections and environmental
+containment must remain enabled.
+
+Evaluation configuration switches must not be exposed
+through ordinary application endpoints.
+
+Detailed methodology is maintained in
+ADEF_EVALUATION_METHODOLOGY.md.
 
 ## 11. Quantitative Evaluation
 
@@ -203,8 +269,15 @@ Proposed metrics:
 - Response Latency
 - Security Overhead
 - Defense Layer Contribution
+- Control Verification Pass Rate
+- Simulation Outcome Rate
+- Conclusive Result Rate
 
-Proposed experimental scale:
+Metric formulas, evidence eligibility and undefined
+denominator handling are maintained in
+ADEF_EVALUATION_METHODOLOGY.md.
+
+Historical provisional experimental scale:
 
 - Security: 36 scenarios, 2 versions, 3 repetitions.
 - Functional: 12 scenarios, 2 versions, 3 repetitions.
@@ -212,8 +285,10 @@ Proposed experimental scale:
 
 Total planned observations before ablation: 648.
 
-These quantities are provisional experimental targets,
-not collected results.
+These quantities are historical planning estimates,
+not mandatory sample sizes or collected results.
+
+Final sample sizes require methodological justification.
 
 Repeated observations are not automatically independent.
 Statistical methods must reflect the experimental design.
@@ -242,6 +317,14 @@ Each experimental record should include:
 - Seed version
 - Git commit
 - Evidence reference
+- Evidence type
+- Associated control identifiers
+- Outcome classification
+- Measurement unit, when applicable
+- Limitation or error reason, when applicable
+
+The central ADEF methodology defines evidence eligibility
+and reporting requirements.
 
 ## 13. Operating Modes
 

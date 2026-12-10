@@ -23,10 +23,10 @@ Status: Design baseline
 
 Implement all five ADEF modules:
 
-- Automated security testing.
+- Automated security verification.
 - Functional regression testing.
 - Performance benchmarking.
-- Defense layer ablation.
+- Model-based defense-layer contribution analysis.
 - Automated report generation.
 
 Security outcomes must be supported by appropriate
@@ -51,10 +51,26 @@ Targets are not observed experimental results.
 - Attack prevention rate target: 100%.
 - Legitimate false positive rate target: 0%.
 - Unresolved experimental errors: 0.
-- Three selected defense ablation studies.
+- Three selected model-based defense-layer studies.
+
+ASR and APR targets are historical design objectives.
+They are applicable only where qualifying security
+outcome evidence exists.
+
+Unavailable or undefined measurements must be reported
+as N/A rather than achieved or failed targets.
+
+V03 simulation outcomes and control verification rates
+must not be substituted for empirical ASR or APR.
+
+Model-based layer studies must not be represented as
+empirical application-level ablation.
 
 All errors, inconclusive trials and unexpected outcomes
 must be reported transparently.
+
+Detailed evaluation requirements are maintained in
+ADEF_EVALUATION_METHODOLOGY.md.
 
 Failed targets require investigation and discussion.
 
@@ -101,7 +117,8 @@ Failed targets require investigation and discussion.
 
 - Presentation duration: six to seven minutes.
 - Demonstrate actual Python application execution.
-- Present comparative security outcomes.
+- Present supported comparative findings and explicitly
+  distinguish functional, control and simulation evidence.
 - Explain the novelty and limitations of ADEF.
 - Record weekly drafts, feedback and resulting changes.
 - Complete final submission verification.
