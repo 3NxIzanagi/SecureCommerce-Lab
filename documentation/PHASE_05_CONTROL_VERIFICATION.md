@@ -578,3 +578,181 @@ been performed or verified in Task 57.
 
 Environmental containment requirements remain
 unchanged.
+
+## 6. WP-05.05 - Structured Security Logging
+
+Task: 58
+Reference revision: afc79f6
+Primary threats: T05, T06
+Related threats: T07, T08, T10
+Controls: SC-15, SC-18
+
+### 6.1. Implementation
+
+SC-15 introduces structured logging of selected
+authorisation denial and resource availability
+decisions.
+
+SC-18 introduces structured authentication and
+logout event recording.
+
+A centralised security logging module constructs
+allowlisted JSON records using twelve fields:
+
+- schema_version
+- event_id
+- timestamp
+- request_id
+- app_version
+- app_variant
+- event_type
+- control_id
+- user_id
+- endpoint
+- outcome
+- http_status
+
+Request and event identifiers are generated
+server-side using UUIDs.
+
+Timestamps use UTC.
+
+Application version metadata currently uses the
+development label phase05-wp05.05-dev.
+
+The logger uses Python standard logging with the
+system journal as the intended runtime destination.
+
+Existing authentication and authorisation decisions
+remain unchanged.
+
+No deployment configuration changes were required.
+
+### 6.2. Source Traceability
+
+| File | Purpose |
+|---|---|
+| apps/common/security_logging.py | Structured operational security logging |
+| apps/common/authorization.py | Authorisation decision event marking |
+| apps/secured/__init__.py | Secured application logging lifecycle |
+| evaluation/security_tests/test_security_logging.py | Dedicated logging verification |
+
+### 6.3. Control Verification Results
+
+| Test ID | Verification objective | Result |
+|---|---|---|
+| LOG-01 | Authentication event schema | 4/4 PASS |
+| LOG-02 | Authorisation decision recording | 2/2 PASS |
+| LOG-03 | Unrelated response classification | 2/2 PASS |
+| LOG-04 | Event and request ID independence | 1/1 PASS |
+| LOG-05 | Legitimate authentication integration | 1/1 PASS |
+
+Ten dedicated logging verification cases passed.
+
+LOG-01 and LOG-02 use isolated synthetic fixtures.
+
+LOG-05 verifies legitimate login and logout logging
+using the secured application and a temporary
+synthetic customer database.
+
+Selected sensitive-data exclusion assertions passed.
+
+These assertions apply to the dedicated structured
+event records rather than all application logs.
+
+### 6.4. Regression and Code Quality
+
+| Test suite | Passed | Selected | Deselected | Duration | Exit code |
+|---|---:|---:|---:|---:|---:|
+| Logging verification | 10 | 10 | 0 | 0.41 s | 0 |
+| Combined security verification | 48 | 48 | 0 | 2.63 s | 0 |
+| Selected functional regression | 11 | 11 | 57 | 1.51 s | 0 |
+
+The selected functional regression collected
+68 authentication, order and shipping cases.
+
+Eleven selected secured application cases passed.
+
+A total of 59 distinct verification cases passed
+across the combined security suite and selected
+functional regression.
+
+The expected combined inventory is 192 cases.
+
+The full inventory was not executed during Task 58.
+A total of 133 inventory cases remain unexecuted
+at this checkpoint.
+
+Additional verification:
+
+- Ruff linting: PASS.
+- Ruff formatting: 57 files already formatted.
+- Python compilation: PASS.
+- Git whitespace verification: PASS.
+
+Results are transcribed from observed terminal
+output rather than independent raw result files.
+
+Repeated suite executions are not independent
+security observations.
+
+### 6.5. Updated Control Status
+
+| Control | Previous status | Updated status |
+|---|---|---|
+| SC-13 | Component verified | Existing ownership protections retained |
+| SC-14 | Component verified | Existing default-deny policy retained |
+| SC-15 | Pending | Component verified with limitations |
+| SC-16 | Verified with limitations | Existing implementation retained |
+| SC-17 | Verified with limitations | Existing implementation retained |
+| SC-18 | Pending | Component verified with limitations |
+
+### 6.6. Methodological Limitations
+
+Structured event serialization and captured
+Python logging records have been verified.
+
+Actual journal ingestion, persistence, retention
+and protected storage have not been independently
+verified.
+
+The application version field is a development
+label rather than an exact deployed revision.
+
+HTTP status-based authentication event classification
+does not independently establish which defensive
+control caused a restriction.
+
+Unavailable-resource events do not establish
+that an IDOR attack occurred.
+
+Authorisation event verification uses synthetic
+fixtures. Actual secured route-level denial-event
+delivery remains outstanding.
+
+The logger does not cover all business transactions,
+infrastructure errors or application routes.
+
+Sensitive-data exclusion verification is limited
+to the selected structured event records.
+
+Logging failure handling and application response
+preservation during logging failures remain
+unverified.
+
+Application-generated events require independent
+corroboration where appropriate.
+
+Tamper-proof logging is not claimed.
+
+No empirical ASR or APR measurements are claimed.
+
+### 6.7. Deployment Status
+
+The changes apply to development source only.
+
+Runtime deployment synchronisation has not
+been performed or verified in Task 58.
+
+Environmental containment requirements remain
+unchanged.

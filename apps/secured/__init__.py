@@ -13,6 +13,7 @@ from apps.common.catalogue import create_catalogue_blueprint
 from apps.common.factory import create_base_app
 from apps.common.orders import create_orders_blueprint
 from apps.common.reviews import reviews
+from apps.common.security_logging import install_security_logging
 from apps.common.shipping import shipping
 from apps.common.throttling import AccountThrottle
 from apps.secured.catalogue import search_products
@@ -60,6 +61,8 @@ def create_app(config: dict | None = None):
 
     # Canonical trusted origin for the local laboratory.
     app.config["SCL_TRUSTED_ORIGIN"] = "http://127.0.0.1:5000"
+
+    install_security_logging(app)
 
     app.after_request(apply_browser_security_headers)
 
