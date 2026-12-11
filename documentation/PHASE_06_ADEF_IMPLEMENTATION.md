@@ -996,3 +996,123 @@ Measurements originate from one sequential VM run.
 No inferential statistical significance is claimed.
 
 No empirical attack outcome is inferred.
+
+## 9. WP-06.08 - Automated Reporting and Integration
+
+Task: 68
+Date: 2026-12-11
+Reference revision: a480683
+
+### 9.1. Implementation
+
+The reporting module consolidates explicitly selected
+local evidence artifacts into machine-readable JSON
+and human-readable Markdown reports.
+
+Source checksums, serialized record fields, metric
+calculations and performance durations are reconciled.
+
+No application or deployment source modifications
+were required.
+
+### 9.2. Evidence Inventory
+
+| Evidence type | Observations |
+|---|---:|
+| FUNCTIONAL | 126 |
+| CONTROL | 9 |
+| SIMULATION | 10 |
+| PERFORMANCE | 180 |
+| SECURITY | 0 |
+| Total | 325 |
+
+The total is a heterogeneous evidence inventory,
+not a count of independent experimental attacks.
+
+### 9.3. Quantitative Results
+
+| Metric | Result | Numerator | Denominator |
+|---|---|---:|---:|
+| FTPR | 100 percent | 126 | 126 |
+| CVPR | 100 percent | 9 | 9 |
+| SOR | 100 percent | 10 | 10 |
+| ASR | N/A | 0 | 0 |
+| APR | N/A | 0 | 0 |
+| FPR | N/A | 0 | 0 |
+
+The functional, control and simulation rates retain
+their original evidence scope and limitations.
+
+Performance results remain workload-specific.
+
+### 9.4. Verification
+
+The dedicated reporting tests cover schema
+reconstruction, invalid serialized metadata,
+checksum comparison and performance reconciliation.
+
+The reporting integration processed 325 observations
+and verified five source artifacts.
+
+### 9.5. Generated Reports
+
+JSON report:
+
+    evidence/phase06/cp68-adef-report.json
+
+SHA-256:
+
+    26eb495d7b1f76d1f86c820496b4d7b6aa9e8855df32aaf293914b2a9f1ce252
+
+Markdown report:
+
+    evidence/phase06/cp68-adef-report.md
+
+SHA-256:
+
+    65e89cbf7e24e3d30343cb658e4a54b55926801d69a38f70863c8e5d234ea2f3
+
+Both reports remain in the Git-ignored evidence directory.
+
+### 9.6. Limitations
+
+Automated reporting does not establish source
+authenticity, complete provenance or empirical
+attack effectiveness.
+
+The current report contains selected historical
+functional and defensive component evidence.
+
+Synthetic model coverage must not be interpreted
+as measured causal defense-layer contribution.
+
+Performance measurements represent a single
+in-process benchmark environment.
+
+The Markdown report is an evaluation summary,
+not the final academic submission.
+
+## 10. Phase 06 Implementation Closure
+
+The following work packages have been implemented:
+
+- WP-06.01: Evidence Foundation.
+- WP-06.02: Evidence Ingestion.
+- WP-06.03: Outcome Classification.
+- WP-06.04: Quantitative Metrics Engine.
+- WP-06.05: Automated Defensive Verification.
+- WP-06.06: Defense Layer Contribution Analysis.
+- WP-06.07: Performance Evaluation Framework.
+- WP-06.08: Automated Reporting and Integration.
+
+Phase 06 implementation closure remains subject
+to the final repository acceptance checkpoint.
+
+Phase 07 will evaluate the available evidence,
+extend justified defensive verification coverage
+and document unresolved evaluation requirements.
+
+Empirical security outcome requirements remain
+unfulfilled and must not be represented as passed.
+
+Existing runtime containment remains unchanged.
