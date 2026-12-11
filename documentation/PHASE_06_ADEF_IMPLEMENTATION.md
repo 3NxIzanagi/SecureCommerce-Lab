@@ -753,3 +753,85 @@ No empirical attack effectiveness is claimed.
 
 Application protections and deployment
 configuration remain unchanged.
+
+## 6. WP-06.05 - Automated Defensive Verification
+
+Task: 65
+Date: 2026-12-11
+Reference revision: 8110260
+
+### 6.1. Implementation
+
+The control evidence adapter connects selected existing
+defensive component tests to the ADEF processing pipeline.
+
+An explicit registry associates nine observations with
+four security controls.
+
+No application or deployment source changes were required.
+
+### 6.2. Selected Verification
+
+| Control | Verification objective | Cases |
+|---|---|---:|
+| SC-01 | Parameter binding | 2 |
+| SC-03 | SQLite configuration and failure cleanup | 5 |
+| SC-15 | Access denial response preservation | 1 |
+| SC-18 | Authentication response preservation | 1 |
+| Total | Selected component verification | 9 |
+
+The selected component verification passed.
+
+Framework tests separately verify classification,
+skipped observations and registry reconciliation.
+
+### 6.3. Evidence Artifacts
+
+Raw JUnit evidence:
+
+    evidence/phase06/cp65-control-assurance.xml
+
+SHA-256:
+
+    d6d8399447e37cbf3b35eb82f5f513ebcb1e6b289b55d326b92714c5627f9807
+
+Processed control evidence:
+
+    evidence/phase06/cp65-control-records.json
+
+SHA-256:
+
+    546a616261c54b24aaa2959b3150a14f1912768c8e4f7f741fcb8900d2a3ecea
+
+Both files remain in the Git-ignored evidence directory.
+
+### 6.4. Quantitative Result
+
+Selected CVPR: 100 percent (9/9).
+
+ASR, APR and FPR remain undefined.
+
+The result describes the selected component assertions,
+not the complete control test inventory.
+
+### 6.5. Limitations
+
+The checks cover selected SQLite, query-binding and
+logging reliability properties.
+
+Mocked and synthetic fixtures do not establish
+complete runtime effectiveness.
+
+Logging response preservation does not prove
+successful event delivery or journal persistence.
+
+The initial adapter does not import the entire
+62-case application control inventory.
+
+Checksums support integrity comparison but do not
+independently authenticate observations.
+
+Historical and current evidence provenance
+must remain distinguishable.
+
+No empirical attack outcome is claimed.
