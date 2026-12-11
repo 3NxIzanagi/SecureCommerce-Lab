@@ -835,3 +835,76 @@ Historical and current evidence provenance
 must remain distinguishable.
 
 No empirical attack outcome is claimed.
+
+## 7. WP-06.06 - Defense Layer Contribution Analysis
+
+Task: 66
+Date: 2026-12-11
+Reference revision: 5a3542b
+
+### 7.1. Implementation
+
+Three independent synthetic models represent declared
+protective properties for browser security, CSRF
+protection and authentication protection.
+
+The implementation compares individual property
+coverage with combined model coverage.
+
+No application controls or runtime configuration
+were modified.
+
+### 7.2. Source Traceability
+
+| File | Purpose |
+|---|---|
+| evaluation/adef/layer_analysis.py | Synthetic property coverage analysis |
+| evaluation/adef_tests/test_layer_analysis.py | Model verification |
+
+### 7.3. Model Results
+
+| Model | Individual coverage | Combined coverage | Gain |
+|---|---:|---:|---:|
+| ABL-01 | 50 percent | 100 percent | 50 pp |
+| ABL-02 | 33.33 percent | 100 percent | 66.67 pp |
+| ABL-03 | 50 percent | 100 percent | 50 pp |
+
+Ten model observations matched their declared
+expected property sets.
+
+Synthetic SOR: 100 percent (10/10).
+
+These values describe model consistency and coverage,
+not measured application attack prevention.
+
+### 7.4. Evidence Artifact
+
+    evidence/phase06/cp66-model-results.json
+
+SHA-256:
+
+    d20c4d60d12cb3ed265ef4d2d86390f6e783d26af9f12da9c6e14acced8b9e57
+
+The artifact contains synthetic model results,
+classified SIMULATION records and descriptive metrics.
+
+### 7.5. Limitations
+
+Protective properties are equally weighted and
+distinct by model construction.
+
+Combined coverage is not empirical effectiveness.
+
+Percentage-point gains are descriptive model
+differences, not causal security improvements.
+
+Actual interactions between defense layers have
+not been established.
+
+The model does not replace application, browser
+or runtime verification.
+
+ASR and APR remain undefined.
+
+Framework test results and simulation observations
+are maintained as separate evidence categories.
