@@ -455,3 +455,43 @@ repository checkpoint.
 
 Outstanding empirical evaluation requirements
 and formal risk acceptance remain unresolved.
+
+## 6. Supplemental Quality Assurance
+
+Checkpoint: CP-73E
+Application reference revision: 36a3772
+
+The following additional component observations
+were collected during the final quality audit.
+
+| Control | Observations | Verified scope |
+|---|---:|---|
+| SC-04 | 1 | Ordinary text encoding |
+| SC-08 | 1 | Supported identifier acceptance |
+| SC-10 | 1 | Legitimate token validation |
+| SC-17 | 10 | Synthetic account policy |
+| Total | 13 | Selected component assertions |
+
+All thirteen selected assertions passed.
+
+The original Phase 07 inventory of 350
+observations remains unchanged.
+
+The supplemental evidence is maintained separately
+from the historical ADEF consolidated dataset.
+
+Positive validation checks establish compatibility
+within their declared component scope, not
+comprehensive attack prevention effectiveness.
+
+SC-07, SC-13 and SC-16 remain subject to
+source-based assurance and documented limitations.
+
+No empirical attack outcome or causal defense
+effectiveness is claimed.
+
+### 6.1. Evidence Artifacts
+
+- evidence/quality/cp73e-component-assurance.xml: 8cda9ff134f6fc215c48612f156ebfd44f6c01a48c582c4bcb2bc798294e9f23
+- evidence/quality/cp73e-primary-assurance.xml: 94977a85a679bb5818156ec8c5bbb9b88d6693a38cc55423984f68ce9aafe728
+- evidence/quality/cp73e-supplemental-control.json: 85e245f7571c6422b1d0e9e2a67e54b69f3eae157a4874e5f4050b9326d1a1da
