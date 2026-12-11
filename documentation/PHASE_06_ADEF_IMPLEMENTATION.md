@@ -229,3 +229,194 @@ verification and the Git checkpoint.
 
 The existing application implementation
 and runtime containment remain unchanged.
+
+## 3. WP-06.02 - Evidence Ingestion
+
+Task: 62
+Date: 2026-12-11
+Reference revision: 03b46dd
+Evidence schema version: 1.0
+
+### 3.1. Implementation
+
+The ingestion module processes explicitly
+selected local JUnit XML evidence files.
+
+No additional dependencies were introduced.
+
+The implementation uses immutable intermediate
+observations and batch metadata.
+
+Ingestion remains separate from semantic
+outcome classification and metric calculation.
+
+### 3.2. Input Validation
+
+The ingestion module implements:
+
+- Mandatory SHA-256 reference comparison.
+- Maximum input size of 2 MiB.
+- UTF-8 decoding.
+- Rejection of DTD and entity declarations.
+- Single-suite JUnit structure validation.
+- Required testcase identifiers.
+- Duplicate identifier detection within a batch.
+- Finite, non-negative duration validation.
+- Conflicting execution status rejection.
+- Declared and observed count reconciliation.
+
+Exception messages, stack traces and captured
+output are not copied into normalized records.
+
+### 3.3. Neutral Execution Status
+
+| Status | Meaning |
+|---|---|
+| PASSED | No failure, error or skipped element |
+| FAILED | Failure element recorded |
+| ERROR | Error element recorded |
+| SKIPPED | Skipped element recorded |
+
+These statuses describe test execution.
+
+They do not independently establish functional
+compatibility, control effectiveness or
+empirical security outcomes.
+
+Semantic classification remains a separate
+work package.
+
+### 3.4. Source Traceability
+
+| File | Purpose |
+|---|---|
+| evaluation/adef/ingestion.py | JUnit ingestion and validation |
+| evaluation/adef_tests/test_ingestion.py | Dedicated ingestion verification |
+| evaluation/adef/evidence.py | Existing evidence schema |
+
+The existing evidence schema was not modified.
+
+No application, deployment or database source
+changes were required.
+
+### 3.5. Automated Verification
+
+| Test ID | Objective | Cases | Result |
+|---|---|---:|---|
+| ING-01 | Supported structures and statuses | 2 | PASS |
+| ING-02 | Checksum mismatch rejection | 1 | PASS |
+| ING-03 | Duplicate identifier rejection | 1 | PASS |
+| ING-04 | Invalid evidence rejection | 9 | PASS |
+
+Initial ingestion verification:
+
+- Tests passed: 13.
+- Duration: 0.04 seconds.
+- Exit code: 0.
+
+Initial combined ADEF regression:
+
+- Tests passed: 45.
+- Duration: 0.09 seconds.
+- Exit code: 0.
+
+The post-remediation combined ADEF regression
+also passed before work package closure.
+
+### 3.6. Existing Evidence Integration
+
+Evidence source:
+
+    evidence/phase05/cp60d-functional-regression.xml
+
+SHA-256:
+
+    a12a07e13ef348ca5c6fa964e7e5fe7f60802afc02db41dedcdfb33804aa8648
+
+| Property | Observed value |
+|---|---:|
+| Normalized observations | 126 |
+| Passed | 126 |
+| Failed | 0 |
+| Error | 0 |
+| Skipped | 0 |
+| Suite duration | 18.935 s |
+
+All execution counts were reconciled.
+
+The original evidence checksum remained
+unchanged after ingestion.
+
+The original evidence was generated from
+cf994a8 with Task 60 working-tree changes.
+
+It must not be attributed silently to the
+current committed development revision.
+
+These observations remain neutral execution
+records pending semantic classification.
+
+### 3.7. Static Code Quality
+
+An initial I001 import ordering violation
+was identified by Ruff.
+
+The import ordering issue was corrected using
+a file-specific and rule-specific automatic fix.
+
+Global linting configuration was unchanged.
+
+Final linting, formatting, compilation and
+post-remediation verification passed.
+
+### 3.8. Automated Test Inventory
+
+| Category | Cases |
+|---|---:|
+| Functional regression | 144 |
+| Application control verification | 62 |
+| ADEF evidence schema verification | 32 |
+| ADEF ingestion verification | 13 |
+| Total | 251 |
+
+Combined collection succeeded with exit code 0.
+
+Collection duration: 0.28 seconds.
+
+Framework tests remain separate from application
+control verification and empirical observations.
+
+### 3.9. Limitations
+
+The ingestion implementation does not establish:
+
+- Authenticity of the original evidence.
+- Trustworthiness of the supplied checksum.
+- Complete historical source provenance.
+- Duplicate detection across separate batches.
+- Semantic evidence classification.
+- Quantitative metric eligibility.
+- Complete sensitive-metadata detection.
+- Support for multi-suite JUnit documents.
+- Comprehensive XML parser security assurance.
+
+The input-size limit is implemented but has
+not received a dedicated verification case.
+
+Additional validation branches remain outside
+the current automated test coverage.
+
+Normalized observations are not yet persisted
+as classified evidence records.
+
+### 3.10. Work Package Acceptance
+
+The ingestion foundation is ready for
+Task 63 Outcome Classification, subject to
+successful final repository verification
+and the Git checkpoint.
+
+No empirical ASR or APR results are claimed.
+
+Existing application protections and runtime
+containment remain unchanged.
