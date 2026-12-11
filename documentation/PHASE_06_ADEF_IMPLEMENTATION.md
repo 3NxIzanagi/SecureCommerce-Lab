@@ -656,3 +656,100 @@ and the final Git checkpoint.
 
 The existing application protections and
 runtime containment remain unchanged.
+
+## 5. WP-06.04 - Quantitative Metrics Engine
+
+Task: 64
+Date: 2026-12-11
+Reference revision: cd7a2eb
+
+### 5.1. Implementation
+
+The metrics engine processes validated evidence records
+without executing application or experimental workloads.
+
+Implemented metrics: ASR, APR, FPR, FTPR, CVPR,
+SOR and grouped CRR.
+
+Every rate retains its numerator, denominator,
+percentage and exclusion counts.
+
+Empty denominators produce null rather than zero.
+
+Duplicate observation identities within a supplied
+batch are rejected.
+
+Security metric eligibility requires separately
+supplied review references. These references do not
+independently authenticate empirical observations.
+
+### 5.2. Source Traceability
+
+| File | Purpose |
+|---|---|
+| evaluation/adef/metrics.py | Rate calculations and eligibility boundaries |
+| evaluation/adef_tests/test_metrics.py | Synthetic arithmetic verification |
+
+### 5.3. Verification
+
+| Test ID | Objective |
+|---|---|
+| MET-01 | Undefined denominators |
+| MET-02 | Independent evidence families |
+| MET-03 | Security review requirement |
+| MET-04 | Synthetic security arithmetic |
+| MET-05 | Duplicate rejection |
+| MET-06 | Invalid review reference |
+| MET-07 | Conclusive result rate |
+| MET-08 | Evidence category separation |
+
+The dedicated metric tests and combined ADEF
+regression completed successfully.
+
+Synthetic arithmetic fixtures are not experimental
+measurements.
+
+### 5.4. Historical Evidence Results
+
+The existing CP-60D historical batch contains
+126 classified functional records.
+
+| Metric | Result | Numerator | Denominator |
+|---|---|---:|---:|
+| FTPR | 100 percent | 126 | 126 |
+| ASR | N/A | 0 | 0 |
+| APR | N/A | 0 | 0 |
+| FPR | N/A | 0 | 0 |
+| CVPR | N/A | 0 | 0 |
+| SOR | N/A | 0 | 0 |
+
+Grouped functional CRR is 100 percent for
+each of the three recorded subjects.
+
+These results describe selected historical
+regression assertions only.
+
+The original functional inventory contains
+144 cases, of which 18 were deselected.
+
+### 5.5. Limitations
+
+The metrics engine does not authenticate source
+evidence or independently validate review decisions.
+
+Historical provenance limitations remain applicable.
+
+Skipped observations are handled outside the
+attempted record collection.
+
+Comparative calculations require appropriately
+matched subjects, conditions and workloads.
+
+Threat-specific aggregation, persistent reporting
+and performance overhead remain subsequent
+integration activities.
+
+No empirical attack effectiveness is claimed.
+
+Application protections and deployment
+configuration remain unchanged.
