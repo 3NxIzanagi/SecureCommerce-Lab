@@ -420,3 +420,239 @@ No empirical ASR or APR results are claimed.
 
 Existing application protections and runtime
 containment remain unchanged.
+
+## 4. WP-06.03 - Outcome Classification
+
+Task: 63
+Date: 2026-12-11
+Reference revision: d766271
+Evidence schema version: 1.0
+
+### 4.1. Implementation
+
+The classification module converts normalized
+JUnit observations into validated EvidenceRecord
+objects.
+
+An explicit observation registry determines
+approved functional regression identities
+and their associated subjects.
+
+Evidence ingestion, semantic classification
+and quantitative metric eligibility remain
+separate processing stages.
+
+No additional dependencies were introduced.
+
+### 4.2. Classification Policy
+
+| JUnit status | Classification |
+|---|---|
+| PASSED | FUNCTIONAL_PASS |
+| FAILED | FUNCTIONAL_FAIL |
+| ERROR | ERROR |
+| SKIPPED | Separately excluded observation |
+
+These mappings apply to explicitly approved
+functional regression evidence.
+
+JUnit execution errors retain a generic
+explanation without unsupported root-cause
+attribution.
+
+Skipped observations are not automatically
+counted as attempted observations.
+
+Unknown, missing or duplicate observation
+identities cause batch rejection.
+
+Functional regression outcomes must not
+be converted into empirical attack outcomes.
+
+### 4.3. Historical Observation Registry
+
+| Module | Observations |
+|---|---:|
+| Account | 14 |
+| Application factory | 10 |
+| Authentication | 18 |
+| Catalogue | 20 |
+| Database | 10 |
+| Orders | 22 |
+| Reviews | 14 |
+| Shipping | 18 |
+| Total | 126 |
+
+| Subject | Observations |
+|---|---:|
+| Vulnerable application | 52 |
+| Secured application | 54 |
+| Shared infrastructure | 20 |
+
+The two application-specific observation
+inventories are not identical.
+
+Shared infrastructure observations are
+maintained separately.
+
+The subject assignment reflects the reviewed
+historical observation registry, rather than
+independent verification of each test body.
+
+### 4.4. Source Traceability
+
+| File | Purpose |
+|---|---|
+| evaluation/adef/classification.py | Explicit registry and regression classification |
+| evaluation/adef_tests/test_classification.py | Dedicated classification verification |
+| evaluation/adef/ingestion.py | Existing normalized observation model |
+| evaluation/adef/evidence.py | Existing validated evidence schema |
+
+Application, database and deployment source
+files were not modified.
+
+### 4.5. Automated Verification
+
+| Test ID | Objective | Cases | Result |
+|---|---|---:|---|
+| CLS-01 | Regression outcome classification | 3 | PASS |
+| CLS-02 | Skipped observation handling | 1 | PASS |
+| CLS-03 | Duplicate, unknown and missing identity rejection | 3 | PASS |
+| CLS-04 | Historical registry completeness | 1 | PASS |
+
+Dedicated classification verification:
+
+- Tests passed: 8.
+- Duration: 0.04 seconds.
+
+Combined ADEF regression:
+
+- Tests passed: 53.
+- Duration: 0.08 seconds.
+
+Both verification blocks completed successfully.
+
+Some test identifiers include a Chromium
+parameter. This is not treated as evidence
+of browser-level security enforcement.
+
+### 4.6. Historical Evidence Integration
+
+Evidence source:
+
+    evidence/phase05/cp60d-functional-regression.xml
+
+SHA-256:
+
+    a12a07e13ef348ca5c6fa964e7e5fe7f60802afc02db41dedcdfb33804aa8648
+
+| Property | Observed value |
+|---|---:|
+| Input observations | 126 |
+| Classified records | 126 |
+| FUNCTIONAL_PASS | 126 |
+| FUNCTIONAL_FAIL | 0 |
+| ERROR | 0 |
+| Skipped observations | 0 |
+| Unique record identities | 126 |
+
+The historical registry matched the ingested
+observation identities.
+
+Strict JSON serialization succeeded.
+
+The original evidence checksum remained
+unchanged.
+
+The classified records were created in memory.
+Persistent classified evidence export remains
+a subsequent integration activity.
+
+### 4.7. Historical Provenance
+
+| Metadata | Recorded value |
+|---|---|
+| Run ID | phase05-cp60d |
+| Git commit | cf994a856dea7cb540832f51fee7a9d6c3427534 |
+| Source state | working_tree |
+| Subject revision | cf994a8 with uncommitted Task 60 changes |
+| Condition | selected-development-regression |
+| Fixture version | Unknown |
+| Measurement unit | Seconds |
+
+The following limitations were attached
+to every historical record:
+
+- Historical working-tree source was not fully hashed.
+- Exact fixture version is unavailable.
+- JUnit records assertion outcomes, not attack outcomes.
+- Eighteen functional inventory cases were deselected.
+- Repetition identifies the recorded occurrence only.
+
+Threat and control associations remain empty
+where independent mapping evidence is unavailable.
+
+The records must not be attributed silently
+to the latest development revision.
+
+### 4.8. Static Quality and Test Inventory
+
+Ruff linting passed.
+
+Ruff formatting verified 68 files.
+
+Python compilation completed successfully.
+
+| Category | Cases |
+|---|---:|
+| Functional regression | 144 |
+| Application control verification | 62 |
+| ADEF evidence schema verification | 32 |
+| ADEF ingestion verification | 13 |
+| ADEF classification verification | 8 |
+| Total | 259 |
+
+Combined collection completed successfully
+in 0.25 seconds.
+
+Only ADEF framework tests were executed
+during Task 63.
+
+Framework verification must not be counted
+as additional empirical security evidence.
+
+### 4.9. Limitations
+
+Classification does not independently establish:
+
+- Authenticity of historical observations.
+- Complete historical source provenance.
+- Exact historical fixture versions.
+- Correctness of every historical assertion.
+- Complete threat-control associations.
+- Cross-batch duplicate detection.
+- Independent experimental observations.
+- Quantitative metric eligibility.
+- Empirical attack prevention effectiveness.
+
+The historical registry is specific to
+the reviewed CP-60D evidence batch.
+
+Generalized evidence mapping requires
+explicitly approved additional registries.
+
+The selected regression inventory must not
+be interpreted as complete application
+functional equivalence.
+
+No empirical ASR or APR results are claimed.
+
+### 4.10. Work Package Acceptance
+
+The classification foundation is ready
+for Task 64 Quantitative Metrics Engine,
+subject to successful repository checks
+and the final Git checkpoint.
+
+The existing application protections and
+runtime containment remain unchanged.
