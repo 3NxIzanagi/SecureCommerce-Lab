@@ -116,7 +116,7 @@ def extended_registry():
         "shared",
         "authorization-component",
         "T05",
-        "SC-15",
+        "SC-14",
         "Centralised authorisation helper assertions",
     )
 

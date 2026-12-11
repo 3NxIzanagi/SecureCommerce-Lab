@@ -176,3 +176,122 @@ ASR, APR and FPR remain undefined.
 
 No application protection or runtime configuration
 was modified.
+
+## 3. Mapping Reconciliation and Results Analysis
+
+Tasks: 70R and 71
+Date: 2026-12-11
+Reference revision: 7a4bb6b
+
+### 3.1. Control Mapping Correction
+
+Ten centralised authorisation helper observations
+were incorrectly associated with SC-15.
+
+The authoritative control register identifies SC-14
+as the centralised default-deny policy.
+
+SC-15 remains associated with access violation logging.
+
+The corrected registry replaces SC-15 with SC-14
+for these ten observations only.
+
+The original JUnit evidence and original processed
+records remain unchanged.
+
+The corrected JSON artifact supersedes the incorrect
+control associations documented in Section 2.
+
+No additional measurements were collected during
+this correction.
+
+Historical provenance and test outcomes were preserved.
+
+### 3.2. Corrected Evidence Inventory
+
+| Category | Observations |
+|---|---:|
+| FUNCTIONAL | 126 |
+| CONTROL | 34 |
+| SIMULATION | 10 |
+| PERFORMANCE | 180 |
+| SECURITY | 0 |
+| Total | 350 |
+
+| Indicator | Result |
+|---|---:|
+| Functional case representation | 126/144 |
+| Control case representation | 34/62 |
+| Control identifier representation | 9/18 |
+| Threat categories with empirical outcomes | 0/6 |
+
+The corrected control distribution includes ten SC-14
+observations and one SC-15 observation.
+
+### 3.3. Descriptive Metrics
+
+| Metric | Result |
+|---|---:|
+| FTPR | 100 percent (126/126) |
+| CVPR | 100 percent (34/34) |
+| SOR | 100 percent (10/10) |
+| ASR | N/A |
+| APR | N/A |
+| FPR | N/A |
+
+The combined CVPR summarizes selected component
+assertions across two historical evidence batches.
+
+It does not establish comprehensive control effectiveness.
+
+### 3.4. Performance Trade-offs
+
+The secured variant exhibited median overhead between
+16.06 and 42.29 percent across three catalogue workloads.
+
+Absolute median latency increased by approximately
+0.09 to 0.22 milliseconds.
+
+These results characterize the measured in-process
+configuration only.
+
+No causal attribution to individual controls or
+inferential significance is claimed.
+
+### 3.5. Visualization
+
+The results analysis module generates CSV tables,
+a consolidated JSON summary and two 300-DPI PNG figures.
+
+The figures describe imported control evidence counts
+and measured median catalogue latency.
+
+Source module:
+
+    evaluation/adef/results_analysis.py
+
+### 3.6. Artifact Traceability
+
+- evidence/phase07/cp70r-control-records.json: 26b5846a38c29517f3a7d991d60c98dc7c94a4157a935fadb9d0cca6bc6c8d18
+- evidence/phase07/cp71-results/analysis.json: fd73c1837f467b820047804da9fa352c6d2fbfb443e5fabb32619fad517fdfa0
+- evidence/phase07/cp71-results/control-coverage.csv: 32b74401b7b519f60f0728b93facf0117de5a6a849dbcd96e255e1f42cf75c4c
+- evidence/phase07/cp71-results/control-coverage.png: e4b58cdd702c79bb8101132ffa289384c732f4c25f0af5b444c0ebee42145f07
+- evidence/phase07/cp71-results/performance.csv: 715994a22f4c7647227a0ec08b29d267eba41de6d9cec5695209ffaacd69bc20
+- evidence/phase07/cp71-results/performance.png: 7dc7dac9daeea0a01150d46eecd75c00a22fbd41a5dd40024edccc86ef8f700e
+
+### 3.7. Limitations
+
+The corrected mapping improves evidence attribution,
+not measured security effectiveness.
+
+The 350 observations are heterogeneous and do not
+represent independent attack experiments.
+
+The generated figures must retain their evaluation scope.
+
+The original Phase 06 reports remain unchanged.
+
+No empirical attack outcome is claimed.
+
+Residual risk assessment and final evaluation
+acceptance remain pending.
