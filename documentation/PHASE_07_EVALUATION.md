@@ -495,3 +495,69 @@ effectiveness is claimed.
 - evidence/quality/cp73e-component-assurance.xml: 8cda9ff134f6fc215c48612f156ebfd44f6c01a48c582c4bcb2bc798294e9f23
 - evidence/quality/cp73e-primary-assurance.xml: 94977a85a679bb5818156ec8c5bbb9b88d6693a38cc55423984f68ce9aafe728
 - evidence/quality/cp73e-supplemental-control.json: 85e245f7571c6422b1d0e9e2a67e54b69f3eae157a4874e5f4050b9326d1a1da
+
+## 7. Supplemental Performance Distribution Analysis
+
+Checkpoint: CP-73F
+Analysis reference revision: 94c8d4f
+
+The original CP-67 benchmark was independently
+reconciled using all 180 retained latency measurements.
+
+No additional performance measurements were collected.
+
+The analysis reproduces the original descriptive
+statistics and introduces quartile-based distribution
+visualisation and tail-latency comparisons.
+
+### 7.1. Analytical Methods
+
+- Inclusive linear interpolation for quartiles.
+- Interquartile range calculated as Q3 minus Q1.
+- Box plot whiskers based on the 1.5-IQR rule.
+- Outlying measurements retained and displayed.
+- Nearest-rank P95.
+- Relative and absolute tail-latency overhead.
+
+### 7.2. Comparative Findings
+
+| Workload | Median overhead | P95 overhead |
+|---|---:|---:|
+| Catalogue listing | 42.29 percent | 31.79 percent |
+| Product search | 26.52 percent | 14.42 percent |
+| Product detail | 16.06 percent | 42.18 percent |
+
+Product detail exhibited the lowest relative median
+overhead but the highest relative P95 overhead.
+
+This illustrates the importance of reporting
+typical latency, variability and tail latency.
+
+### 7.3. Interpretation Boundaries
+
+The dataset represents one sequential in-process
+benchmark on a single virtual machine.
+
+Measurement independence and generalisability
+to production traffic have not been established.
+
+No hypothesis test, causal attribution or
+statistical significance is claimed.
+
+The original evidence and Phase 07 consolidated
+inventory remain unchanged.
+
+### 7.4. Reproduction
+
+Run the following module from the repository root
+with the original evidence available and a new
+output directory:
+
+    python -m evaluation.adef.latency_distribution
+
+### 7.5. Supplemental Artifacts
+
+- evidence/quality/cp73f-performance/latency-comparison.csv: ab3a50a48dbd54f6a5399fab003b9acf237f21bd7afe903699e83a6853580ada
+- evidence/quality/cp73f-performance/latency-distribution.csv: be69f68025016cdbfc8f4527b960fc72f92b84a023219cb34d0d33a37355bca4
+- evidence/quality/cp73f-performance/latency-distribution.png: 54921fdb89e666c4feed028e6a37debd3f2a3ab8ca8c47853f08eecbe4910ab8
+- evidence/quality/cp73f-performance/manifest.json: e2f1480326e69d8a1c1e7fa858328893877759b7525f55a02bf69f71e0147878
