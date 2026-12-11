@@ -908,3 +908,91 @@ ASR and APR remain undefined.
 
 Framework test results and simulation observations
 are maintained as separate evidence categories.
+
+## 8. WP-06.07 - Performance Evaluation Framework
+
+Task: 67
+Date: 2026-12-11
+Reference revision: e8f6d80
+
+### 8.1. Implementation
+
+The performance engine supports paired measurements,
+warm-up exclusion, alternating execution order,
+descriptive statistics and median overhead calculation.
+
+The catalogue benchmark uses equivalent disposable
+SQLite fixtures and fixed legitimate GET operations.
+
+Deployed application services remain inactive.
+
+### 8.2. Source Traceability
+
+| File | Purpose |
+|---|---|
+| evaluation/adef/performance.py | Measurement and statistics |
+| evaluation/adef_tests/test_performance.py | Synthetic arithmetic verification |
+| evaluation/performance_tests/catalogue_benchmark.py | Reproducible catalogue benchmark |
+
+### 8.3. Verification
+
+Dedicated performance framework tests: 16 passed.
+
+Combined ADEF verification: 100 passed.
+
+Three legitimate workloads were measured.
+
+Each workload used five warm-ups and thirty measured
+repetitions per application variant.
+
+All selected response signatures matched their
+expected values. Fixture database hashes remained
+unchanged.
+
+### 8.4. Benchmark Results
+
+| Workload | Reference median (ms) | Secured median (ms) | Relative overhead |
+|---|---:|---:|---:|
+| catalogue-listing | 0.5183 | 0.7375 | 42.29% |
+| normal-product-search | 0.5500 | 0.6959 | 26.52% |
+| product-detail | 0.5577 | 0.6473 | 16.06% |
+
+Measured observations: 180.
+
+Excluded warm-up executions: 30.
+
+The artifact retains raw nanosecond observations,
+mean, median, sample standard deviation and
+nearest-rank P95.
+
+### 8.5. Evidence Artifact
+
+    evidence/phase06/cp67-catalogue-performance.json
+
+SHA-256:
+
+    f539655f823870244a5f380805b7f7b12a8aef2368b68f21bac3c4de34a02d90
+
+The artifact contains PERFORMANCE records, fixture
+metadata, source hashes and descriptive statistics.
+
+### 8.6. Limitations
+
+Measurements represent in-process catalogue workloads
+rather than deployed HTTP or browser latency.
+
+The response checks verify selected product markers,
+not complete response equivalence.
+
+The fixture contains only three synthetic products.
+
+The reference application retains shared protections.
+
+Observed overhead cannot be causally attributed to
+individual defensive controls.
+
+Measurements originate from one sequential VM run.
+
+No inferential statistical significance is claimed.
+
+No empirical attack outcome is inferred.
