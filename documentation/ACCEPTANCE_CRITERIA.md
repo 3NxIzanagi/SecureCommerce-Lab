@@ -103,25 +103,77 @@ Failed targets require investigation and discussion.
 
 ## 9. Academic Deliverables
 
-- Industry and vulnerability background.
-- STRIDE threat analysis and diagram.
-- Defense-in-Depth design and Python implementation.
-- Quantitative evaluation and critical discussion.
-- Security trade-offs and limitations.
-- Main report target: nine pages.
-- Reference target: 15-18, majority academic.
-- One-page authentic reflection.
-- Required AI usage and authorship declarations.
+The latest assessment requirements supplied on
+2026-12-11 supersede the earlier academic baseline.
+
+Mandatory requirements:
+
+- Python industry project addressing at least
+  four specific security attacks.
+- Industry and attack background.
+- STRIDE-based attack analysis.
+- Defense-in-Depth design with Python code.
+- Critical discussion of design advantages
+  and disadvantages.
+- Written report of 8-10 pages.
+- At least 13 references, with an academic majority.
+- One-page guest speaker reflection based on
+  actual attendance and participation.
+- Source code link in the appendix.
+- Presentation link in the appendix.
+- Required AI and authorship declarations.
+
+Internal quality targets:
+
+- Nine pages of main report content, subject
+  to confirmation of the page-count convention.
+- 15-18 credible references with an academic majority.
+- Evidence-driven quantitative discussion.
+- Explicit residual risks and methodological limitations.
 
 ## 10. Presentation and Feedback
 
 - Presentation duration: six to seven minutes.
-- Demonstrate actual Python application execution.
-- Present supported comparative findings and explicitly
-  distinguish functional, control and simulation evidence.
-- Explain the novelty and limitations of ADEF.
-- Record weekly drafts, feedback and resulting changes.
-- Complete final submission verification.
+- Presentation covers the Python project only.
+- Guest speaker reflection is excluded from the video.
+- Demonstrate actual Python code execution.
+- Justify appropriate security services.
+- Present supported findings and limitations.
+- Use professional language and presentation.
+- Submit weekly drafts and retain genuine feedback.
+- Ask specific and critical feedback questions.
+- Verify submission links and required declarations.
+
+### 10.1. Current Assessment Rubric
+
+| Criterion | Maximum marks | HD threshold |
+|---|---:|---:|
+| Python Project Design and Implementation | 40 | Above 32 |
+| Virtual Demonstration and Presentation | 30 | Above 24 |
+| Reflection | 20 | Above 16 |
+| Iterative Feedback and Submission | 10 | Above 8 |
+| Total | 100 | Overall HD: 80-100 |
+
+The project owner targets at least 90 marks.
+This is an academic objective, not a predicted grade.
+
+Reflection credit depends on actual attendance
+and participation.
+
+The owner has confirmed attendance and participation.
+Reflection materials are not yet available for review.
+
+### 10.2. Academic Evidence Boundaries
+
+Implementation and defensive verification must
+not be represented as comprehensive empirical
+attack effectiveness.
+
+Synthetic model consistency must not be
+represented as empirical ablation.
+
+The original assignment requirements and additional
+project research objectives remain distinct.
 
 ## 11. Acceptance Policy
 
