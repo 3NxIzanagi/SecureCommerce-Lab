@@ -295,3 +295,163 @@ No empirical attack outcome is claimed.
 
 Residual risk assessment and final evaluation
 acceptance remain pending.
+
+## 4. Residual Risk and Evaluation Closure
+
+Task: 72
+Date: 2026-12-11
+Reference revision: c05d46e
+
+### 4.1. Final Evidence Reconciliation
+
+Fifteen evidence artifacts passed SHA-256
+reference comparison.
+
+The corrected control records preserve the
+original outcomes and historical provenance.
+
+Ten authorisation observations were reassigned
+from SC-15 to SC-14 without new measurements.
+
+The consolidated inventory contains 350
+heterogeneous observations.
+
+| Evidence type | Observations |
+|---|---:|
+| FUNCTIONAL | 126 |
+| CONTROL | 34 |
+| SIMULATION | 10 |
+| PERFORMANCE | 180 |
+| SECURITY | 0 |
+| Total | 350 |
+
+### 4.2. Final Quantitative Results
+
+| Metric | Result | Scope |
+|---|---|---|
+| FTPR | 100 percent (126/126) | Selected historical regression |
+| CVPR | 100 percent (34/34) | Selected component assertions |
+| SOR | 100 percent (10/10) | Synthetic property model consistency |
+| ASR | N/A | No eligible empirical observations |
+| APR | N/A | No eligible empirical observations |
+| FPR | N/A | No eligible empirical observations |
+
+The performance evaluation contains 180 measured
+observations across three legitimate workloads.
+
+Observed median overhead ranges from 16.06
+to 42.29 percent.
+
+Absolute median latency increases range from
+approximately 0.09 to 0.22 milliseconds.
+
+No inferential statistical significance or causal
+attribution to individual controls is claimed.
+
+### 4.3. Evaluation Coverage
+
+| Indicator | Result |
+|---|---:|
+| Imported functional cases | 126/144 |
+| Imported dedicated control cases | 34/62 |
+| Represented control identifiers | 9/18 |
+| Primary threat categories with empirical outcomes | 0/6 |
+
+Evidence representation is not a measure of
+security effectiveness or risk reduction.
+
+Historical results outside the consolidated
+inventory are not automatically classified
+as failed observations.
+
+### 4.4. Residual Evaluation Limitations
+
+| Threat category | Remaining evaluation limitation |
+|---|---|
+| V01 - SQL Injection | No empirical attack outcomes |
+| V02 - XSS | Browser-level enforcement not established |
+| V03 - OS Command Injection | No dedicated outcome in consolidated report |
+| V04 - CSRF | Complete browser-level behaviour not established |
+| V05 - IDOR | Comprehensive end-to-end effectiveness not established |
+| V06 - Brute-force | Empirical prevention effectiveness not measured |
+
+Additional limitations include:
+
+- Local HTTP does not establish transport confidentiality.
+- Process-local authentication throttling is not distributed enforcement.
+- Logging response preservation does not prove durable event delivery.
+- Historical working-tree provenance is incomplete.
+- Synthetic property coverage does not establish causal defense effectiveness.
+- Performance results are limited to one in-process VM benchmark.
+
+### 4.5. Risk Acceptance Boundary
+
+The operational risk register remains authoritative
+for threat descriptions and original risk priorities.
+
+Component verification does not independently justify
+reducing likelihood, impact or residual risk scores.
+
+Formal residual risk acceptance is not established.
+
+No risk owner approval is asserted.
+
+Reference:
+
+    documentation/OPERATIONAL_RISK_ASSESSMENT.md
+
+### 4.6. Evaluation Acceptance Status
+
+| Evaluation area | Status |
+|---|---|
+| Evidence integrity | Verified |
+| Selected functional regression | Verified |
+| Selected defensive component assertions | Verified |
+| Synthetic model consistency | Verified |
+| Descriptive performance measurement | Verified |
+| Automated reporting | Verified within selected scope |
+| Empirical attack effectiveness | Not established |
+| Comprehensive experimental ablation | Not established |
+| Formal residual risk acceptance | Pending |
+
+The existing evaluation scope is closed with
+documented limitations.
+
+This closure does not signify full achievement
+of every original experimental requirement.
+
+### 4.7. Academic Submission Handover
+
+Phase 08 will use the validated evidence to prepare
+the written report, demonstration and reflection.
+
+The academic submission must distinguish implemented
+controls, verified properties, synthetic models and
+empirical outcomes.
+
+The generated figures require visual inspection
+before inclusion in the final report.
+
+Unfulfilled requirements must remain explicitly
+identified rather than being represented as passed.
+
+Application source and runtime containment remain
+unchanged.
+
+## 5. Phase 07 Closure
+
+The following work packages are completed
+within the documented evaluation scope:
+
+- Task 69: Evaluation baseline and coverage audit.
+- Task 70: Extended defensive verification.
+- Task 70R: Control attribution correction.
+- Task 71: Results analysis and visualization.
+- Task 72: Residual risk and evaluation closure.
+
+The project is ready to proceed to academic
+submission preparation, subject to the final
+repository checkpoint.
+
+Outstanding empirical evaluation requirements
+and formal risk acceptance remain unresolved.
