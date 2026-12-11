@@ -974,3 +974,323 @@ during Task 59.
 
 Environmental containment requirements remain
 unchanged.
+
+## 8. WP-05.07 - Integrated Defensive Regression
+
+Task: 60
+Date: 2026-12-11
+Reference revision: cf994a8
+Controls: SC-01 to SC-18
+Scope: Development implementation and selected verification
+
+### 8.1. Integrated Assurance Improvements
+
+Three targeted verification gaps were addressed:
+
+- Parameterised catalogue query binding.
+- Security logging delivery failure handling.
+- SQLite configuration failure cleanup.
+
+SC-01 verification confirms separation of SQL
+statements and bound legitimate input values
+at the mocked database interface.
+
+Security logging delivery failures preserve
+the existing application response in the
+tested synthetic scenarios.
+
+The fallback warning excludes exception
+details and sensitive event metadata.
+
+Two local Ruff exception annotations
+document the intentional exception handling
+at the logging delivery boundary.
+
+Global linting configuration remains unchanged.
+
+SQLite configuration failure tests verify
+connection cleanup and error propagation
+using mocked connections.
+
+### 8.2. Source Traceability
+
+| File | Purpose |
+|---|---|
+| apps/common/security_logging.py | Logging failure response preservation |
+| evaluation/security_tests/test_integrated_assurance.py | Targeted integrated assurance |
+| apps/secured/catalogue.py | Existing parameterised search implementation |
+| apps/common/database.py | Existing defensive SQLite connection |
+
+Only the logging module and the new assurance
+test module were modified for these improvements.
+
+### 8.3. Targeted Verification
+
+| Test ID | Objective | Result |
+|---|---|---|
+| INT-01 | Parameterised query binding | 2/2 PASS |
+| INT-02 | Logging failure response preservation | 2/2 PASS |
+| INT-03 | Database configuration failure cleanup | 2/2 PASS |
+
+Six targeted assurance cases passed.
+
+The verification uses legitimate search inputs,
+synthetic responses and mocked infrastructure
+failures.
+
+### 8.4. Integrated Regression Results
+
+| Suite | Passed | Deselected | Duration | Exit code |
+|---|---:|---:|---:|---:|
+| Integrated assurance | 6 | 0 | 0.34 s | 0 |
+| Logging regression | 10 | 0 | 0.42 s | 0 |
+| Combined dedicated verification | 62 | 0 | 3.15 s | 0 |
+| Selected functional regression | 126 | 18 | 18.94 s | 0 |
+
+The confirmed inventory contains 206 cases:
+
+- Functional inventory: 144 cases.
+- Dedicated control inventory: 62 cases.
+
+A total of 188 distinct selected cases passed
+across CP-60C and CP-60D.
+
+The targeted assurance and logging regression
+cases are included in the combined dedicated
+suite and must not be counted twice.
+
+Selected case pass rate: 100 percent.
+
+Inventory execution coverage: 91.26 percent.
+
+Eighteen functional cases were deselected.
+
+The results do not establish a full 206-case
+regression pass.
+
+Repeated executions are not independent
+security observations.
+
+### 8.5. Machine-readable Evidence
+
+Evidence file:
+
+    evidence/phase05/cp60d-functional-regression.xml
+
+Evidence type: Selected functional regression
+Format: JUnit XML
+Reference revision: cf994a8 with Task 60 source changes
+
+| XML field | Observed value |
+|---|---:|
+| Tests | 126 |
+| Failures | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+| Time | 18.935 s |
+
+SHA-256:
+
+    a12a07e13ef348ca5c6fa964e7e5fe7f60802afc02db41dedcdfb33804aa8648
+
+The file is retained under the existing
+Git-ignored evidence directory.
+
+Deselected cases are recorded separately
+from the XML summary.
+
+The checksum supports subsequent integrity
+comparison but does not independently prove
+evidence authenticity.
+
+Dedicated verification results remain
+supported by terminal output.
+
+### 8.6. Static Quality and Inventory Reconciliation
+
+Ruff version: 0.17.6
+
+| Inventory | Count |
+|---|---:|
+| Python lint discovery | 45 |
+| Explicit Python formatting inventory | 45 |
+| Markdown formatter discovery | 14 |
+| Combined formatter discovery | 59 |
+
+The formatter discovers both Python and
+Markdown files.
+
+The earlier discrepancy between 44 Python
+files and 58 formatted files is consistent
+with the additional 14 Markdown files.
+
+No source deletion or global lint configuration
+change was required.
+
+Ruff linting, explicit Python formatting,
+compilation and Git whitespace checks passed.
+
+### 8.7. Consolidated Control Traceability
+
+| Control | Primary threat | Evidence | Classification |
+|---|---|---|---|
+| SC-01 | T01 | INT-01; catalogue regression | Component verified |
+| SC-02 | T01 | CAT-07 | Component verified |
+| SC-03 | T01 | DAT-01 to DAT-08; INT-03 | Verified with limitations |
+| SC-04 | T02 | Historical review regression | Component verified |
+| SC-05 | T02 | WP-05.01; browser security tests | Verified with limitations |
+| SC-06 | T02 | WP-05.01; cookie verification | Component verified |
+| SC-07 | T03 | Native Python source; bounded simulation | Verified with limitations |
+| SC-08 | T03 | Shipping validation regression | Component verified |
+| SC-09 | T03 | WP-05.06; historical runtime evidence; CP-60R | Verified with limitations |
+| SC-10 | T04 | Historical account regression; WP-05.02 | Component verified |
+| SC-11 | T04 | WP-05.02; cookie attribute verification | Verified with limitations |
+| SC-12 | T04 | WP-05.02; origin verification | Component verified |
+| SC-13 | T05 | Order and shipping ownership regression | Component verified |
+| SC-14 | T05 | WP-05.03; authorisation tests | Component verified |
+| SC-15 | T05 | WP-05.05; LOG tests; INT-02 | Verified with limitations |
+| SC-16 | T06 | Historical authentication regression; WP-05.04 | Verified with limitations |
+| SC-17 | T06 | WP-05.04; THR-01 to THR-10 | Verified with limitations |
+| SC-18 | T06 | WP-05.05; LOG tests; INT-02 | Verified with limitations |
+
+Classification summary:
+
+- Component verified: 9.
+- Verified with limitations: 9.
+- Pending verification classification: 0.
+
+All eighteen controls have implementation
+and some level of verification evidence.
+
+This register combines historical and current
+evidence and does not imply that every control
+was independently retested at CP-60D.
+
+### 8.8. Runtime Guard Reconciliation
+
+The runtime guard was inactive after the
+guest restarted.
+
+Its systemd unit was reported as static,
+with no current-boot journal entries before
+manual activation.
+
+Manual activation succeeded at 10:33:58 ICT
+on 2026-12-11.
+
+The service reported active (exited).
+
+The existing runtime firewall table was
+observed after activation.
+
+Both application services remained inactive.
+
+No permanent startup configuration change
+was performed.
+
+Manual startup verification remains mandatory.
+
+Firewall counters and point-in-time inspection
+do not establish continuous enforcement.
+
+### 8.9. Verification Gap Register
+
+| Gap | Disposition |
+|---|---|
+| GAP-01 | Resolved within component verification scope |
+| GAP-02 | Verified with logging delivery limitations |
+| GAP-03 | Resolved within mocked verification scope |
+| GAP-04 | Ruff inventory discrepancy resolved |
+| GAP-05 | Account throttling HTTP integration deferred |
+| GAP-06 | Selected integrated regression passed |
+| GAP-07 | Consolidated traceability recorded |
+| GAP-08 | Guard recovery verified; startup limitation retained |
+| GAP-09 | Runtime revision synchronisation deferred |
+
+### 8.10. Remaining Limitations
+
+The following limitations remain relevant:
+
+- LIM-01: Bounded V03 simulation; actual CWE-78
+  effectiveness is not established.
+- LIM-02: Historical legitimate apostrophe
+  handling limitation retained.
+- LIM-03: Socket binding enforcement limitation.
+- LIM-04: Incomplete independent host-side evidence.
+- LIM-05: Reboot and continuous firewall assurance.
+- LIM-06: Runtime revision synchronisation.
+- LIM-07: Complete deployed workflow verification.
+- LIM-08: Historical exit-code evidence gaps.
+- LIM-09: Incomplete comparative evaluation.
+- LIM-10: Independent per-IP behaviour verification.
+- LIM-11: Empirical quantitative measurements
+  remain unavailable.
+
+LIM-12 feedback receipt was closed in the
+existing reconciliation record. Completion
+of all feedback-related implementation and
+acceptance activities is not implied.
+
+Additional limitations include:
+
+- Eighteen functional inventory cases were
+  not executed at the current checkpoint.
+- Browser enforcement of HTTP security policies
+  remains outstanding.
+- Account throttling HTTP integration has not
+  been independently verified in full.
+- Security logging fallback is best-effort.
+- Simultaneous primary and fallback logging
+  failures remain unverified.
+- Event construction failure handling remains
+  outside the tested scope.
+- Actual system journal delivery, retention,
+  integrity and persistence remain unverified.
+- Formal risk acceptance remains outstanding.
+- SQLite does not provide server-style database
+  user privilege management.
+
+These limitations must not be interpreted
+as resolved by development phase closure.
+
+### 8.11. Deployment Status
+
+The changes apply to development source.
+
+Historical secured runtime revision: 9b5e4d3.
+
+Historical vulnerable runtime revision: 900e94c.
+
+The latest development revision has not been
+synchronised to the runtime environment.
+
+Containment and deployment configurations
+were not modified during Task 60.
+
+### 8.12. Phase 05 Closure
+
+The six preceding defense-in-depth work
+packages and integrated defensive assurance
+have been completed within their documented
+verification scopes.
+
+The development baseline is ready for
+Phase 06 ADEF implementation.
+
+The closure is conditional on successful
+repository scope checks and the final
+Git checkpoint.
+
+This is development-phase closure, not
+production readiness or final security
+acceptance.
+
+No empirical Attack Success Rate or
+Attack Prevention Rate is claimed.
+
+Actual measured attack outcomes: 0 of 6
+target vulnerability categories.
+
+Remaining work includes ADEF implementation,
+controlled evaluation, report generation,
+runtime assurance and submission preparation.

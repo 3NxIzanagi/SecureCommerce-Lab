@@ -2,6 +2,7 @@
 
 import json
 import logging
+import sys
 from datetime import UTC, datetime
 from uuid import uuid4
 
@@ -92,12 +93,27 @@ def emit_security_event(event_type, user_id=None):
 
     level = logging.INFO if outcome == "success" else logging.WARNING
 
-    current_app.logger.log(
-        level,
-        "%s%s",
-        EVENT_PREFIX,
-        json.dumps(event, ensure_ascii=True),
-    )
+    try:
+        current_app.logger.log(
+            level,
+            "%s%s",
+            EVENT_PREFIX,
+            json.dumps(event, ensure_ascii=True),
+        )
+    except Exception:  # noqa: BLE001
+        # Logging is an auxiliary delivery boundary.
+        # Preserve the existing application decision.
+        # Report delivery failure without sensitive metadata.
+        try:
+            print(
+                "SCL_SECURITY_DELIVERY_FAILURE",
+                file=sys.stderr,
+                flush=True,
+            )
+        except Exception:  # noqa: BLE001, S110
+            # The fallback channel is best-effort only.
+            # Do not recursively invoke a failed logger.
+            pass
 
 
 def initialise_request_context():
