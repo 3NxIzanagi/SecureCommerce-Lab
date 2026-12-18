@@ -1,0 +1,224 @@
+{
+  "total_observations": 350,
+  "evidence_counts": {
+    "FUNCTIONAL": 126,
+    "CONTROL": 34,
+    "SIMULATION": 10,
+    "PERFORMANCE": 180
+  },
+  "control_counts": {
+    "SC-03": 5,
+    "SC-01": 2,
+    "SC-18": 1,
+    "SC-15": 1,
+    "SC-05": 6,
+    "SC-06": 2,
+    "SC-11": 2,
+    "SC-12": 5,
+    "SC-14": 10
+  },
+  "represented_control_identifiers": 9,
+  "control_identifier_inventory": 18,
+  "imported_control_cases": 34,
+  "control_case_inventory": 62,
+  "metrics": {
+    "ASR": {
+      "numerator": 0,
+      "denominator": 0,
+      "percentage": null,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "APR": {
+      "numerator": 0,
+      "denominator": 0,
+      "percentage": null,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "FPR": {
+      "numerator": 0,
+      "denominator": 0,
+      "percentage": null,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "FTPR": {
+      "numerator": 126,
+      "denominator": 126,
+      "percentage": 100.0,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "CVPR": {
+      "numerator": 34,
+      "denominator": 34,
+      "percentage": 100.0,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "SOR": {
+      "numerator": 10,
+      "denominator": 10,
+      "percentage": 100.0,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    }
+  },
+  "performance": [
+    {
+      "workload": "catalogue-listing",
+      "variant": "reference",
+      "samples": 30,
+      "mean_ms": 0.5696346,
+      "median_ms": 0.5183285,
+      "p95_ms": 0.749284,
+      "sd_ms": 0.10591730169289362,
+      "median_overhead_percent": ""
+    },
+    {
+      "workload": "catalogue-listing",
+      "variant": "candidate",
+      "samples": 30,
+      "mean_ms": 0.7252342333333333,
+      "median_ms": 0.7375075,
+      "p95_ms": 0.98745,
+      "sd_ms": 0.14048084812496398,
+      "median_overhead_percent": 42.28573192483145
+    },
+    {
+      "workload": "normal-product-search",
+      "variant": "reference",
+      "samples": 30,
+      "mean_ms": 0.6352838333333334,
+      "median_ms": 0.5500385,
+      "p95_ms": 0.964311,
+      "sd_ms": 0.19273781719539923,
+      "median_overhead_percent": ""
+    },
+    {
+      "workload": "normal-product-search",
+      "variant": "candidate",
+      "samples": 30,
+      "mean_ms": 0.7393012,
+      "median_ms": 0.6959135,
+      "p95_ms": 1.103384,
+      "sd_ms": 0.18382844261906733,
+      "median_overhead_percent": 26.52087081177045
+    },
+    {
+      "workload": "product-detail",
+      "variant": "reference",
+      "samples": 30,
+      "mean_ms": 0.6019822333333332,
+      "median_ms": 0.557684,
+      "p95_ms": 0.799862,
+      "sd_ms": 0.10661534617353309,
+      "median_overhead_percent": ""
+    },
+    {
+      "workload": "product-detail",
+      "variant": "candidate",
+      "samples": 30,
+      "mean_ms": 0.7315890333333334,
+      "median_ms": 0.647259,
+      "p95_ms": 1.137218,
+      "sd_ms": 0.20195491448400119,
+      "median_overhead_percent": 16.061963405799702
+    }
+  ],
+  "layer_contributions": [
+    {
+      "model_id": "ABL-01",
+      "individual_control": "SC-04",
+      "individual_percentage": 50.0,
+      "combined_percentage": 100.0,
+      "gain_percentage_points": 50.0
+    },
+    {
+      "model_id": "ABL-01",
+      "individual_control": "SC-05",
+      "individual_percentage": 50.0,
+      "combined_percentage": 100.0,
+      "gain_percentage_points": 50.0
+    },
+    {
+      "model_id": "ABL-02",
+      "individual_control": "SC-10",
+      "individual_percentage": 33.333333333333336,
+      "combined_percentage": 100.0,
+      "gain_percentage_points": 66.66666666666666
+    },
+    {
+      "model_id": "ABL-02",
+      "individual_control": "SC-11",
+      "individual_percentage": 33.333333333333336,
+      "combined_percentage": 100.0,
+      "gain_percentage_points": 66.66666666666666
+    },
+    {
+      "model_id": "ABL-02",
+      "individual_control": "SC-12",
+      "individual_percentage": 33.333333333333336,
+      "combined_percentage": 100.0,
+      "gain_percentage_points": 66.66666666666666
+    },
+    {
+      "model_id": "ABL-03",
+      "individual_control": "SC-16",
+      "individual_percentage": 50.0,
+      "combined_percentage": 100.0,
+      "gain_percentage_points": 50.0
+    },
+    {
+      "model_id": "ABL-03",
+      "individual_control": "SC-17",
+      "individual_percentage": 50.0,
+      "combined_percentage": 100.0,
+      "gain_percentage_points": 50.0
+    }
+  ],
+  "source_manifest": {
+    "evidence/phase05/cp60d-functional-regression.xml": "a12a07e13ef348ca5c6fa964e7e5fe7f60802afc02db41dedcdfb33804aa8648",
+    "evidence/phase06/cp65-control-assurance.xml": "d6d8399447e37cbf3b35eb82f5f513ebcb1e6b289b55d326b92714c5627f9807",
+    "evidence/phase06/cp65-control-records.json": "546a616261c54b24aaa2959b3150a14f1912768c8e4f7f741fcb8900d2a3ecea",
+    "evidence/phase06/cp66-model-results.json": "d20c4d60d12cb3ed265ef4d2d86390f6e783d26af9f12da9c6e14acced8b9e57",
+    "evidence/phase06/cp67-catalogue-performance.json": "f539655f823870244a5f380805b7f7b12a8aef2368b68f21bac3c4de34a02d90",
+    "evidence/phase06/cp68-adef-report.json": "26eb495d7b1f76d1f86c820496b4d7b6aa9e8855df32aaf293914b2a9f1ce252",
+    "evidence/phase06/cp68-adef-report.md": "65e89cbf7e24e3d30343cb658e4a54b55926801d69a38f70863c8e5d234ea2f3",
+    "evidence/phase07/cp70-control-assurance.xml": "7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+    "evidence/phase07/cp70-control-records.json": "26bcef288a436dea6424b137d8e2be6bb3083d3194f8845d842028038c0270fa",
+    "evidence/phase07/cp70r-control-records.json": "26b5846a38c29517f3a7d991d60c98dc7c94a4157a935fadb9d0cca6bc6c8d18"
+  },
+  "limitations": [
+    "Selected observations from multiple historical revisions.",
+    "Control representation is not a measure of security effectiveness.",
+    "Synthetic property coverage is not causal defense effectiveness.",
+    "Performance data describe one sequential in-process VM benchmark.",
+    "No empirical attack outcome evidence is available."
+  ]
+}

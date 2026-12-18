@@ -1,0 +1,662 @@
+{
+  "scope": "synthetic-property-coverage",
+  "model_results": [
+    {
+      "model_id": "ABL-01",
+      "controls": [
+        "SC-04"
+      ],
+      "covered_properties": [
+        "output-encoding"
+      ],
+      "required_properties": [
+        "content-security-policy",
+        "output-encoding"
+      ],
+      "numerator": 1,
+      "denominator": 2,
+      "percentage": 50.0,
+      "condition": "individual-SC-04",
+      "matched_expected": true
+    },
+    {
+      "model_id": "ABL-01",
+      "controls": [
+        "SC-05"
+      ],
+      "covered_properties": [
+        "content-security-policy"
+      ],
+      "required_properties": [
+        "content-security-policy",
+        "output-encoding"
+      ],
+      "numerator": 1,
+      "denominator": 2,
+      "percentage": 50.0,
+      "condition": "individual-SC-05",
+      "matched_expected": true
+    },
+    {
+      "model_id": "ABL-01",
+      "controls": [
+        "SC-04",
+        "SC-05"
+      ],
+      "covered_properties": [
+        "content-security-policy",
+        "output-encoding"
+      ],
+      "required_properties": [
+        "content-security-policy",
+        "output-encoding"
+      ],
+      "numerator": 2,
+      "denominator": 2,
+      "percentage": 100.0,
+      "condition": "combined",
+      "matched_expected": true
+    },
+    {
+      "model_id": "ABL-02",
+      "controls": [
+        "SC-10"
+      ],
+      "covered_properties": [
+        "token-validation"
+      ],
+      "required_properties": [
+        "cookie-policy",
+        "origin-validation",
+        "token-validation"
+      ],
+      "numerator": 1,
+      "denominator": 3,
+      "percentage": 33.333333333333336,
+      "condition": "individual-SC-10",
+      "matched_expected": true
+    },
+    {
+      "model_id": "ABL-02",
+      "controls": [
+        "SC-11"
+      ],
+      "covered_properties": [
+        "cookie-policy"
+      ],
+      "required_properties": [
+        "cookie-policy",
+        "origin-validation",
+        "token-validation"
+      ],
+      "numerator": 1,
+      "denominator": 3,
+      "percentage": 33.333333333333336,
+      "condition": "individual-SC-11",
+      "matched_expected": true
+    },
+    {
+      "model_id": "ABL-02",
+      "controls": [
+        "SC-12"
+      ],
+      "covered_properties": [
+        "origin-validation"
+      ],
+      "required_properties": [
+        "cookie-policy",
+        "origin-validation",
+        "token-validation"
+      ],
+      "numerator": 1,
+      "denominator": 3,
+      "percentage": 33.333333333333336,
+      "condition": "individual-SC-12",
+      "matched_expected": true
+    },
+    {
+      "model_id": "ABL-02",
+      "controls": [
+        "SC-10",
+        "SC-11",
+        "SC-12"
+      ],
+      "covered_properties": [
+        "cookie-policy",
+        "origin-validation",
+        "token-validation"
+      ],
+      "required_properties": [
+        "cookie-policy",
+        "origin-validation",
+        "token-validation"
+      ],
+      "numerator": 3,
+      "denominator": 3,
+      "percentage": 100.0,
+      "condition": "combined",
+      "matched_expected": true
+    },
+    {
+      "model_id": "ABL-03",
+      "controls": [
+        "SC-16"
+      ],
+      "covered_properties": [
+        "rate-limit-policy"
+      ],
+      "required_properties": [
+        "account-throttle-policy",
+        "rate-limit-policy"
+      ],
+      "numerator": 1,
+      "denominator": 2,
+      "percentage": 50.0,
+      "condition": "individual-SC-16",
+      "matched_expected": true
+    },
+    {
+      "model_id": "ABL-03",
+      "controls": [
+        "SC-17"
+      ],
+      "covered_properties": [
+        "account-throttle-policy"
+      ],
+      "required_properties": [
+        "account-throttle-policy",
+        "rate-limit-policy"
+      ],
+      "numerator": 1,
+      "denominator": 2,
+      "percentage": 50.0,
+      "condition": "individual-SC-17",
+      "matched_expected": true
+    },
+    {
+      "model_id": "ABL-03",
+      "controls": [
+        "SC-16",
+        "SC-17"
+      ],
+      "covered_properties": [
+        "account-throttle-policy",
+        "rate-limit-policy"
+      ],
+      "required_properties": [
+        "account-throttle-policy",
+        "rate-limit-policy"
+      ],
+      "numerator": 2,
+      "denominator": 2,
+      "percentage": 100.0,
+      "condition": "combined",
+      "matched_expected": true
+    }
+  ],
+  "contribution_summary": [
+    {
+      "model_id": "ABL-01",
+      "individual_control": "SC-04",
+      "individual_percentage": 50.0,
+      "combined_percentage": 100.0,
+      "gain_percentage_points": 50.0
+    },
+    {
+      "model_id": "ABL-01",
+      "individual_control": "SC-05",
+      "individual_percentage": 50.0,
+      "combined_percentage": 100.0,
+      "gain_percentage_points": 50.0
+    },
+    {
+      "model_id": "ABL-02",
+      "individual_control": "SC-10",
+      "individual_percentage": 33.333333333333336,
+      "combined_percentage": 100.0,
+      "gain_percentage_points": 66.66666666666666
+    },
+    {
+      "model_id": "ABL-02",
+      "individual_control": "SC-11",
+      "individual_percentage": 33.333333333333336,
+      "combined_percentage": 100.0,
+      "gain_percentage_points": 66.66666666666666
+    },
+    {
+      "model_id": "ABL-02",
+      "individual_control": "SC-12",
+      "individual_percentage": 33.333333333333336,
+      "combined_percentage": 100.0,
+      "gain_percentage_points": 66.66666666666666
+    },
+    {
+      "model_id": "ABL-03",
+      "individual_control": "SC-16",
+      "individual_percentage": 50.0,
+      "combined_percentage": 100.0,
+      "gain_percentage_points": 50.0
+    },
+    {
+      "model_id": "ABL-03",
+      "individual_control": "SC-17",
+      "individual_percentage": 50.0,
+      "combined_percentage": 100.0,
+      "gain_percentage_points": 50.0
+    }
+  ],
+  "records": [
+    {
+      "run_id": "phase06-cp66",
+      "test_id": "ABL-01-individual-SC-04",
+      "evidence_type": "SIMULATION",
+      "outcome": "SIMULATION_MATCH",
+      "subject_kind": "model",
+      "subject_id": "ABL-01",
+      "subject_revision": "synthetic-property-coverage-v1",
+      "git_commit": "5a3542b633125131ac74eaf0898fea7132509b15",
+      "source_state": "working_tree",
+      "condition": "individual-SC-04",
+      "repetition": 1,
+      "expected_outcome": "output-encoding",
+      "observed_outcome": "output-encoding",
+      "evidence_ref": "evaluation/adef/layer_analysis.py#ABL-01-individual-SC-04",
+      "threat_ids": [
+        "T02"
+      ],
+      "control_ids": [
+        "SC-04"
+      ],
+      "fixture_version": "synthetic-property-coverage-v1",
+      "duration": null,
+      "duration_unit": null,
+      "limitations": [
+        "Abstract property coverage model only.",
+        "Properties are equally weighted by construction.",
+        "No application security controls were modified.",
+        "Property coverage does not establish attack prevention.",
+        "No empirical interaction or causal effect is inferred."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase06-cp66",
+      "test_id": "ABL-01-individual-SC-05",
+      "evidence_type": "SIMULATION",
+      "outcome": "SIMULATION_MATCH",
+      "subject_kind": "model",
+      "subject_id": "ABL-01",
+      "subject_revision": "synthetic-property-coverage-v1",
+      "git_commit": "5a3542b633125131ac74eaf0898fea7132509b15",
+      "source_state": "working_tree",
+      "condition": "individual-SC-05",
+      "repetition": 1,
+      "expected_outcome": "content-security-policy",
+      "observed_outcome": "content-security-policy",
+      "evidence_ref": "evaluation/adef/layer_analysis.py#ABL-01-individual-SC-05",
+      "threat_ids": [
+        "T02"
+      ],
+      "control_ids": [
+        "SC-05"
+      ],
+      "fixture_version": "synthetic-property-coverage-v1",
+      "duration": null,
+      "duration_unit": null,
+      "limitations": [
+        "Abstract property coverage model only.",
+        "Properties are equally weighted by construction.",
+        "No application security controls were modified.",
+        "Property coverage does not establish attack prevention.",
+        "No empirical interaction or causal effect is inferred."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase06-cp66",
+      "test_id": "ABL-01-combined",
+      "evidence_type": "SIMULATION",
+      "outcome": "SIMULATION_MATCH",
+      "subject_kind": "model",
+      "subject_id": "ABL-01",
+      "subject_revision": "synthetic-property-coverage-v1",
+      "git_commit": "5a3542b633125131ac74eaf0898fea7132509b15",
+      "source_state": "working_tree",
+      "condition": "combined",
+      "repetition": 1,
+      "expected_outcome": "content-security-policy, output-encoding",
+      "observed_outcome": "content-security-policy, output-encoding",
+      "evidence_ref": "evaluation/adef/layer_analysis.py#ABL-01-combined",
+      "threat_ids": [
+        "T02"
+      ],
+      "control_ids": [
+        "SC-04",
+        "SC-05"
+      ],
+      "fixture_version": "synthetic-property-coverage-v1",
+      "duration": null,
+      "duration_unit": null,
+      "limitations": [
+        "Abstract property coverage model only.",
+        "Properties are equally weighted by construction.",
+        "No application security controls were modified.",
+        "Property coverage does not establish attack prevention.",
+        "No empirical interaction or causal effect is inferred."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase06-cp66",
+      "test_id": "ABL-02-individual-SC-10",
+      "evidence_type": "SIMULATION",
+      "outcome": "SIMULATION_MATCH",
+      "subject_kind": "model",
+      "subject_id": "ABL-02",
+      "subject_revision": "synthetic-property-coverage-v1",
+      "git_commit": "5a3542b633125131ac74eaf0898fea7132509b15",
+      "source_state": "working_tree",
+      "condition": "individual-SC-10",
+      "repetition": 1,
+      "expected_outcome": "token-validation",
+      "observed_outcome": "token-validation",
+      "evidence_ref": "evaluation/adef/layer_analysis.py#ABL-02-individual-SC-10",
+      "threat_ids": [
+        "T04"
+      ],
+      "control_ids": [
+        "SC-10"
+      ],
+      "fixture_version": "synthetic-property-coverage-v1",
+      "duration": null,
+      "duration_unit": null,
+      "limitations": [
+        "Abstract property coverage model only.",
+        "Properties are equally weighted by construction.",
+        "No application security controls were modified.",
+        "Property coverage does not establish attack prevention.",
+        "No empirical interaction or causal effect is inferred."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase06-cp66",
+      "test_id": "ABL-02-individual-SC-11",
+      "evidence_type": "SIMULATION",
+      "outcome": "SIMULATION_MATCH",
+      "subject_kind": "model",
+      "subject_id": "ABL-02",
+      "subject_revision": "synthetic-property-coverage-v1",
+      "git_commit": "5a3542b633125131ac74eaf0898fea7132509b15",
+      "source_state": "working_tree",
+      "condition": "individual-SC-11",
+      "repetition": 1,
+      "expected_outcome": "cookie-policy",
+      "observed_outcome": "cookie-policy",
+      "evidence_ref": "evaluation/adef/layer_analysis.py#ABL-02-individual-SC-11",
+      "threat_ids": [
+        "T04"
+      ],
+      "control_ids": [
+        "SC-11"
+      ],
+      "fixture_version": "synthetic-property-coverage-v1",
+      "duration": null,
+      "duration_unit": null,
+      "limitations": [
+        "Abstract property coverage model only.",
+        "Properties are equally weighted by construction.",
+        "No application security controls were modified.",
+        "Property coverage does not establish attack prevention.",
+        "No empirical interaction or causal effect is inferred."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase06-cp66",
+      "test_id": "ABL-02-individual-SC-12",
+      "evidence_type": "SIMULATION",
+      "outcome": "SIMULATION_MATCH",
+      "subject_kind": "model",
+      "subject_id": "ABL-02",
+      "subject_revision": "synthetic-property-coverage-v1",
+      "git_commit": "5a3542b633125131ac74eaf0898fea7132509b15",
+      "source_state": "working_tree",
+      "condition": "individual-SC-12",
+      "repetition": 1,
+      "expected_outcome": "origin-validation",
+      "observed_outcome": "origin-validation",
+      "evidence_ref": "evaluation/adef/layer_analysis.py#ABL-02-individual-SC-12",
+      "threat_ids": [
+        "T04"
+      ],
+      "control_ids": [
+        "SC-12"
+      ],
+      "fixture_version": "synthetic-property-coverage-v1",
+      "duration": null,
+      "duration_unit": null,
+      "limitations": [
+        "Abstract property coverage model only.",
+        "Properties are equally weighted by construction.",
+        "No application security controls were modified.",
+        "Property coverage does not establish attack prevention.",
+        "No empirical interaction or causal effect is inferred."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase06-cp66",
+      "test_id": "ABL-02-combined",
+      "evidence_type": "SIMULATION",
+      "outcome": "SIMULATION_MATCH",
+      "subject_kind": "model",
+      "subject_id": "ABL-02",
+      "subject_revision": "synthetic-property-coverage-v1",
+      "git_commit": "5a3542b633125131ac74eaf0898fea7132509b15",
+      "source_state": "working_tree",
+      "condition": "combined",
+      "repetition": 1,
+      "expected_outcome": "cookie-policy, origin-validation, token-validation",
+      "observed_outcome": "cookie-policy, origin-validation, token-validation",
+      "evidence_ref": "evaluation/adef/layer_analysis.py#ABL-02-combined",
+      "threat_ids": [
+        "T04"
+      ],
+      "control_ids": [
+        "SC-10",
+        "SC-11",
+        "SC-12"
+      ],
+      "fixture_version": "synthetic-property-coverage-v1",
+      "duration": null,
+      "duration_unit": null,
+      "limitations": [
+        "Abstract property coverage model only.",
+        "Properties are equally weighted by construction.",
+        "No application security controls were modified.",
+        "Property coverage does not establish attack prevention.",
+        "No empirical interaction or causal effect is inferred."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase06-cp66",
+      "test_id": "ABL-03-individual-SC-16",
+      "evidence_type": "SIMULATION",
+      "outcome": "SIMULATION_MATCH",
+      "subject_kind": "model",
+      "subject_id": "ABL-03",
+      "subject_revision": "synthetic-property-coverage-v1",
+      "git_commit": "5a3542b633125131ac74eaf0898fea7132509b15",
+      "source_state": "working_tree",
+      "condition": "individual-SC-16",
+      "repetition": 1,
+      "expected_outcome": "rate-limit-policy",
+      "observed_outcome": "rate-limit-policy",
+      "evidence_ref": "evaluation/adef/layer_analysis.py#ABL-03-individual-SC-16",
+      "threat_ids": [
+        "T06"
+      ],
+      "control_ids": [
+        "SC-16"
+      ],
+      "fixture_version": "synthetic-property-coverage-v1",
+      "duration": null,
+      "duration_unit": null,
+      "limitations": [
+        "Abstract property coverage model only.",
+        "Properties are equally weighted by construction.",
+        "No application security controls were modified.",
+        "Property coverage does not establish attack prevention.",
+        "No empirical interaction or causal effect is inferred."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase06-cp66",
+      "test_id": "ABL-03-individual-SC-17",
+      "evidence_type": "SIMULATION",
+      "outcome": "SIMULATION_MATCH",
+      "subject_kind": "model",
+      "subject_id": "ABL-03",
+      "subject_revision": "synthetic-property-coverage-v1",
+      "git_commit": "5a3542b633125131ac74eaf0898fea7132509b15",
+      "source_state": "working_tree",
+      "condition": "individual-SC-17",
+      "repetition": 1,
+      "expected_outcome": "account-throttle-policy",
+      "observed_outcome": "account-throttle-policy",
+      "evidence_ref": "evaluation/adef/layer_analysis.py#ABL-03-individual-SC-17",
+      "threat_ids": [
+        "T06"
+      ],
+      "control_ids": [
+        "SC-17"
+      ],
+      "fixture_version": "synthetic-property-coverage-v1",
+      "duration": null,
+      "duration_unit": null,
+      "limitations": [
+        "Abstract property coverage model only.",
+        "Properties are equally weighted by construction.",
+        "No application security controls were modified.",
+        "Property coverage does not establish attack prevention.",
+        "No empirical interaction or causal effect is inferred."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase06-cp66",
+      "test_id": "ABL-03-combined",
+      "evidence_type": "SIMULATION",
+      "outcome": "SIMULATION_MATCH",
+      "subject_kind": "model",
+      "subject_id": "ABL-03",
+      "subject_revision": "synthetic-property-coverage-v1",
+      "git_commit": "5a3542b633125131ac74eaf0898fea7132509b15",
+      "source_state": "working_tree",
+      "condition": "combined",
+      "repetition": 1,
+      "expected_outcome": "account-throttle-policy, rate-limit-policy",
+      "observed_outcome": "account-throttle-policy, rate-limit-policy",
+      "evidence_ref": "evaluation/adef/layer_analysis.py#ABL-03-combined",
+      "threat_ids": [
+        "T06"
+      ],
+      "control_ids": [
+        "SC-16",
+        "SC-17"
+      ],
+      "fixture_version": "synthetic-property-coverage-v1",
+      "duration": null,
+      "duration_unit": null,
+      "limitations": [
+        "Abstract property coverage model only.",
+        "Properties are equally weighted by construction.",
+        "No application security controls were modified.",
+        "Property coverage does not establish attack prevention.",
+        "No empirical interaction or causal effect is inferred."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    }
+  ],
+  "metrics": {
+    "ASR": {
+      "numerator": 0,
+      "denominator": 0,
+      "percentage": null,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "APR": {
+      "numerator": 0,
+      "denominator": 0,
+      "percentage": null,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "FPR": {
+      "numerator": 0,
+      "denominator": 0,
+      "percentage": null,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "FTPR": {
+      "numerator": 0,
+      "denominator": 0,
+      "percentage": null,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "CVPR": {
+      "numerator": 0,
+      "denominator": 0,
+      "percentage": null,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "SOR": {
+      "numerator": 10,
+      "denominator": 10,
+      "percentage": 100.0,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    }
+  }
+}

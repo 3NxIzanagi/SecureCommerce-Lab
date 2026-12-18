@@ -1,0 +1,156 @@
+{
+  "schema_version": "supplemental-assurance-1.0",
+  "application_revision": "36a3772297831ea7286143d83b1779fbbb7db60c",
+  "test_source_state": "working_tree",
+  "test_source_sha256": "4da246ddbf93bd2bdbc45d7ed9ab5b759efed6e23b6f9b3eb21ee2d8c6a2f16a",
+  "source_manifest": {
+    "evidence/quality/cp73e-component-assurance.xml": "8cda9ff134f6fc215c48612f156ebfd44f6c01a48c582c4bcb2bc798294e9f23",
+    "evidence/quality/cp73e-primary-assurance.xml": "94977a85a679bb5818156ec8c5bbb9b88d6693a38cc55423984f68ce9aafe728"
+  },
+  "records": [
+    {
+      "test_id": "evaluation.security_tests.test_account_throttling::test_initial_state",
+      "control_id": "SC-17",
+      "verified_property": "Synthetic account policy assertion",
+      "recorded_status": "PASSED",
+      "duration_seconds": 0.001,
+      "source_artifact": "evidence/quality/cp73e-component-assurance.xml",
+      "source_sha256": "8cda9ff134f6fc215c48612f156ebfd44f6c01a48c582c4bcb2bc798294e9f23",
+      "evidence_scope": "component assurance"
+    },
+    {
+      "test_id": "evaluation.security_tests.test_account_throttling::test_failure_threshold",
+      "control_id": "SC-17",
+      "verified_property": "Synthetic account policy assertion",
+      "recorded_status": "PASSED",
+      "duration_seconds": 0.001,
+      "source_artifact": "evidence/quality/cp73e-component-assurance.xml",
+      "source_sha256": "8cda9ff134f6fc215c48612f156ebfd44f6c01a48c582c4bcb2bc798294e9f23",
+      "evidence_scope": "component assurance"
+    },
+    {
+      "test_id": "evaluation.security_tests.test_account_throttling::test_cooldown_recovery",
+      "control_id": "SC-17",
+      "verified_property": "Synthetic account policy assertion",
+      "recorded_status": "PASSED",
+      "duration_seconds": 0.001,
+      "source_artifact": "evidence/quality/cp73e-component-assurance.xml",
+      "source_sha256": "8cda9ff134f6fc215c48612f156ebfd44f6c01a48c582c4bcb2bc798294e9f23",
+      "evidence_scope": "component assurance"
+    },
+    {
+      "test_id": "evaluation.security_tests.test_account_throttling::test_cooldown_cap",
+      "control_id": "SC-17",
+      "verified_property": "Synthetic account policy assertion",
+      "recorded_status": "PASSED",
+      "duration_seconds": 0.0,
+      "source_artifact": "evidence/quality/cp73e-component-assurance.xml",
+      "source_sha256": "8cda9ff134f6fc215c48612f156ebfd44f6c01a48c582c4bcb2bc798294e9f23",
+      "evidence_scope": "component assurance"
+    },
+    {
+      "test_id": "evaluation.security_tests.test_account_throttling::test_active_cooldown_not_extended",
+      "control_id": "SC-17",
+      "verified_property": "Synthetic account policy assertion",
+      "recorded_status": "PASSED",
+      "duration_seconds": 0.0,
+      "source_artifact": "evidence/quality/cp73e-component-assurance.xml",
+      "source_sha256": "8cda9ff134f6fc215c48612f156ebfd44f6c01a48c582c4bcb2bc798294e9f23",
+      "evidence_scope": "component assurance"
+    },
+    {
+      "test_id": "evaluation.security_tests.test_account_throttling::test_success_clears_state",
+      "control_id": "SC-17",
+      "verified_property": "Synthetic account policy assertion",
+      "recorded_status": "PASSED",
+      "duration_seconds": 0.0,
+      "source_artifact": "evidence/quality/cp73e-component-assurance.xml",
+      "source_sha256": "8cda9ff134f6fc215c48612f156ebfd44f6c01a48c582c4bcb2bc798294e9f23",
+      "evidence_scope": "component assurance"
+    },
+    {
+      "test_id": "evaluation.security_tests.test_account_throttling::test_independent_states",
+      "control_id": "SC-17",
+      "verified_property": "Synthetic account policy assertion",
+      "recorded_status": "PASSED",
+      "duration_seconds": 0.0,
+      "source_artifact": "evidence/quality/cp73e-component-assurance.xml",
+      "source_sha256": "8cda9ff134f6fc215c48612f156ebfd44f6c01a48c582c4bcb2bc798294e9f23",
+      "evidence_scope": "component assurance"
+    },
+    {
+      "test_id": "evaluation.security_tests.test_account_throttling::test_instance_isolation",
+      "control_id": "SC-17",
+      "verified_property": "Synthetic account policy assertion",
+      "recorded_status": "PASSED",
+      "duration_seconds": 0.0,
+      "source_artifact": "evidence/quality/cp73e-component-assurance.xml",
+      "source_sha256": "8cda9ff134f6fc215c48612f156ebfd44f6c01a48c582c4bcb2bc798294e9f23",
+      "evidence_scope": "component assurance"
+    },
+    {
+      "test_id": "evaluation.security_tests.test_account_throttling::test_bounded_capacity",
+      "control_id": "SC-17",
+      "verified_property": "Synthetic account policy assertion",
+      "recorded_status": "PASSED",
+      "duration_seconds": 0.0,
+      "source_artifact": "evidence/quality/cp73e-component-assurance.xml",
+      "source_sha256": "8cda9ff134f6fc215c48612f156ebfd44f6c01a48c582c4bcb2bc798294e9f23",
+      "evidence_scope": "component assurance"
+    },
+    {
+      "test_id": "evaluation.security_tests.test_account_throttling::test_idle_state_expiry",
+      "control_id": "SC-17",
+      "verified_property": "Synthetic account policy assertion",
+      "recorded_status": "PASSED",
+      "duration_seconds": 0.0,
+      "source_artifact": "evidence/quality/cp73e-component-assurance.xml",
+      "source_sha256": "8cda9ff134f6fc215c48612f156ebfd44f6c01a48c582c4bcb2bc798294e9f23",
+      "evidence_scope": "component assurance"
+    },
+    {
+      "test_id": "evaluation.security_tests.test_primary_assurance::test_review_text_encoding",
+      "control_id": "SC-04",
+      "verified_property": "Expected encoding of ordinary review text",
+      "recorded_status": "PASSED",
+      "duration_seconds": 0.008,
+      "source_artifact": "evidence/quality/cp73e-primary-assurance.xml",
+      "source_sha256": "94977a85a679bb5818156ec8c5bbb9b88d6693a38cc55423984f68ce9aafe728",
+      "evidence_scope": "component assurance"
+    },
+    {
+      "test_id": "evaluation.security_tests.test_primary_assurance::test_native_tracking_contract",
+      "control_id": "SC-08",
+      "verified_property": "Acceptance of supported synthetic identifiers",
+      "recorded_status": "PASSED",
+      "duration_seconds": 0.001,
+      "source_artifact": "evidence/quality/cp73e-primary-assurance.xml",
+      "source_sha256": "94977a85a679bb5818156ec8c5bbb9b88d6693a38cc55423984f68ce9aafe728",
+      "evidence_scope": "component assurance"
+    },
+    {
+      "test_id": "evaluation.security_tests.test_primary_assurance::test_account_token_roundtrip",
+      "control_id": "SC-10",
+      "verified_property": "Validation of a legitimately generated token",
+      "recorded_status": "PASSED",
+      "duration_seconds": 0.009,
+      "source_artifact": "evidence/quality/cp73e-primary-assurance.xml",
+      "source_sha256": "94977a85a679bb5818156ec8c5bbb9b88d6693a38cc55423984f68ce9aafe728",
+      "evidence_scope": "component assurance"
+    }
+  ],
+  "control_distribution": {
+    "SC-17": 10,
+    "SC-04": 1,
+    "SC-08": 1,
+    "SC-10": 1
+  },
+  "limitations": [
+    "Supplemental evidence, separate from Phase 07 results.",
+    "Benign component fixtures only.",
+    "Positive token and identifier checks do not establish rejection effectiveness.",
+    "Template rendering does not establish browser-level enforcement.",
+    "Account policy state tests do not establish distributed enforcement.",
+    "No empirical attack outcome is claimed."
+  ]
+}

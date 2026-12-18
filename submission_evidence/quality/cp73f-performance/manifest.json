@@ -1,0 +1,16 @@
+{
+  "source": "evidence/phase06/cp67-catalogue-performance.json",
+  "source_sha256": "f539655f823870244a5f380805b7f7b12a8aef2368b68f21bac3c4de34a02d90",
+  "analysis_script_sha256": "bb47d0aef829d7aede79500bdd46aa4cc80b8a1c2366612a64c59d925510aa65",
+  "matplotlib_version": "3.11.2",
+  "observations": 180,
+  "new_measurements": 0,
+  "quartile_method": "inclusive linear interpolation",
+  "p95_method": "nearest rank",
+  "limitations": "One sequential in-process VM benchmark; no inferential claims.",
+  "artifacts": {
+    "evidence/quality/cp73f-performance/latency-comparison.csv": "ab3a50a48dbd54f6a5399fab003b9acf237f21bd7afe903699e83a6853580ada",
+    "evidence/quality/cp73f-performance/latency-distribution.csv": "be69f68025016cdbfc8f4527b960fc72f92b84a023219cb34d0d33a37355bca4",
+    "evidence/quality/cp73f-performance/latency-distribution.png": "54921fdb89e666c4feed028e6a37debd3f2a3ab8ca8c47853f08eecbe4910ab8"
+  }
+}

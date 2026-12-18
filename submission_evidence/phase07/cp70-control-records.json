@@ -1,0 +1,924 @@
+{
+  "source_sha256": "7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+  "records": [
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_browser_security::test_csp_header_present[/]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "application",
+      "subject_id": "secured",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Expected CSP header properties",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T02"
+      ],
+      "control_ids": [
+        "SC-05"
+      ],
+      "fixture_version": null,
+      "duration": 0.114,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_browser_security::test_csp_header_present[/login]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "application",
+      "subject_id": "secured",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Expected CSP header properties",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T02"
+      ],
+      "control_ids": [
+        "SC-05"
+      ],
+      "fixture_version": null,
+      "duration": 0.103,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_browser_security::test_csp_header_present[/health]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "application",
+      "subject_id": "secured",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Expected CSP header properties",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T02"
+      ],
+      "control_ids": [
+        "SC-05"
+      ],
+      "fixture_version": null,
+      "duration": 0.125,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_browser_security::test_csp_directives",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "application",
+      "subject_id": "secured",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Expected CSP header properties",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T02"
+      ],
+      "control_ids": [
+        "SC-05"
+      ],
+      "fixture_version": null,
+      "duration": 0.1,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_browser_security::test_csp_error_responses[/missing-browser-security-page-404]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "application",
+      "subject_id": "secured",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Expected CSP header properties",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T02"
+      ],
+      "control_ids": [
+        "SC-05"
+      ],
+      "fixture_version": null,
+      "duration": 0.111,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_browser_security::test_csp_error_responses[/health-503]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "application",
+      "subject_id": "secured",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Expected CSP header properties",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T02"
+      ],
+      "control_ids": [
+        "SC-05"
+      ],
+      "fixture_version": null,
+      "duration": 0.098,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_browser_security::test_httponly_configuration",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "shared",
+      "subject_id": "session-policy",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Explicit HttpOnly configuration",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T02"
+      ],
+      "control_ids": [
+        "SC-06"
+      ],
+      "fixture_version": null,
+      "duration": 0.1,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_browser_security::test_httponly_session_cookie",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "application",
+      "subject_id": "secured",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Issued session cookie includes HttpOnly",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T02"
+      ],
+      "control_ids": [
+        "SC-06"
+      ],
+      "fixture_version": null,
+      "duration": 0.164,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_csrf_security::test_samesite_configuration",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "shared",
+      "subject_id": "session-policy",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Explicit SameSite configuration",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T04"
+      ],
+      "control_ids": [
+        "SC-11"
+      ],
+      "fixture_version": null,
+      "duration": 0.096,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_csrf_security::test_session_cookie_attributes",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "application",
+      "subject_id": "secured",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Expected issued cookie attributes",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T04"
+      ],
+      "control_ids": [
+        "SC-11"
+      ],
+      "fixture_version": null,
+      "duration": 0.179,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_csrf_security::test_trusted_origin_account_update",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "application",
+      "subject_id": "secured",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Expected trusted-origin policy assertions",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T04"
+      ],
+      "control_ids": [
+        "SC-12"
+      ],
+      "fixture_version": null,
+      "duration": 0.197,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_csrf_security::test_origin_validation[missing]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "application",
+      "subject_id": "secured",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Expected trusted-origin policy assertions",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T04"
+      ],
+      "control_ids": [
+        "SC-12"
+      ],
+      "fixture_version": null,
+      "duration": 0.182,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_csrf_security::test_origin_validation[opaque]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "application",
+      "subject_id": "secured",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Expected trusted-origin policy assertions",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T04"
+      ],
+      "control_ids": [
+        "SC-12"
+      ],
+      "fixture_version": null,
+      "duration": 0.188,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_csrf_security::test_origin_validation[untrusted]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "application",
+      "subject_id": "secured",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Expected trusted-origin policy assertions",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T04"
+      ],
+      "control_ids": [
+        "SC-12"
+      ],
+      "fixture_version": null,
+      "duration": 0.176,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_csrf_security::test_origin_validation[invalid]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "application",
+      "subject_id": "secured",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Expected trusted-origin policy assertions",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T04"
+      ],
+      "control_ids": [
+        "SC-12"
+      ],
+      "fixture_version": null,
+      "duration": 0.183,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_authorization::test_valid_customer_scope",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "shared",
+      "subject_id": "authorization-component",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Centralised authorisation helper assertions",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T05"
+      ],
+      "control_ids": [
+        "SC-15"
+      ],
+      "fixture_version": null,
+      "duration": 0.002,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_authorization::test_default_deny_scope[missing-identity]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "shared",
+      "subject_id": "authorization-component",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Centralised authorisation helper assertions",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T05"
+      ],
+      "control_ids": [
+        "SC-15"
+      ],
+      "fixture_version": null,
+      "duration": 0.001,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_authorization::test_default_deny_scope[missing-identifier]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "shared",
+      "subject_id": "authorization-component",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Centralised authorisation helper assertions",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T05"
+      ],
+      "control_ids": [
+        "SC-15"
+      ],
+      "fixture_version": null,
+      "duration": 0.001,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_authorization::test_default_deny_scope[inconsistent-scope]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "shared",
+      "subject_id": "authorization-component",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Centralised authorisation helper assertions",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T05"
+      ],
+      "control_ids": [
+        "SC-15"
+      ],
+      "fixture_version": null,
+      "duration": 0.002,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_authorization::test_default_deny_scope[invalid-boolean]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "shared",
+      "subject_id": "authorization-component",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Centralised authorisation helper assertions",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T05"
+      ],
+      "control_ids": [
+        "SC-15"
+      ],
+      "fixture_version": null,
+      "duration": 0.001,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_authorization::test_default_deny_scope[invalid-zero]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "shared",
+      "subject_id": "authorization-component",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Centralised authorisation helper assertions",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T05"
+      ],
+      "control_ids": [
+        "SC-15"
+      ],
+      "fixture_version": null,
+      "duration": 0.001,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_authorization::test_default_deny_scope[invalid-type]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "shared",
+      "subject_id": "authorization-component",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Centralised authorisation helper assertions",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T05"
+      ],
+      "control_ids": [
+        "SC-15"
+      ],
+      "fixture_version": null,
+      "duration": 0.001,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_authorization::test_default_deny_scope[out-of-range]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "shared",
+      "subject_id": "authorization-component",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Centralised authorisation helper assertions",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T05"
+      ],
+      "control_ids": [
+        "SC-15"
+      ],
+      "fixture_version": null,
+      "duration": 0.001,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_authorization::test_available_resource",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "shared",
+      "subject_id": "authorization-component",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Centralised authorisation helper assertions",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T05"
+      ],
+      "control_ids": [
+        "SC-15"
+      ],
+      "fixture_version": null,
+      "duration": 0.0,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase07-cp70",
+      "test_id": "evaluation.security_tests.test_authorization::test_unavailable_resource",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "shared",
+      "subject_id": "authorization-component",
+      "subject_revision": "03c5173a1352a9d3839b8d4226846fbd7060fd26 application and test sources",
+      "git_commit": "03c5173a1352a9d3839b8d4226846fbd7060fd26",
+      "source_state": "committed",
+      "condition": "extended-defensive-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Centralised authorisation helper assertions",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase07/cp70-control-assurance.xml#sha256=7b051d3b6c888e4ba999dcbb30cc897a7a1488d6314d3d98ed00ed2b23524a43",
+      "threat_ids": [
+        "T05"
+      ],
+      "control_ids": [
+        "SC-15"
+      ],
+      "fixture_version": null,
+      "duration": 0.0,
+      "duration_unit": "s",
+      "limitations": [
+        "Selected existing defensive component assertions.",
+        "Exact runtime fixture version was not captured.",
+        "Header checks do not establish browser enforcement.",
+        "Authorisation helpers use isolated synthetic fixtures.",
+        "No deployed service or empirical attack test executed."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    }
+  ],
+  "skipped_ids": [],
+  "metrics": {
+    "ASR": {
+      "numerator": 0,
+      "denominator": 0,
+      "percentage": null,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "APR": {
+      "numerator": 0,
+      "denominator": 0,
+      "percentage": null,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "FPR": {
+      "numerator": 0,
+      "denominator": 0,
+      "percentage": null,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "FTPR": {
+      "numerator": 0,
+      "denominator": 0,
+      "percentage": null,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "CVPR": {
+      "numerator": 25,
+      "denominator": 25,
+      "percentage": 100.0,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "SOR": {
+      "numerator": 0,
+      "denominator": 0,
+      "percentage": null,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    }
+  }
+}

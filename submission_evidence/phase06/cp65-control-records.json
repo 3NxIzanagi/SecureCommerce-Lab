@@ -1,0 +1,436 @@
+{
+  "source_sha256": "d6d8399447e37cbf3b35eb82f5f513ebcb1e6b289b55d326b92714c5627f9807",
+  "records": [
+    {
+      "run_id": "phase06-cp65",
+      "test_id": "evaluation.security_tests.test_data_protection::test_defensive_configuration[DAT-01]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "shared",
+      "subject_id": "sqlite-component",
+      "subject_revision": "8110260 application and control test sources",
+      "git_commit": "811026047b25994d5f41b66c85cb601b0b15dbaa",
+      "source_state": "working_tree",
+      "condition": "selected-component-verification",
+      "repetition": 1,
+      "expected_outcome": "SQLite defensive configuration readback",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase06/cp65-control-assurance.xml#sha256=d6d8399447e37cbf3b35eb82f5f513ebcb1e6b289b55d326b92714c5627f9807",
+      "threat_ids": [
+        "T01"
+      ],
+      "control_ids": [
+        "SC-03"
+      ],
+      "fixture_version": null,
+      "duration": 0.046,
+      "duration_unit": "s",
+      "limitations": [
+        "Application and selected test sources match the base commit.",
+        "ADEF adapter changes were uncommitted during verification.",
+        "No independent fixture manifest was captured.",
+        "Selected component assertions only.",
+        "Mocked and synthetic fixtures do not establish runtime effectiveness.",
+        "Logging cases verify response preservation, not journal delivery.",
+        "No empirical attack outcomes inferred."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase06-cp65",
+      "test_id": "evaluation.security_tests.test_data_protection::test_defensive_configuration[DAT-02]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "shared",
+      "subject_id": "sqlite-component",
+      "subject_revision": "8110260 application and control test sources",
+      "git_commit": "811026047b25994d5f41b66c85cb601b0b15dbaa",
+      "source_state": "working_tree",
+      "condition": "selected-component-verification",
+      "repetition": 1,
+      "expected_outcome": "SQLite defensive configuration readback",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase06/cp65-control-assurance.xml#sha256=d6d8399447e37cbf3b35eb82f5f513ebcb1e6b289b55d326b92714c5627f9807",
+      "threat_ids": [
+        "T01"
+      ],
+      "control_ids": [
+        "SC-03"
+      ],
+      "fixture_version": null,
+      "duration": 0.023,
+      "duration_unit": "s",
+      "limitations": [
+        "Application and selected test sources match the base commit.",
+        "ADEF adapter changes were uncommitted during verification.",
+        "No independent fixture manifest was captured.",
+        "Selected component assertions only.",
+        "Mocked and synthetic fixtures do not establish runtime effectiveness.",
+        "Logging cases verify response preservation, not journal delivery.",
+        "No empirical attack outcomes inferred."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase06-cp65",
+      "test_id": "evaluation.security_tests.test_data_protection::test_defensive_configuration[DAT-03]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "shared",
+      "subject_id": "sqlite-component",
+      "subject_revision": "8110260 application and control test sources",
+      "git_commit": "811026047b25994d5f41b66c85cb601b0b15dbaa",
+      "source_state": "working_tree",
+      "condition": "selected-component-verification",
+      "repetition": 1,
+      "expected_outcome": "SQLite defensive configuration readback",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase06/cp65-control-assurance.xml#sha256=d6d8399447e37cbf3b35eb82f5f513ebcb1e6b289b55d326b92714c5627f9807",
+      "threat_ids": [
+        "T01"
+      ],
+      "control_ids": [
+        "SC-03"
+      ],
+      "fixture_version": null,
+      "duration": 0.021,
+      "duration_unit": "s",
+      "limitations": [
+        "Application and selected test sources match the base commit.",
+        "ADEF adapter changes were uncommitted during verification.",
+        "No independent fixture manifest was captured.",
+        "Selected component assertions only.",
+        "Mocked and synthetic fixtures do not establish runtime effectiveness.",
+        "Logging cases verify response preservation, not journal delivery.",
+        "No empirical attack outcomes inferred."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase06-cp65",
+      "test_id": "evaluation.security_tests.test_integrated_assurance::test_parameterised_query_binding[USB-C]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "application",
+      "subject_id": "secured",
+      "subject_revision": "8110260 application and control test sources",
+      "git_commit": "811026047b25994d5f41b66c85cb601b0b15dbaa",
+      "source_state": "working_tree",
+      "condition": "selected-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Parameter binding at the mocked database interface",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase06/cp65-control-assurance.xml#sha256=d6d8399447e37cbf3b35eb82f5f513ebcb1e6b289b55d326b92714c5627f9807",
+      "threat_ids": [
+        "T01"
+      ],
+      "control_ids": [
+        "SC-01"
+      ],
+      "fixture_version": null,
+      "duration": 0.0,
+      "duration_unit": "s",
+      "limitations": [
+        "Application and selected test sources match the base commit.",
+        "ADEF adapter changes were uncommitted during verification.",
+        "No independent fixture manifest was captured.",
+        "Selected component assertions only.",
+        "Mocked and synthetic fixtures do not establish runtime effectiveness.",
+        "Logging cases verify response preservation, not journal delivery.",
+        "No empirical attack outcomes inferred."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase06-cp65",
+      "test_id": "evaluation.security_tests.test_integrated_assurance::test_parameterised_query_binding[O'Reilly]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "application",
+      "subject_id": "secured",
+      "subject_revision": "8110260 application and control test sources",
+      "git_commit": "811026047b25994d5f41b66c85cb601b0b15dbaa",
+      "source_state": "working_tree",
+      "condition": "selected-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Parameter binding at the mocked database interface",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase06/cp65-control-assurance.xml#sha256=d6d8399447e37cbf3b35eb82f5f513ebcb1e6b289b55d326b92714c5627f9807",
+      "threat_ids": [
+        "T01"
+      ],
+      "control_ids": [
+        "SC-01"
+      ],
+      "fixture_version": null,
+      "duration": 0.0,
+      "duration_unit": "s",
+      "limitations": [
+        "Application and selected test sources match the base commit.",
+        "ADEF adapter changes were uncommitted during verification.",
+        "No independent fixture manifest was captured.",
+        "Selected component assertions only.",
+        "Mocked and synthetic fixtures do not establish runtime effectiveness.",
+        "Logging cases verify response preservation, not journal delivery.",
+        "No empirical attack outcomes inferred."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase06-cp65",
+      "test_id": "evaluation.security_tests.test_integrated_assurance::test_logging_failure_preserves_response[POST-/fixture/login-303]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "shared",
+      "subject_id": "logging-fixture",
+      "subject_revision": "8110260 application and control test sources",
+      "git_commit": "811026047b25994d5f41b66c85cb601b0b15dbaa",
+      "source_state": "working_tree",
+      "condition": "selected-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Authentication response preservation during logging failure",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase06/cp65-control-assurance.xml#sha256=d6d8399447e37cbf3b35eb82f5f513ebcb1e6b289b55d326b92714c5627f9807",
+      "threat_ids": [
+        "T06"
+      ],
+      "control_ids": [
+        "SC-18"
+      ],
+      "fixture_version": null,
+      "duration": 0.004,
+      "duration_unit": "s",
+      "limitations": [
+        "Application and selected test sources match the base commit.",
+        "ADEF adapter changes were uncommitted during verification.",
+        "No independent fixture manifest was captured.",
+        "Selected component assertions only.",
+        "Mocked and synthetic fixtures do not establish runtime effectiveness.",
+        "Logging cases verify response preservation, not journal delivery.",
+        "No empirical attack outcomes inferred."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase06-cp65",
+      "test_id": "evaluation.security_tests.test_integrated_assurance::test_logging_failure_preserves_response[GET-/fixture/unavailable-404]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "shared",
+      "subject_id": "logging-fixture",
+      "subject_revision": "8110260 application and control test sources",
+      "git_commit": "811026047b25994d5f41b66c85cb601b0b15dbaa",
+      "source_state": "working_tree",
+      "condition": "selected-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Access denial response preservation during logging failure",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase06/cp65-control-assurance.xml#sha256=d6d8399447e37cbf3b35eb82f5f513ebcb1e6b289b55d326b92714c5627f9807",
+      "threat_ids": [
+        "T05"
+      ],
+      "control_ids": [
+        "SC-15"
+      ],
+      "fixture_version": null,
+      "duration": 0.003,
+      "duration_unit": "s",
+      "limitations": [
+        "Application and selected test sources match the base commit.",
+        "ADEF adapter changes were uncommitted during verification.",
+        "No independent fixture manifest was captured.",
+        "Selected component assertions only.",
+        "Mocked and synthetic fixtures do not establish runtime effectiveness.",
+        "Logging cases verify response preservation, not journal delivery.",
+        "No empirical attack outcomes inferred."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase06-cp65",
+      "test_id": "evaluation.security_tests.test_integrated_assurance::test_database_configuration_failure_cleanup[configuration-error]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "shared",
+      "subject_id": "sqlite-component",
+      "subject_revision": "8110260 application and control test sources",
+      "git_commit": "811026047b25994d5f41b66c85cb601b0b15dbaa",
+      "source_state": "working_tree",
+      "condition": "selected-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Connection cleanup during configuration failure",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase06/cp65-control-assurance.xml#sha256=d6d8399447e37cbf3b35eb82f5f513ebcb1e6b289b55d326b92714c5627f9807",
+      "threat_ids": [
+        "T01"
+      ],
+      "control_ids": [
+        "SC-03"
+      ],
+      "fixture_version": null,
+      "duration": 0.001,
+      "duration_unit": "s",
+      "limitations": [
+        "Application and selected test sources match the base commit.",
+        "ADEF adapter changes were uncommitted during verification.",
+        "No independent fixture manifest was captured.",
+        "Selected component assertions only.",
+        "Mocked and synthetic fixtures do not establish runtime effectiveness.",
+        "Logging cases verify response preservation, not journal delivery.",
+        "No empirical attack outcomes inferred."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    },
+    {
+      "run_id": "phase06-cp65",
+      "test_id": "evaluation.security_tests.test_integrated_assurance::test_database_configuration_failure_cleanup[readback-mismatch]",
+      "evidence_type": "CONTROL",
+      "outcome": "CONTROL_PASS",
+      "subject_kind": "shared",
+      "subject_id": "sqlite-component",
+      "subject_revision": "8110260 application and control test sources",
+      "git_commit": "811026047b25994d5f41b66c85cb601b0b15dbaa",
+      "source_state": "working_tree",
+      "condition": "selected-component-verification",
+      "repetition": 1,
+      "expected_outcome": "Connection cleanup during configuration failure",
+      "observed_outcome": "JUnit status: PASSED.",
+      "evidence_ref": "evidence/phase06/cp65-control-assurance.xml#sha256=d6d8399447e37cbf3b35eb82f5f513ebcb1e6b289b55d326b92714c5627f9807",
+      "threat_ids": [
+        "T01"
+      ],
+      "control_ids": [
+        "SC-03"
+      ],
+      "fixture_version": null,
+      "duration": 0.002,
+      "duration_unit": "s",
+      "limitations": [
+        "Application and selected test sources match the base commit.",
+        "ADEF adapter changes were uncommitted during verification.",
+        "No independent fixture manifest was captured.",
+        "Selected component assertions only.",
+        "Mocked and synthetic fixtures do not establish runtime effectiveness.",
+        "Logging cases verify response preservation, not journal delivery.",
+        "No empirical attack outcomes inferred."
+      ],
+      "error_reason": null,
+      "schema_version": "1.0"
+    }
+  ],
+  "skipped_ids": [],
+  "metrics": {
+    "ASR": {
+      "numerator": 0,
+      "denominator": 0,
+      "percentage": null,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "APR": {
+      "numerator": 0,
+      "denominator": 0,
+      "percentage": null,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "FPR": {
+      "numerator": 0,
+      "denominator": 0,
+      "percentage": null,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "FTPR": {
+      "numerator": 0,
+      "denominator": 0,
+      "percentage": null,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "CVPR": {
+      "numerator": 9,
+      "denominator": 9,
+      "percentage": 100.0,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    },
+    "SOR": {
+      "numerator": 0,
+      "denominator": 0,
+      "percentage": null,
+      "excluded": {
+        "error": 0,
+        "inconclusive": 0,
+        "not_reviewed": 0,
+        "other_outcome": 0
+      }
+    }
+  },
+  "conclusive_rates": [
+    {
+      "evidence_type": "CONTROL",
+      "subject_id": "logging-fixture",
+      "subject_revision": "8110260 application and control test sources",
+      "condition": "selected-component-verification",
+      "numerator": 2,
+      "denominator": 2,
+      "percentage": 100.0,
+      "excluded": {
+        "not_reviewed": 0
+      }
+    },
+    {
+      "evidence_type": "CONTROL",
+      "subject_id": "secured",
+      "subject_revision": "8110260 application and control test sources",
+      "condition": "selected-component-verification",
+      "numerator": 2,
+      "denominator": 2,
+      "percentage": 100.0,
+      "excluded": {
+        "not_reviewed": 0
+      }
+    },
+    {
+      "evidence_type": "CONTROL",
+      "subject_id": "sqlite-component",
+      "subject_revision": "8110260 application and control test sources",
+      "condition": "selected-component-verification",
+      "numerator": 5,
+      "denominator": 5,
+      "percentage": 100.0,
+      "excluded": {
+        "not_reviewed": 0
+      }
+    }
+  ]
+}
